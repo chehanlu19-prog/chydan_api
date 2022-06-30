@@ -1,7 +1,8 @@
 package com.sunyard.woopay.service.channel.feign;
 
-import com.sunyard.woopay.common.core.constant.SecurityConstants;
-import com.sunyard.woopay.common.core.util.R;
+
+import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.util.R;
 import com.sunyard.woopay.service.channel.dto.request.*;
 import com.sunyard.woopay.service.channel.dto.response.*;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -24,7 +25,7 @@ public interface CpcnServiceFeign {
      * @Description: 影印件采集接口
      */
     @PostMapping("/photoCopyCollect")
-    R<PhotoCopyCollectResDto> photoCopyCollect(@RequestBody PhotoCopyCollectDto copyCollectDto);
+	R<PhotoCopyCollectResDto> photoCopyCollect(@RequestBody PhotoCopyCollectDto copyCollectDto);
 
     /**
      * @Method: cardBind
