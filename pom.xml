@@ -27,7 +27,7 @@
 	<name>${project.artifactId}</name>
 	<packaging>pom</packaging>
 
-	<version>1.0.3-SHAPSHOT</version>
+	<version>1.0.3-SNAPSHOT</version>
 
 	<modules>
 		<module>chydan-core-api</module>
@@ -55,7 +55,7 @@
 		<docker.password>Harbor12345</docker.password>
 		<!--  默认忽略docker构建 -->
 		<docker.skip>false</docker.skip>
-		<chydan-common.version>1.0.3-SHAPSHOT</chydan-common.version>
+		<chydan-common.version>1.0.3-SNAPSHOT</chydan-common.version>
 		<fastjson.version>1.2.7</fastjson.version>
 		<jasypt.version>3.0.4</jasypt.version>
 		<lombok.version>1.18.24</lombok.version>
@@ -130,6 +130,12 @@
 				<version>${chydan-common.version}</version>
 			</dependency>
 			<dependency>
+				<groupId>com.kuye</groupId>
+				<artifactId>chydan-common-mq</artifactId>
+				<version>${chydan-common.version}</version>
+			</dependency>
+
+			<dependency>
 				<groupId>com.alibaba</groupId>
 				<artifactId>fastjson</artifactId>
 				<version>${fastjson.version}</version>
@@ -176,6 +182,7 @@
 					</exclusion>
 				</exclusions>
 			</dependency>
+
 		</dependencies>
 	</dependencyManagement>
 
