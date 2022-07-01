@@ -55,7 +55,7 @@
 		<docker.password>Harbor12345</docker.password>
 		<!--  默认忽略docker构建 -->
 		<docker.skip>false</docker.skip>
-		<chydan-common.version>1.0.3-SNAPSHOT</chydan-common.version>
+		<chydan-common.version>1.0.4-SNAPSHOT</chydan-common.version>
 		<chydan-api.version>1.0.3-SNAPSHOT</chydan-api.version>
 
 		<fastjson.version>1.2.7</fastjson.version>
