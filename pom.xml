@@ -27,7 +27,7 @@
 	<name>${project.artifactId}</name>
 	<packaging>pom</packaging>
 
-	<version>${chydan-api.version}</version>
+	<version>1.0.3-SNAPSHOT</version>
 
 	<modules>
 		<module>chydan-core-api</module>
@@ -55,8 +55,7 @@
 		<docker.password>Harbor12345</docker.password>
 		<!--  默认忽略docker构建 -->
 		<docker.skip>false</docker.skip>
-		<chydan-common.version>1.0.4-SNAPSHOT</chydan-common.version>
-		<chydan-api.version>1.0.3-SNAPSHOT</chydan-api.version>
+		<chydan-common.version>1.0.3-SNAPSHOT</chydan-common.version>
 
 		<fastjson.version>1.2.7</fastjson.version>
 		<jasypt.version>3.0.4</jasypt.version>
@@ -108,11 +107,6 @@
 			<!--chydan 公共版本定义-->
 			<dependency>
 				<groupId>com.kuye</groupId>
-				<artifactId>chydan-common-bom</artifactId>
-				<version>${chydan-common.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.kuye</groupId>
 				<artifactId>chydan-common-core</artifactId>
 				<version>${chydan-common.version}</version>
 			</dependency>
@@ -135,6 +129,28 @@
 				<groupId>com.kuye</groupId>
 				<artifactId>chydan-common-mq</artifactId>
 				<version>${chydan-common.version}</version>
+			</dependency>
+
+			<!-- api -->
+			<dependency>
+				<groupId>com.kuye</groupId>
+				<artifactId>chydan-channel-api</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.kuye</groupId>
+				<artifactId>chydan-core-api</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.kuye</groupId>
+				<artifactId>chydan-message-api</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.kuye</groupId>
+				<artifactId>chydan-order-api</artifactId>
+				<version>${project.version}</version>
 			</dependency>
 
 			<dependency>
@@ -275,6 +291,11 @@
 				<configuration>
 					<generateBackupPoms>false</generateBackupPoms>
 				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>versions-maven-plugin</artifactId>
+				<version>2.11.0</version>
 			</plugin>
 		</plugins>
 	</build>
