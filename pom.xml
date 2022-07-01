@@ -27,7 +27,7 @@
 	<name>${project.artifactId}</name>
 	<packaging>pom</packaging>
 
-	<version>1.0.3-SNAPSHOT</version>
+	<version>${chydan-api.version}</version>
 
 	<modules>
 		<module>chydan-core-api</module>
@@ -56,6 +56,8 @@
 		<!--  默认忽略docker构建 -->
 		<docker.skip>false</docker.skip>
 		<chydan-common.version>1.0.3-SNAPSHOT</chydan-common.version>
+		<chydan-api.version>1.0.3-SNAPSHOT</chydan-api.version>
+
 		<fastjson.version>1.2.7</fastjson.version>
 		<jasypt.version>3.0.4</jasypt.version>
 		<lombok.version>1.18.24</lombok.version>
