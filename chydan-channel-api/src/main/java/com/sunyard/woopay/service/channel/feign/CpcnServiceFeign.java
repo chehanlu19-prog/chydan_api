@@ -6,6 +6,7 @@ import com.kuye.chydan.common.core.util.R;
 import com.sunyard.woopay.service.channel.dto.request.*;
 import com.sunyard.woopay.service.channel.dto.response.*;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
  * @Version 1.0
  */
 @FeignClient(value = "woopay-channel-cpcn", contextId = "333")
+@Component
 public interface CpcnServiceFeign {
 
     /**
