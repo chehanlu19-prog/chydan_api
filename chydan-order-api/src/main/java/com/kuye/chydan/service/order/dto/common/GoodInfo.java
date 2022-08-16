@@ -6,18 +6,46 @@ import lombok.Getter;
 /**
  * @version 1.0
  * @Description
- * @Author: lvzhen
- * @Date: 2022/8/15 17:41
+ * @Author: ali.lv
+ * @Date: 2022/8/16 17:41
  */
 @Getter
 @Builder
 public class GoodInfo  {
 
+	/**
+	 * 商品名称
+	 */
 	private String goodName;
-	private String quantity;
-	private String goodPrice;
-	private String mrchntName;
+
+	/**
+	 * 商品价格
+	 */
+	private int goodPrice;
+
+	/**
+	 * 数量
+	 */
+	private int quantity;
+
+	/**
+	 * 商品图片
+	 */
 	private String goodImage;
-	private String goodDesc;
+
+	/**
+	 * 品牌名称
+	 */
+	private String mrchntName;
+
+	/**
+	 * 商品类目
+	 */
+	private String goodsCategory;
+
+	/**
+	 * 商品Id
+	 */
+	private String goodId;
 
 }

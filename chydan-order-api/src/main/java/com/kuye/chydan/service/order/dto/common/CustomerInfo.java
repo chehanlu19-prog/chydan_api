@@ -1,0 +1,24 @@
+package com.kuye.chydan.service.order.dto.common;
+
+import lombok.Builder;
+import lombok.Getter;
+
+/**
+ * @description:
+ * @author: ali.lv
+ * @create: 2022/8/16 4:10 下午
+ **/
+@Getter
+@Builder
+public class CustomerInfo {
+
+	/**
+	 * 客户ID
+	 */
+	private String customerId;
+
+	/**
+	 * 客户名称
+	 */
+	private String customerName;
+}
