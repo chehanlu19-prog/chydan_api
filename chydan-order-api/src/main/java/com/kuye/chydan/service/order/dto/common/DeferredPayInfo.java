@@ -4,7 +4,7 @@ import lombok.Builder;
 import lombok.Getter;
 
 /**
- * @description:
+ * @description:分期付款信息
  * @author: ali.lv
  * @create: 2022/8/16 4:11 下午
  **/

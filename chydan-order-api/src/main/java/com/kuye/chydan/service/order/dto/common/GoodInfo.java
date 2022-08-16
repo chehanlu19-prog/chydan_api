@@ -5,7 +5,7 @@ import lombok.Getter;
 
 /**
  * @version 1.0
- * @Description
+ * @Description 商品信息
  * @Author: ali.lv
  * @Date: 2022/8/16 17:41
  */

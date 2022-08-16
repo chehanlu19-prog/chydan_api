@@ -1,11 +1,10 @@
 package com.kuye.chydan.service.order.dto.common;
 
 import lombok.Builder;
-import lombok.Data;
 import lombok.Getter;
 
 /**
- * @description:
+ * @description:优惠金额
  * @author: ali.lv
  * @create: 2022/8/16 4:11 下午
  **/
