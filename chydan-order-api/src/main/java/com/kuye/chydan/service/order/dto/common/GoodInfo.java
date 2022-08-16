@@ -1,4 +1,4 @@
-package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
+package com.kuye.chydan.service.order.dto.common;
 
 import lombok.Builder;
 import lombok.Getter;

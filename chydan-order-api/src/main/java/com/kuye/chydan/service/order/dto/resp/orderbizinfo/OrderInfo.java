@@ -1,5 +1,7 @@
 package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
+import com.kuye.chydan.service.order.dto.common.GoodInfo;
+
 import java.util.List;
 
 /**
