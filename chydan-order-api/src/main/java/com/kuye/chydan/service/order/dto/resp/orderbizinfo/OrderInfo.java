@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import com.kuye.chydan.service.order.dto.common.GoodInfo;
+import lombok.Data;
 
 import java.util.List;
 
@@ -10,6 +11,7 @@ import java.util.List;
  * @Author: lvzhen
  * @Date: 2022/8/16 14:42
  */
+@Data
 public class OrderInfo {
 
 	private String orderId;
