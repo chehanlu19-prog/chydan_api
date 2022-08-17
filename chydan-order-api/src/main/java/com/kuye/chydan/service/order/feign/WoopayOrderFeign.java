@@ -3,6 +3,7 @@ package com.kuye.chydan.service.order.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.R;
+import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.payment.PaymentInfo;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -57,6 +58,6 @@ public interface WoopayOrderFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping(value = "/customer/list")
-	R customerOrderList(@RequestBody QueryCustOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping(value = "/api/order/customer/list")
+	Rresult customerOrderList(@RequestBody QueryCustOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
 }
