@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
+
 
 /**
  * @description: 核心feign
@@ -41,6 +43,7 @@ public interface CoreFeign {
 
 	/**
 	 * 计费计算接口
+	 *
 	 * @param calcuFeeReqDto
 	 * @return
 	 */
@@ -51,6 +54,7 @@ public interface CoreFeign {
 
 	/**
 	 * 根据机构id，类型 获取扩展表信息
+	 *
 	 * @param dto
 	 * @return
 	 */
@@ -60,6 +64,9 @@ public interface CoreFeign {
 
 	@PostMapping(value = "/core/organ/key/conf/getOne")
 	R<String> findOneKeyConf(@RequestParam("organType") String organType, @RequestParam("organId") String organId, @RequestParam("signType") String signType);
+
+	@PostMapping(value = "/coreInnerInvoke/queryOrgInfoListByCondition")
+	R<List<CoreOrganInfo>> queryOrgInfoListByCondition(@RequestBody OrganInfoQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 }
