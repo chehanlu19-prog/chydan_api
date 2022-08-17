@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.order.dto.req.orderbizinfo;
 
 import com.alibaba.fastjson.JSONObject;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,14 +17,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class OrderLinkCustomerReq {
 
-	private String outOrderId;
-	private String productCode;
-	private String orderSource;
-	private String subject;
-	private String orderSumAmt;
-	private String overTime;
-	private String disableStg;
-	private JSONObject extendParams;
+	@ApiModelProperty("内部订单号")
+	private String orderId;
 
+	@ApiModelProperty("用户号")
+	private String customerId;
 
 }
