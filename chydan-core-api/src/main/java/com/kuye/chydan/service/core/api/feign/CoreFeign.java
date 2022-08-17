@@ -4,6 +4,7 @@ package com.kuye.chydan.service.core.api.feign;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.service.core.dto.req.*;
+import com.kuye.chydan.service.core.dto.resp.CoreOrganExpandInfoRes;
 import com.kuye.chydan.service.core.dto.resp.CoreOrganInfo;
 import com.kuye.chydan.service.core.dto.resp.CustNameResultDto;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 
 
 /**
@@ -45,5 +47,19 @@ public interface CoreFeign {
 	//GalleryOrderManager
 	@PostMapping(value = "/corecalculate/calcfee")
 	R calclateFee(@RequestBody CalcuFeeReqDto calcuFeeReqDto);
+
+
+	/**
+	 * 根据机构id，类型 获取扩展表信息
+	 * @param dto
+	 * @return
+	 */
+	@PostMapping(value = "/coreorganexpandinfo/getOrganExpandParamByName")
+	R<CoreOrganExpandInfoRes> getOrganExpandParamByName(@RequestBody OrganExpendInfoQueryReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	@PostMapping(value = "/core/organ/key/conf/getOne")
+	R<String> findOneKeyConf(@RequestParam("organType") String organType, @RequestParam("organId") String organId, @RequestParam("signType") String signType);
+
 
 }
