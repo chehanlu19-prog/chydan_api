@@ -51,5 +51,12 @@ public interface WoopayOrderFeign {
 	@PostMapping("/api/payment/firstpay/wx")
 	R firstPayWX(@RequestBody PaymentInfo reqDto);
 
-
+	/**
+	 * 用户订单列表查询
+	 * @param req
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/customer/list")
+	R customerOrderList(@RequestBody QueryCustOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
 }
