@@ -1,4 +1,4 @@
-package com.kuye.chydan.service.order.dto.req.orderbizinfo.payment;
+package com.kuye.chydan.service.order.dto.payment;
 
 import com.kuye.chydan.service.order.dto.common.DeviceInfo;
 import com.kuye.chydan.service.order.dto.common.RequesterInfo;
