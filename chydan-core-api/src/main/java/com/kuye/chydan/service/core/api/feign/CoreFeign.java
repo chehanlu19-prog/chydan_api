@@ -37,5 +37,13 @@ public interface CoreFeign {
 	@PostMapping(value = "/coreInnerInvoke/queryAcqRouteInfByMerchantId")
 	R<CoreAcqRoute> queryAcqRouteInfByMerchantId(@RequestBody AcqRuleQueryDto reqDto);
 
+	/**
+	 * 计费计算接口
+	 * @param calcuFeeReqDto
+	 * @return
+	 */
+	//GalleryOrderManager
+	@PostMapping(value = "/corecalculate/calcfee")
+	R calclateFee(@RequestBody CalcuFeeReqDto calcuFeeReqDto);
 
 }
