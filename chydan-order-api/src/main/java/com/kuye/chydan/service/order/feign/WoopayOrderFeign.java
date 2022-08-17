@@ -3,10 +3,7 @@ package com.kuye.chydan.service.order.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.R;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.CreateOrderReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.CustomerLoginReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryByAppReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryPagingOrderReq;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,6 +21,14 @@ import org.springframework.web.bind.annotation.RequestHeader;
 @Component
 @FeignClient(value = "chydan-order-biz", contextId = "99")
 public interface WoopayOrderFeign {
+
+	/**
+	 * 首款支付结果查询
+	 * @param req
+	 * @return
+	 */
+	@PostMapping("/api/order/firstpay/result/query")
+	R firstPayResultQuery(@RequestBody FirstPayResultQueryReq req);
 
 	@PostMapping("/api/order/pay/create")
 	R createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
