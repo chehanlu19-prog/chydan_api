@@ -4,6 +4,7 @@ package com.kuye.chydan.service.order.feign;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.payment.PaymentInfo;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -41,6 +42,14 @@ public interface WoopayOrderFeign {
 
 	@PostMapping("/api/order/pay/queryByApp")
 	R queryDetailByApp(@RequestBody QueryByAppReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 首款微信支付
+	 * @param reqDto
+	 * @return
+	 */
+	@PostMapping("/api/payment/firstpay/wx")
+	R firstPayWX(@RequestBody PaymentInfo reqDto);
 
 
 }
