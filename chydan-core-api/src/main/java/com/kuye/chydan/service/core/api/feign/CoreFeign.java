@@ -3,10 +3,7 @@ package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.R;
-import com.kuye.chydan.service.core.dto.req.CoreStoreInfo;
-import com.kuye.chydan.service.core.dto.req.CustNameQueryDto;
-import com.kuye.chydan.service.core.dto.req.CustomerLoginDto;
-import com.kuye.chydan.service.core.dto.req.OrganInfoQueryDto;
+import com.kuye.chydan.service.core.dto.req.*;
 import com.kuye.chydan.service.core.dto.resp.CoreOrganInfo;
 import com.kuye.chydan.service.core.dto.resp.CustNameResultDto;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -36,6 +33,9 @@ public interface CoreFeign {
 
 	@PostMapping(value = "/coreInnerInvoke/queryCustNameById")
 	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto);
+
+	@PostMapping(value = "/coreInnerInvoke/queryAcqRouteInfByMerchantId")
+	R<CoreAcqRoute> queryAcqRouteInfByMerchantId(@RequestBody AcqRuleQueryDto reqDto);
 
 
 }
