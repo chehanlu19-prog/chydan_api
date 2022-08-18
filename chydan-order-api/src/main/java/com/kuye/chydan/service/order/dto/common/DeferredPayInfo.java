@@ -15,7 +15,7 @@ public class DeferredPayInfo {
 	/**
 	 * 序号
 	 */
-	private int amount;
+	private int seqno;
 
 	/**
 	 * 状态
@@ -70,7 +70,7 @@ public class DeferredPayInfo {
 	/**
 	 * 逾期天数
 	 */
-	private String overdueDays;
+	private int overdueDays;
 
 	/**
 	 * 支付单号
