@@ -5,9 +5,8 @@ import com.alibaba.fastjson.JSONObject;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.common.core.util.R;
-import com.kuye.chydan.common.core.util.Rresult;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -61,5 +60,5 @@ public interface WoopayOrderFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/api/order/customer/list")
-	Rresult customerOrderList(@RequestBody QueryCustOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse customerOrderList(@RequestBody QueryCustOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
 }
