@@ -4,9 +4,7 @@ package com.kuye.chydan.service.core.api.feign;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.service.core.dto.req.*;
-import com.kuye.chydan.service.core.dto.resp.CoreOrganExpandInfoRes;
-import com.kuye.chydan.service.core.dto.resp.CoreOrganInfo;
-import com.kuye.chydan.service.core.dto.resp.CustNameResultDto;
+import com.kuye.chydan.service.core.dto.resp.*;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -70,11 +68,34 @@ public interface CoreFeign {
 
 	/**
 	 * 查询支付方式名称
+	 *
 	 * @param
 	 * @return
 	 */
 	@PostMapping(value = "/core/organ/pay/meth/name")
 	R<String> queryPayMethName(@RequestBody PayMethQueryReqDto reqDto);
+
+
+	/**
+	 * 注册个人用户并申请证书
+	 * 查询注册信息
+	 *
+	 * @param reqDto
+	 * @return
+	 */
+	@PostMapping(value = "/core/contract/custEsealQuery")
+	R<CustEsealQueryRespDto> custEsealQuery(CustEsealQueryReqDto reqDto);
+
+	/**
+	 * 查询企业签章信息
+	 * @return
+	 */
+	@PostMapping("/core/enteseal/query")
+	R<EntEsealQueryRespDto> entEsealQuery(@RequestBody EntEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	@PostMapping(value = "/coreInnerInvoke/queryCustomerInfByCondition")
+	R<CoreCustomerInfReq> queryCustomerInfByConditionAddFromIn(@RequestBody CoreCustomerInfReq reqDto,@RequestHeader(SecurityConstants.FROM) String from);
 
 
 }
