@@ -9,6 +9,7 @@ import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
 import com.kuye.chydan.service.order.dto.resp.query.PayingQueryOrderRespDto;
+import com.kuye.chydan.service.order.dto.resp.query.QueryByAppRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -63,4 +64,12 @@ public interface WoopayOrderFeign {
 	 */
 	@PostMapping(value = "/api/order/customer/list")
 	SingleResponse<PayingQueryOrderRespDto> customerOrderList(@RequestBody PayingQueryOrderReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 *支付订单查询—小程序
+	 * @param req
+	 * @return
+	 */
+	@PostMapping(value = "/pay/queryByApp/inner")
+	public  SingleResponse<QueryByAppRespDto> payQueryByApp(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from)
 }
