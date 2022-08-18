@@ -102,6 +102,7 @@ public class QueryByAppRespDto {
 	/**
 	 * 订单信息
 	 */
+	@Data
 	public class OrderInfo {
 
 		/**
