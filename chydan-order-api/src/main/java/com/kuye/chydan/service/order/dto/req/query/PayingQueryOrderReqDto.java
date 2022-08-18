@@ -1,8 +1,5 @@
 package com.kuye.chydan.service.order.dto.req.query;
 
-import com.kuye.chydan.common.core.annotation.IsInteger;
-import com.kuye.chydan.common.core.annotation.NotContainSpecialChar;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
