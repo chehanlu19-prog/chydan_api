@@ -1,7 +1,10 @@
 package com.kuye.chydan.service.order.dto.resp.query;
 
-import com.kuye.chydan.service.order.dto.common.GoodInfo;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 /**
  * @author taoye
@@ -20,15 +23,155 @@ public class QueryByAppRespDto {
 	/**
 	 * 订单信息
 	 */
-	private OrdersInfo orderInfo;
+	private OrderInfo orderInfo;
 
 	/**
 	 * 商户信息
 	 */
-	private MerchantsInfo merchantInfo;
+	private MerchantInfo merchantInfo;
 
 	/**
 	 * 商品信息
 	 */
 	private GoodInfo goodInfo;
+
+	/**
+	 * 商品信息
+	 */
+	@Data
+	public static class GoodInfo{
+
+		/**
+		 * 商品名称
+		 */
+		private String goodName;
+
+		/**
+		 * 商品价格
+		 */
+		private int goodPrice;
+
+		/**
+		 * 数量
+		 */
+		private int quantity;
+
+		/**
+		 * 商品图片
+		 */
+		private String goodImage;
+
+		/**
+		 * 品牌名称
+		 */
+		private String mrchntName;
+
+		/**
+		 * 商品类目
+		 */
+		private String goodsCategory;
+
+		/**
+		 * 商品Id
+		 */
+		private String goodId;
+	}
+
+	/**
+	 * 商户信息
+	 */
+	@Data
+	public class MerchantInfo {
+
+		/**
+		 *商户号
+		 */
+		private	String merchantId;
+
+		/**
+		 *商户名称
+		 */
+		private	String merchantName;
+
+		/**
+		 *商家小程序id
+		 */
+		private	String appId;
+	}
+
+	/**
+	 * 订单信息
+	 */
+	public class OrderInfo {
+
+		/**
+		 * 订单号
+		 */
+		private String orderId;
+
+		/**
+		 *外部订单号
+		 */
+		private String outOrderId;
+
+		/**
+		 *订单状态
+		 */
+		private String orderStatus;
+
+		/**
+		 *订单标题
+		 */
+		private String subject;
+
+		/**
+		 *订单金额
+		 */
+		private BigDecimal orderAmt;
+
+		/**
+		 *优惠金额
+		 */
+		private BigDecimal discountAmt;
+
+		/**
+		 *用户已付金额
+		 */
+		private BigDecimal paidAmt;
+
+		/**
+		 *用户应付金额
+		 */
+		private BigDecimal payableAmt;
+
+		/**
+		 * 创建时间
+		 */
+		@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+		private LocalDateTime createTime;
+
+		/**
+		 * 支付完成时间
+		 */
+		@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+		private LocalDateTime paidTime;
+	}
+
+	/**
+	 * 用户信息
+	 */
+	@Data
+	public class CustomersInfo {
+
+		/**
+		 * 客户Id
+		 */
+		private String customerId;
+
+		/**
+		 * 客户名称
+		 */
+
+		private String customerName;
+	}
 }
