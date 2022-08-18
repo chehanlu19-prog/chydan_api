@@ -70,6 +70,6 @@ public interface WoopayOrderFeign {
 	 * @param req
 	 * @return
 	 */
-	@PostMapping(value = "/pay/queryByApp/inner")
-	public  SingleResponse<QueryByAppRespDto> payQueryByApp(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from)
+	@PostMapping(value = "/api/order/pay/queryByApp/inner")
+	public  SingleResponse<QueryByAppRespDto> payQueryByApp(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from);
 }
