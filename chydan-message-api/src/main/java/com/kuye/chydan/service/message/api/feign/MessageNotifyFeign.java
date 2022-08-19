@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
  * @date 2021-03-23 10:47:51
  * @Version 1.0
  */
-@FeignClient(value = "woopay-message-biz",contextId = "chydan-11")
+@FeignClient(value = "woopay-message-biz",contextId = "chydan-message-1")
 @Component
 public interface MessageNotifyFeign {
     /**

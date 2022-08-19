@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
  * @Version 1.0
  */
 @Component
-@FeignClient(value = "chydan-order-biz", contextId = "chydan-11")
+@FeignClient(value = "chydan-order-biz", contextId = "chydan-order-1")
 public interface WoopayOrderFeign {
 
 	/**

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
  * @date 2021-07-27 09:35:12
  * @Version 1.0
  */
-@FeignClient(value = "woopay-channel-cpcn", contextId = "chydan-11")
+@FeignClient(value = "woopay-channel-cpcn", contextId = "chydan-channel-1")
 @Component
 public interface CpcnServiceFeign {
 
