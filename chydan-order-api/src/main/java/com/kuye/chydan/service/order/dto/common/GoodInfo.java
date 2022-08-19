@@ -1,7 +1,8 @@
 package com.kuye.chydan.service.order.dto.common;
 
-import lombok.Builder;
-import lombok.Getter;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * @version 1.0
@@ -9,9 +10,10 @@ import lombok.Getter;
  * @Author: ali.lv
  * @Date: 2022/8/16 17:41
  */
-@Getter
-@Builder
-public class GoodInfo  {
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class GoodInfo {
 
 	/**
 	 * 商品名称
