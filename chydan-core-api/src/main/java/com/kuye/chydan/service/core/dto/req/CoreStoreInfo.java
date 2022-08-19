@@ -17,10 +17,7 @@
 
 package com.kuye.chydan.service.core.dto.req;
 
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.extension.activerecord.Model;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -33,7 +30,7 @@ import java.time.LocalDateTime;
  * @date 2022-01-10 14:37:29
  */
 @Data
-public class CoreStoreInfo extends Model<CoreStoreInfo> {
+public class CoreStoreInfo  {
 
 
     /**

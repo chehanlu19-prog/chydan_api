@@ -17,7 +17,6 @@
 
 package com.kuye.chydan.service.core.dto.resp;
 
-import com.baomidou.mybatisplus.extension.activerecord.Model;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -30,7 +29,7 @@ import lombok.Data;
  */
 @Data
 @ApiModel
-public class CoreOrganResultDto extends Model<CoreOrganResultDto> {
+public class CoreOrganResultDto  {
 
     @ApiModelProperty(value="机构编号")
     private String organId;
