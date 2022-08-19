@@ -20,7 +20,7 @@ import java.util.List;
  * @author: jiaB.Jin
  * @create: 2021-11-24 16:09
  **/
-@FeignClient(name = "woopay-core-biz", contextId = "1")
+@FeignClient(name = "woopay-core-biz", contextId = "chydan-11")
 @Component
 public interface CoreFeign {
 
