@@ -38,10 +38,10 @@ public interface ChydanOrderFeign {
 	R firstPayResultQuery(@RequestBody FirstPayResultQueryReq req);
 
 	@PostMapping("/api/order/pay/create")
-	R createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping("/api/order/setCusotmer")
-	R customerOrder(@RequestBody CustomerLoginReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse customerOrder(@RequestBody CustomerLoginReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping("/api/order/pay/paging/query")
 	R QuerypayListByApp(@RequestBody QueryPagingOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
