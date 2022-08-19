@@ -83,19 +83,36 @@ public interface CoreFeign {
 	 * @param reqDto
 	 * @return
 	 */
-	@PostMapping(value = "/core/contract/custEsealQuery")
+	@PostMapping(value = "/core/seal/customerSeal/query")
 	R<CustEsealQueryRespDto> custEsealQuery(CustEsealQueryReqDto reqDto);
 
 	/**
 	 * 查询企业签章信息
+	 *
 	 * @return
 	 */
-	@PostMapping("/core/enteseal/query")
+	@PostMapping("/core/seal/entSeal/query")
 	R<EntEsealQueryRespDto> entEsealQuery(@RequestBody EntEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	@PostMapping(value = "/coreInnerInvoke/queryCustomerInfByCondition")
-	R<CoreCustomerInfReq> queryCustomerInfByConditionAddFromIn(@RequestBody CoreCustomerInfReq reqDto,@RequestHeader(SecurityConstants.FROM) String from);
+	R<CoreCustomerInfReq> queryCustomerInfByConditionAddFromIn(@RequestBody CoreCustomerInfReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+
+	/**
+	 * 更新企业签章信息
+	 *
+	 * @return
+	 */
+	@PostMapping("/core/seal/entSeal/update")
+	R updateEntEseal(@RequestBody AcctEsealEntInfoReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 更新用户签章信息
+	 *
+	 * @return
+	 */
+	@PostMapping("/core/seal/customerSeal/update")
+	R updateCustomerEseal(@RequestBody CustEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }

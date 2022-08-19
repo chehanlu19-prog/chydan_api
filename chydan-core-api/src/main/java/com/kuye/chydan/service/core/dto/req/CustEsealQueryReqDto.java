@@ -19,5 +19,7 @@ public class CustEsealQueryReqDto  {
 	@ApiModelProperty("商户名称")
 	private String merchantName;
 
+	private String downloadStatus;
+
 
 }
