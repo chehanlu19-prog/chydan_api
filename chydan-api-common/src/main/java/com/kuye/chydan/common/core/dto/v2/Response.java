@@ -1,5 +1,6 @@
-package com.kuye.chydan.common.core.constant;
+package com.kuye.chydan.common.core.dto.v2;
 
+import com.kuye.chydan.common.core.constant.ResultCode;
 import io.swagger.annotations.ApiModel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

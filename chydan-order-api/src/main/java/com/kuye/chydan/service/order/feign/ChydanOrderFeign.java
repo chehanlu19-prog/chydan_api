@@ -4,7 +4,7 @@ package com.kuye.chydan.service.order.feign;
 import com.alibaba.fastjson.JSONObject;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.constant.R;
-import com.kuye.chydan.common.core.constant.SingleResponse;
+import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;

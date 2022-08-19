@@ -1,5 +1,6 @@
-package com.kuye.chydan.common.core.constant;
+package com.kuye.chydan.common.core.dto.v2;
 
+import com.kuye.chydan.common.core.constant.ResultCode;
 import lombok.Data;
 
 import java.util.ArrayList;
