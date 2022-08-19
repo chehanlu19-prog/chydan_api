@@ -1,8 +1,9 @@
 package com.kuye.chydan.service.message.api.feign;
 
 
+
 import com.kuye.chydan.common.core.constant.SecurityConstants;
-import com.kuye.chydan.common.core.util.R;
+import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.service.message.dto.MessageNotifyRequestDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
@@ -19,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
  */
 @FeignClient(value = "woopay-message-biz",contextId = "chydan-message-1")
 @Component
-public interface MessageNotifyFeign {
+public interface ChydanMessageNotifyFeign {
     /**
      * 发送消息通知
      *

@@ -1,8 +1,7 @@
 package com.kuye.chydan.service.order.dto.req.orderbizinfo;
 
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+
 import lombok.Data;
 
 /**
@@ -13,33 +12,24 @@ import lombok.Data;
  */
 
 @Data
-@ApiModel(value = "用户登录信息")
 public class CustomerLoginReqDto  {
 
-	@ApiModelProperty(value = "订单号")
 	private String outOrderId;
 
 
-	@ApiModelProperty(value = "用户号")
 	private String customerId;
 
-	@ApiModelProperty(value = "用户名")
 	private String customerName;
 
-	@ApiModelProperty(value = "用户手机号")
 	private String phoneNumber;
 
-	@ApiModelProperty(value = "识别号")
 	private String unionId;
 
 
-	@ApiModelProperty(value = "openId")
 	private String openId;
 
-	@ApiModelProperty(value = "设备信息")
 	private DevcInfo devcInfo;
 
-	@ApiModelProperty(value = "登录信息")
 	private LoginInfo loginInfo;
 
 }

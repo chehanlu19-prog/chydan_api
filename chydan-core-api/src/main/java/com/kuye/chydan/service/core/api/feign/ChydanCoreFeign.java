@@ -2,7 +2,7 @@ package com.kuye.chydan.service.core.api.feign;
 
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
-import com.kuye.chydan.common.core.util.R;
+import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.service.core.dto.req.*;
 import com.kuye.chydan.service.core.dto.resp.*;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -22,7 +22,7 @@ import java.util.List;
  **/
 @FeignClient(name = "woopay-core-biz", contextId = "chydan-core-1")
 @Component
-public interface CoreFeign {
+public interface ChydanCoreFeign {
 
 	@PostMapping(value = "/core/customer/login")
 	R customerLogin(@RequestBody CustomerLoginDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);

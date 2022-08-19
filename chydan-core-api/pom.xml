@@ -11,22 +11,29 @@
 
     <artifactId>chydan-core-api</artifactId>
     <dependencies>
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-data</artifactId>-->
+<!--		</dependency>-->
+<!--        &lt;!&ndash;core 工具类&ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>com.kuye</groupId>-->
+<!--            <artifactId>chydan-common-core</artifactId>-->
+<!--        </dependency>-->
+<!--        &lt;!&ndash;mybatis plus extension,包含了mybatis plus core&ndash;&gt;-->
+
+<!--        &lt;!&ndash;feign 工具类&ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>com.kuye</groupId>-->
+<!--            <artifactId>chydan-common-feign</artifactId>-->
+<!--        </dependency>-->
+
+		<!--feign 依赖-->
 		<dependency>
 			<groupId>com.kuye</groupId>
-			<artifactId>chydan-common-data</artifactId>
+			<artifactId>chydan-api-common</artifactId>
 		</dependency>
-        <!--core 工具类-->
-        <dependency>
-            <groupId>com.kuye</groupId>
-            <artifactId>chydan-common-core</artifactId>
-        </dependency>
-        <!--mybatis plus extension,包含了mybatis plus core-->
 
-        <!--feign 工具类-->
-        <dependency>
-            <groupId>com.kuye</groupId>
-            <artifactId>chydan-common-feign</artifactId>
-        </dependency>
     </dependencies>
 
 </project>

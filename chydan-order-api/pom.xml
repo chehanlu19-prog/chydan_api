@@ -14,24 +14,25 @@
 
 	<dependencies>
 		<!--core 工具类-->
-		<dependency>
-			<groupId>com.kuye</groupId>
-			<artifactId>chydan-common-core</artifactId>
-		</dependency>
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-core</artifactId>-->
+<!--		</dependency>-->
 		<!--mybatis plus extension,包含了mybatis plus core-->
 
 		<!--feign 工具类-->
-		<dependency>
-			<groupId>com.kuye</groupId>
-			<artifactId>chydan-common-feign</artifactId>
-		</dependency>
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-feign</artifactId>-->
+<!--		</dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>com.kuye</groupId>-->
+<!--            <artifactId>chydan-common-data</artifactId>-->
+<!--        </dependency>-->
+		<!--feign 依赖-->
         <dependency>
             <groupId>com.kuye</groupId>
-            <artifactId>chydan-common-data</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.alibaba</groupId>
-            <artifactId>fastjson</artifactId>
+            <artifactId>chydan-api-common</artifactId>
         </dependency>
     </dependencies>
 </project>

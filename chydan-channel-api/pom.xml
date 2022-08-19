@@ -13,16 +13,21 @@
 	<artifactId>chydan-channel-api</artifactId>
 
 	<dependencies>
-		<!--core 工具类-->
-		<dependency>
-			<groupId>com.kuye</groupId>
-			<artifactId>chydan-common-core</artifactId>
-		</dependency>
+<!--		&lt;!&ndash;core 工具类&ndash;&gt;-->
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-core</artifactId>-->
+<!--		</dependency>-->
 
-		<!--feign 工具类-->
+<!--		&lt;!&ndash;feign 工具类&ndash;&gt;-->
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-feign</artifactId>-->
+<!--		</dependency>-->
+
 		<dependency>
 			<groupId>com.kuye</groupId>
-			<artifactId>chydan-common-feign</artifactId>
+			<artifactId>chydan-api-common</artifactId>
 		</dependency>
     </dependencies>
 </project>

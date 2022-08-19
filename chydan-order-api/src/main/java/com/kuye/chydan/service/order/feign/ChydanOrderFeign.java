@@ -3,8 +3,8 @@ package com.kuye.chydan.service.order.feign;
 
 import com.alibaba.fastjson.JSONObject;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
-import com.kuye.chydan.common.core.dto.v2.SingleResponse;
-import com.kuye.chydan.common.core.util.R;
+import com.kuye.chydan.common.core.constant.R;
+import com.kuye.chydan.common.core.constant.SingleResponse;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
@@ -26,10 +26,11 @@ import org.springframework.web.bind.annotation.RequestHeader;
  */
 @Component
 @FeignClient(value = "chydan-order-biz", contextId = "chydan-order-1")
-public interface WoopayOrderFeign {
+public interface ChydanOrderFeign {
 
 	/**
 	 * 首款支付结果查询
+	 *
 	 * @param req
 	 * @return
 	 */
@@ -50,6 +51,7 @@ public interface WoopayOrderFeign {
 
 	/**
 	 * 首款微信支付
+	 *
 	 * @param reqDto
 	 * @return
 	 */
@@ -58,6 +60,7 @@ public interface WoopayOrderFeign {
 
 	/**
 	 * 用户订单列表查询
+	 *
 	 * @param req
 	 * @param from
 	 * @return
@@ -66,10 +69,11 @@ public interface WoopayOrderFeign {
 	SingleResponse<PayingQueryOrderRespDto> customerOrderList(@RequestBody PayingQueryOrderReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
-	 *支付订单查询—小程序
+	 * 支付订单查询—小程序
+	 *
 	 * @param req
 	 * @return
 	 */
 	@PostMapping(value = "/api/order/pay/queryByApp/inner")
-	public  SingleResponse<QueryByAppRespDto> payQueryByApp(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<QueryByAppRespDto> payQueryByApp(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from);
 }
