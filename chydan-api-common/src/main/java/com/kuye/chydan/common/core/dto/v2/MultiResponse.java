@@ -3,6 +3,7 @@ package com.kuye.chydan.common.core.dto.v2;
 import com.kuye.chydan.common.core.constant.ResultCode;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -13,7 +14,7 @@ import java.util.List;
  */
 
 @Data
-public class MultiResponse<T> extends Response {
+public class MultiResponse<T> extends Response implements Serializable {
 	private int total;
 	private Collection<T> data;
 

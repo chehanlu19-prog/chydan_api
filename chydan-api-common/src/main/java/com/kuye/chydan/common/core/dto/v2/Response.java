@@ -7,6 +7,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
+import java.io.Serializable;
+
 /**
  * @author hanlu.che
  * @date 2022/8/17 14:21
@@ -17,7 +19,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 @Accessors(chain = true)
 @ApiModel(value = "响应信息主体")
-public class Response {
+public class Response implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private boolean isSuccess;
 	private String errCode;

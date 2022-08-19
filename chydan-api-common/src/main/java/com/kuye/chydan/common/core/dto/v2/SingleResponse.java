@@ -3,13 +3,15 @@ package com.kuye.chydan.common.core.dto.v2;
 import com.kuye.chydan.common.core.constant.ResultCode;
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * @author hanlu.che
  * @date 2022/8/17 14:46
  */
 
 @Data
-public class SingleResponse<T> extends Response {
+public class SingleResponse<T> extends Response implements Serializable {
 	private T data;
 
 	public SingleResponse() {
