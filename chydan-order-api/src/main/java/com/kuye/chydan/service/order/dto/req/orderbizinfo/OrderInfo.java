@@ -19,6 +19,8 @@ import java.util.List;
 @NoArgsConstructor
 public class OrderInfo  {
 
+	private String sourceType;
+	private String sourceId;
 	private String outOrderId;
 	private String productCode;
 	private String orderSource;
