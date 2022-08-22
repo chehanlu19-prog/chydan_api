@@ -1,11 +1,8 @@
 package com.kuye.chydan.service.recon.dto;
 
-import com.kuye.chydan.common.core.dto.v2.Validate;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-
-import java.io.Serializable;
 
 
 /**
@@ -16,7 +13,7 @@ import java.io.Serializable;
  */
 @Data
 @ApiModel(value = "对账单下载请求业务参数")
-public class DownloadBillReqDto implements Serializable, Validate {
+public class DownloadBillReqDto {
 
 	/**
 	 * 商户号
@@ -39,8 +36,8 @@ public class DownloadBillReqDto implements Serializable, Validate {
 	private String billDate;
 
 
-	@Override
-	public void validateParam() {
+	//@Override
+	//public void validateParam() {
 		//必输性校验
 		//商户主体号
 //		if(StringUtils.isEmpty(organId)){
@@ -61,6 +58,6 @@ public class DownloadBillReqDto implements Serializable, Validate {
 //			throw new ParamValidateIllegalException(ParamValidateError.DATE_ILL);
 //		}
 
-	}
+	//}
 
 }

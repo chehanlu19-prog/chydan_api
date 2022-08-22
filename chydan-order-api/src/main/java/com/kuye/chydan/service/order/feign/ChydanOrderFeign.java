@@ -312,6 +312,15 @@ public interface ChydanOrderFeign {
 	@RequestMapping("/elec/book/findOne")
 	R<ElecBookPo> findOne(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 电子账簿查询
+	 *
+	 * @param elecBookBatchQueryReqDto
+	 * @return
+	 */
+	//TODO 临时使用，后期删除
+	@PostMapping("/elec/book/query")
+	R queryElecBook(@RequestBody ElecBookBatchQueryReqDto elecBookBatchQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	//TODO 临时使用，后期删除
 	@RequestMapping(value = "/orderlogfund/withdraw/query")
@@ -357,6 +366,7 @@ public interface ChydanOrderFeign {
 	 * @param amtSplitAcctReqDto
 	 * @return
 	 */
+	//TODO 临时使用，后期删除
 	@PostMapping("/acct/trade/split")
 	R<AmtSplitAcctRespDto> tradeAcctSplit(@RequestBody AmtSplitAcctReqDto amtSplitAcctReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
@@ -366,6 +376,7 @@ public interface ChydanOrderFeign {
 	 * @param outOrderId
 	 * @return
 	 */
+	//TODO 临时使用，后期删除
 	@RequestMapping(value = "/orderlogfund/recharge/query")
 	R<OrderLogFundDto> queryRecharge(@RequestParam("outOrderId") String outOrderId);
 }
