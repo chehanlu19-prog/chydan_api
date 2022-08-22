@@ -1,9 +1,12 @@
 package com.kuye.chydan.service.recon.dto;
 
 import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
+import com.kuye.chydan.common.core.dto.v2.Validate;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+
+import java.io.Serializable;
 
 
 /**
@@ -14,7 +17,7 @@ import lombok.Data;
  */
 @Data
 @ApiModel(value = "对账单下载请求业务参数")
-public class DownloadBillReqDto implements ApiReqContentDto {
+public class DownloadBillReqDto implements Serializable, Validate {
 
 	/**
 	 * 商户号

@@ -5,6 +5,7 @@ import com.kuye.chydan.common.core.annotation.MaxLength;
 import com.kuye.chydan.common.core.annotation.NotContainChinese;
 import com.kuye.chydan.common.core.annotation.NotNull;
 import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
+import com.kuye.chydan.common.core.dto.v2.Validate;
 import com.kuye.chydan.common.core.util.ParamValidateUtils;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -19,7 +20,7 @@ import java.io.Serializable;
  **/
 @Data
 @ApiModel(value = "客户修改手机号Dto")
-public class CustomerPhoneUpdDto implements ApiReqContentDto, Serializable {
+public class CustomerPhoneUpdDto implements Serializable, Validate {
 
     @ApiModelProperty(value = "客户号", required = true)
 	@NotNull
