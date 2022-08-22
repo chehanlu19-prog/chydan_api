@@ -49,7 +49,7 @@ public interface ChydanOrderFeign {
 	SingleResponse createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping("/api/order/setCusotmer")
-	SingleResponse customerOrder(@RequestBody CustomerLoginReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse customerOrder(@RequestBody OrderLinkCustomerReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping("/api/order/pay/paging/query")
 	R QuerypayListByApp(@RequestBody QueryPagingOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
