@@ -213,6 +213,7 @@ public interface ChydanOrderFeign {
 	/**
 	 * 账户分页查询
 	 */
+	//TODO  return的page 需要转换一下，mybatis自带的page没有
 	@PostMapping("/trans/acctinfomain/pageInfo")
 	R<Page<AcctInfoMainBookDto>> pageAcctInfo(@RequestParam("size")long size,
 											  @RequestParam("total")long total,
