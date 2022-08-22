@@ -299,4 +299,15 @@ public interface ChydanOrderFeign {
 	// TODO: 2022/8/22  这个controller 在order里面没有写，实现
 	@PostMapping(value = "/orderlogfund/recharge/update")
 	R<Boolean> updateOrderLogFund(@RequestBody OrderLogFundReqDto orderLogFund);
+
+	/**
+	 * 电子账簿查询
+	 *
+	 * @param acctNo
+	 * @param bookType
+	 * @return
+	 */
+	// TODO: 2022/8/22  这个controller 在order里面没有写，实现 
+	@RequestMapping("/elec/book/findOne")
+	R<ElecBookPo> findOne(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType, @RequestHeader(SecurityConstants.FROM) String from);
 }
