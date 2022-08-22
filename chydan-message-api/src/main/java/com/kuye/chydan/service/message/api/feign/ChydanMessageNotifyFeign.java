@@ -1,7 +1,5 @@
 package com.kuye.chydan.service.message.api.feign;
 
-
-
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.service.message.dto.MessageNotifyRequestDto;

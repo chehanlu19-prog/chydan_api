@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+            http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>com.kuye</groupId>
+		<artifactId>chydan-api</artifactId>
+		<version>1.0.3-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>chydan-recon-api</artifactId>
+
+	<dependencies>
+
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-data</artifactId>-->
+<!--		</dependency>-->
+<!--		&lt;!&ndash;core 工具类&ndash;&gt;-->
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-core</artifactId>-->
+<!--		</dependency>-->
+<!--		&lt;!&ndash;mybatis plus extension,包含了mybatis plus core&ndash;&gt;-->
+
+<!--		&lt;!&ndash;feign 工具类&ndash;&gt;-->
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-feign</artifactId>-->
+<!--		</dependency>-->
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-mq</artifactId>-->
+<!--		</dependency>-->
+		<!--feign 依赖-->
+		<dependency>
+			<groupId>com.kuye</groupId>
+			<artifactId>chydan-api-common</artifactId>
+		</dependency>
+	</dependencies>
+</project>
