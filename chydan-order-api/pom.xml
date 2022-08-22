@@ -34,5 +34,10 @@
             <groupId>com.kuye</groupId>
             <artifactId>chydan-api-common</artifactId>
         </dependency>
+		<dependency>
+			<groupId>com.kuye</groupId>
+			<artifactId>chydan-api-common</artifactId>
+		</dependency>
+
     </dependencies>
 </project>
