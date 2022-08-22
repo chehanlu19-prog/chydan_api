@@ -1,4 +1,4 @@
-package com.kuye.chydan.service.order.dto.req.loan;
+package com.kuye.chydan.service.order.dto.req;
 
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

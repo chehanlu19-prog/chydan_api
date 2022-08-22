@@ -6,12 +6,11 @@ import com.kuye.chydan.common.core.constant.Page;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
-import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
-import com.kuye.chydan.service.order.dto.OrderContractInfoDto;
-import com.kuye.chydan.service.order.dto.OrderLogFundDto;
+import com.kuye.chydan.service.order.dto.*;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.*;
+import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
@@ -379,4 +378,26 @@ public interface ChydanOrderFeign {
 	//TODO 临时使用，后期删除
 	@RequestMapping(value = "/orderlogfund/recharge/query")
 	R<OrderLogFundDto> queryRecharge(@RequestParam("outOrderId") String outOrderId);
+
+	/**
+	 * 新增客户操作流水日志
+	 *
+	 * @return
+	 */
+	@PostMapping("/credit/risk/customer/operate")
+	R custOperate(@RequestBody CustOperateLogReqDto req);
+
+	/**
+	 * 查询订阅通知
+	 */
+	@PostMapping("/cr/subscribe/query")
+	R<List<CrSubscribeRegInfoDto>> subscribeQuery(@RequestBody CrSubscribeRegInfoDto reqDto);
+
+	/**
+	 * 订阅通知
+	 */
+	@PostMapping("/cr/subscribe")
+	R subscribe(@RequestBody SubscribeReqDto reqDto);
+
+
 }
