@@ -245,4 +245,25 @@ public class OrderLogFundDto {
      * 收款方
      */
     private String cashier;
+
+	@ApiModelProperty(value = "付款方编号")
+	private String payerId;
+
+	@ApiModelProperty(value = "付款方名称")
+	private String payerName;
+
+	@ApiModelProperty(value = "收款方编号")
+	private String cashierId;
+
+	@ApiModelProperty(value = "收款方名称")
+	private String cashierName;
+
+	@ApiModelProperty(value = "完成时间")
+	private LocalDateTime compTime;
+
+	@ApiModelProperty(value = "返回码")
+	private String respCode;
+
+	@ApiModelProperty(value = "返回描述")
+	private String respMsg;
 }
