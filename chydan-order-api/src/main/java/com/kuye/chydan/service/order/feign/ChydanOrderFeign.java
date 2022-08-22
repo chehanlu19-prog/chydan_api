@@ -6,6 +6,8 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
+import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
+import com.kuye.chydan.service.order.dto.req.account.ElecAcctQueryReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
 import com.kuye.chydan.service.order.dto.resp.query.PayingQueryOrderRespDto;
@@ -15,6 +17,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 
 /**
@@ -76,4 +81,45 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping(value = "/api/order/pay/queryByApp/inner")
 	SingleResponse<QueryByAppRespDto> payQueryByApp(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 电子账户查询
+	 *
+	 * @param elecAcctQueryReqDto
+	 * @return
+	 */
+	//TODO 没有这个接口
+	@PostMapping("/elec/acct/query")
+	R queryElecAcct(@RequestBody ElecAcctQueryReqDto elecAcctQueryReqDto);
+
+
+	/**
+	 * 调上上签接口
+	 *
+	 * @return
+	 */
+	//TODO 没有这个接口
+	@PostMapping(value = "/order/eseal/bestSign")
+	R bestSign(@RequestBody BestSignReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 上上签下载签章图片至文件服务器
+	 *
+	 * @return
+	 */
+	//TODO 没有这个接口
+	@PostMapping(value = "/order/eseal/signatureImageDownload")
+	R signatureImageDownload(@RequestParam("account") String account);
+
+	/**
+	 * 批量下载企业签章信息
+	 *
+	 * @return
+	 */
+	//TODO 没有这个接口
+	@PostMapping("/order/eseal/download/batch")
+	R<List<AcctEsealEntInfoDto>> downloadEntEsealBatch(@RequestBody List<AcctEsealEntInfoDto> list, @RequestHeader(SecurityConstants.FROM) String from);
+
+
 }
