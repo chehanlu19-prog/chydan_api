@@ -397,7 +397,7 @@ public interface ChydanOrderFeign {
 	 * 订阅通知
 	 */
 	@PostMapping("/cr/subscribe")
-	R subscribe(@RequestBody SubscribeReqDto reqDto);
+	R subscribe(@RequestBody SubscribeNotiyReqDto reqDto);
 
 
 }

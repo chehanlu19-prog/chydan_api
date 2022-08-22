@@ -12,7 +12,7 @@ import java.util.List;
  * @create: 2022/1/7 2:55 下午
  **/
 @Data
-public class SubscribeReqDto {
+public class SubscribeNotiyReqDto {
 
 	@NotNull
 	private List<SubscribeList> subscribeList;
