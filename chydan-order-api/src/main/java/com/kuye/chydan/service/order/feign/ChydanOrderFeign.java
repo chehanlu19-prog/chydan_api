@@ -2,6 +2,8 @@ package com.kuye.chydan.service.order.feign;
 
 
 import com.alibaba.fastjson.JSONObject;
+import com.kuye.chydan.common.core.constant.Page;
+import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
@@ -202,6 +204,16 @@ public interface ChydanOrderFeign {
 	//TODO
 	@PostMapping("/trans/acctinfomain/getByAcctNo")
 	R<AcctInfoMainDto> getByAcctNo(@RequestParam("acctNo")String acctNo);
+
+
+	/**
+	 * 账户分页查询
+	 */
+	@PostMapping("/trans/acctinfomain/pageInfo")
+	R<Page<AcctInfoMainBookDto>> pageAcctInfo(@RequestParam("size")long size,
+											  @RequestParam("total")long total,
+											  @RequestParam("current")long current,
+											  @RequestBody AcctInfoMainBookDto acctInfoMain);
 
 
 	/**
