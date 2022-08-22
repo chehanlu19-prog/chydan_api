@@ -1,12 +1,6 @@
 package com.kuye.chydan.service.recon.dto;
 
-import com.sunyard.woopay.common.core.constant.enums.FileTypeEnum;
-import com.sunyard.woopay.common.core.constant.errorCodeEnums.ParamValidateError;
-import com.sunyard.woopay.common.core.dto.ApiReqContentDto;
-import com.sunyard.woopay.common.core.exception.ParamValidateIllegalException;
-import com.sunyard.woopay.common.core.exception.ParamValidateMissException;
-import com.sunyard.woopay.common.core.util.DateUtils;
-import com.sunyard.woopay.common.core.util.StringUtils;
+import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -47,23 +41,23 @@ public class DownloadBillReqDto implements ApiReqContentDto {
 	public void validateParam() {
 		//必输性校验
 		//商户主体号
-		if(StringUtils.isEmpty(organId)){
-			throw new ParamValidateMissException(ParamValidateError.ORGAN_ID_NO_ERROR);
-		}
-		if(StringUtils.isEmpty(fileType)){
-			throw new ParamValidateMissException(ParamValidateError.FILE_TYPE_NO_ERROR);
-		}
-		//对账单日期
-		if( StringUtils.isEmpty(billDate)){
-			throw new ParamValidateMissException(ParamValidateError.BILL_DATE_NO_ERROR);
-		}
+//		if(StringUtils.isEmpty(organId)){
+//			throw new ParamValidateMissException(ParamValidateError.ORGAN_ID_NO_ERROR);
+//		}
+//		if(StringUtils.isEmpty(fileType)){
+//			throw new ParamValidateMissException(ParamValidateError.FILE_TYPE_NO_ERROR);
+//		}
+//		//对账单日期
+//		if( StringUtils.isEmpty(billDate)){
+//			throw new ParamValidateMissException(ParamValidateError.BILL_DATE_NO_ERROR);
+//		}
 		//对账单日期（需根据账单类型判断不同的格式）
-		if(FileTypeEnum.DAY_BILL.getCode().equals(fileType) && (!DateUtils.isValidDate(this.billDate, DateUtils.FORMAT_YYYYMMDD))){
-			throw new ParamValidateIllegalException(ParamValidateError.DATE_ILL);
-		}
-		if(FileTypeEnum.MONTH_BILL.getCode().equals(fileType) && (!DateUtils.isValidDate(this.billDate, DateUtils.FORMAT_YYYYMM))){
-			throw new ParamValidateIllegalException(ParamValidateError.DATE_ILL);
-		}
+//		if(FileTypeEnum.DAY_BILL.getCode().equals(fileType) && (!DateUtils.isValidDate(this.billDate, DateUtils.FORMAT_YYYYMMDD))){
+//			throw new ParamValidateIllegalException(ParamValidateError.DATE_ILL);
+//		}
+//		if(FileTypeEnum.MONTH_BILL.getCode().equals(fileType) && (!DateUtils.isValidDate(this.billDate, DateUtils.FORMAT_YYYYMM))){
+//			throw new ParamValidateIllegalException(ParamValidateError.DATE_ILL);
+//		}
 
 	}
 
