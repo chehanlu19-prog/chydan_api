@@ -1,5 +1,7 @@
 package com.kuye.chydan.service.core.dto.req;
 
+import com.kuye.chydan.common.core.annotation.NotNull;
+import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -12,8 +14,14 @@ import lombok.Data;
 
 @Data
 @ApiModel(value = "机构名称查询")
-public class OrgNameQueryDto {
+public class OrgNameQueryDto implements ApiReqContentDto {
 
 	@ApiModelProperty(value = "机构号", required = true)
+	@NotNull
 	private String organId;
+
+	@Override
+	public void validateParam() {
+		
+	}
 }
