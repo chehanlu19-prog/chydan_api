@@ -1,5 +1,7 @@
 package com.kuye.chydan.common.core.constant;
 
+import lombok.Data;
+
 import java.io.Serializable;
 import java.util.List;
 
@@ -9,6 +11,7 @@ import java.util.List;
  * @Author: lvzhen
  * @Date: 2022/8/22 15:16
  */
+@Data
 public class Page<T> implements Serializable {
 	protected List<T> records;
 	protected long total;
