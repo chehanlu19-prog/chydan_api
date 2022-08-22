@@ -9,6 +9,7 @@ import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
 import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
+import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
 import com.kuye.chydan.service.order.dto.req.OrderLogFundReqDto;
 import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
@@ -279,4 +280,13 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/ord/gallery/create")
 	R<GalleryCreateRespDto> galleryCreate(@RequestBody GalleryCreateReqDto reqDto);
+
+	/**
+	 * 更新订单支付通道流水表
+	 *
+	 * @param reqDto
+	 * @return
+	 */
+	@PostMapping("/ord/gallery/update")
+	R galleryLogUpdate(@RequestBody GalleryLogUpdateReqDto reqDto);
 }
