@@ -142,7 +142,7 @@ public interface ChydanCoreFeign {
 	 *
 	 * @return
 	 */
-	@PostMapping("/core/seal/entSeal/query")
+	@PostMapping("/acctesealentinfo/query")
 	R<EntEsealQueryRespDto> entEsealQuery(@RequestBody EntEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
@@ -184,6 +184,14 @@ public interface ChydanCoreFeign {
 	 */
 	@PostMapping("/core/eseal/query")
 	R<CustEsealQueryRespDto> custEsealQuery(@RequestBody CustEsealQueryReqDto req);
+
+	/**
+	 * 下载个人签章
+	 *
+	 * @return
+	 */
+	@PostMapping("/core/eseal/download")
+	R custEsealDownload(@RequestBody CustEsealQueryReqDto req);
 
 
 	/**
