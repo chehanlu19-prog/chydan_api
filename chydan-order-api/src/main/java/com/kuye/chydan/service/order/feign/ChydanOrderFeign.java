@@ -118,6 +118,7 @@ public interface ChydanOrderFeign {
 	 * @param orderLogFund
 	 * @return
 	 */
+	// TODO: 2022/8/22  这个controller 在order里面没有写，实现
 	@PostMapping(value = "/orderlogfund/recharge/save")
 	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFundReqDto orderLogFund);
 	//TODO
@@ -289,4 +290,13 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/ord/gallery/update")
 	R galleryLogUpdate(@RequestBody GalleryLogUpdateReqDto reqDto);
+
+	/**
+	 * 更新充值订单
+	 * @param orderLogFund
+	 * @return
+	 */
+	// TODO: 2022/8/22  这个controller 在order里面没有写，实现
+	@PostMapping(value = "/orderlogfund/recharge/update")
+	R<Boolean> updateOrderLogFund(@RequestBody OrderLogFundReqDto orderLogFund);
 }
