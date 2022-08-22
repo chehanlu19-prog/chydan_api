@@ -299,7 +299,7 @@ public interface ChydanOrderFeign {
 	 */
 	// TODO: 2022/8/22  这个controller 在order里面没有写，实现
 	@PostMapping(value = "/orderlogfund/recharge/update")
-	R<Boolean> updateOrderLogFund(@RequestBody OrderLogFundReqDto orderLogFund);
+	R<Boolean> updateOrderLogFund(@RequestBody OrderLogFundDto orderLogFund);
 
 	/**
 	 * 电子账簿查询
@@ -360,4 +360,12 @@ public interface ChydanOrderFeign {
 	@PostMapping("/acct/trade/split")
 	R<AmtSplitAcctRespDto> tradeAcctSplit(@RequestBody AmtSplitAcctReqDto amtSplitAcctReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+
+	/**
+	 * 根据外部订单号查询充值订单
+	 * @param outOrderId
+	 * @return
+	 */
+	@RequestMapping(value = "/orderlogfund/recharge/query")
+	R<OrderLogFundDto> queryRecharge(@RequestParam("outOrderId") String outOrderId);
 }
