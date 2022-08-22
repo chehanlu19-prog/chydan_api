@@ -6,11 +6,10 @@ import com.kuye.chydan.common.core.constant.Page;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.service.order.dto.OrderContractInfoDto;
+import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
-import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
-import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
-import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
-import com.kuye.chydan.service.order.dto.req.OrderLogFundReqDto;
+import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
@@ -310,4 +309,42 @@ public interface ChydanOrderFeign {
 	// TODO: 2022/8/22  这个controller 在order里面没有写，实现 
 	@RequestMapping("/elec/book/findOne")
 	R<ElecBookPo> findOne(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	//TODO 临时使用，后期删除
+	@RequestMapping(value = "/orderlogfund/withdraw/query")
+	R<OrderLogFundDto> queryWithdraw(@RequestParam("outOrderId") String outOrderId);
+
+	//TODO 临时使用，后期删除
+	@PostMapping(value = "/orderlogfund/withdraw/save")
+	R<Boolean> saveWithdraw(@RequestBody OrderLogFundDto orderLogFundDto);
+
+	//TODO 临时使用，后期删除
+	@PostMapping(value = "/orderlogfund/withdraw/update")
+	R<Boolean> updateWithdraw(@RequestBody OrderLogFundDto orderLogFundDto);
+
+	/**
+	 * 根据订单id,下载分期合同
+	 * @return
+	 */
+	//TODO 临时使用，后期删除
+	@PostMapping(value = "/ordercontractinfo/contract/downloadByOrder")
+	R<String> downloadByOrder(@RequestBody ContractFIleReqDto apiReqContractDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 根据分期合同id,下载分期合同
+	 * @return
+	 */
+	//TODO 临时使用，后期删除
+	@PostMapping(value = "/ordercontractinfo/contract/downloadByContract")
+	R<String> downloadByContract(@RequestBody TsContractReqDto tsContractReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 根据用户id,查询用户的分期合同列表
+	 * @return
+	 */
+	//TODO 临时使用，后期删除
+	@PostMapping(value = "/ordercontractinfo/queryPageByCustomer")
+	R<List<OrderContractInfoDto>> queryTsPageByCustomer(@RequestBody QueryTsContractReqDto queryTsContractReqDto);
+
 }
