@@ -41,7 +41,7 @@ public enum SmsRespCodeEnum {
 	private static Map<String, SmsRespCodeEnum> map;
 
 	public static void put(String code, SmsRespCodeEnum smsRespCodeEnum) {
-		if (MapUtils.isEmpty(map)) {
+		if (map.isEmpty()) {
 			map = new HashMap<>();
 		}
 		map.put(code, smsRespCodeEnum);
