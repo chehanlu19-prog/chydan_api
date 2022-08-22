@@ -17,13 +17,11 @@
 
 package com.kuye.chydan.service.message.dto;
 
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.activerecord.Model;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 /**
  * 路由规则
@@ -32,17 +30,14 @@ import lombok.EqualsAndHashCode;
  * @date 2022-01-10 08:59:58
  */
 @Data
-@TableName("route_rule")
-@EqualsAndHashCode(callSuper = true)
+@AllArgsConstructor
+@NoArgsConstructor
 @ApiModel(value = "路由规则")
-public class RouteRule extends Model<RouteRule> {
-
-    private static final long serialVersionUID = 1L;
+public class RouteRule{
 
     /**
      * 路由规则编号
      */
-    @TableId
     @ApiModelProperty(value="路由规则编号")
     private String routeRuleId;
 

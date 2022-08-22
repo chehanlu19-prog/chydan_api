@@ -17,13 +17,11 @@
 
 package com.kuye.chydan.service.message.dto;
 
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.activerecord.Model;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 /**
  * 短信模板
@@ -32,17 +30,14 @@ import lombok.EqualsAndHashCode;
  * @date 2022-01-10 08:59:58
  */
 @Data
-@TableName("sms_template")
-@EqualsAndHashCode(callSuper = true)
+@AllArgsConstructor
+@NoArgsConstructor
 @ApiModel(value = "短信模板")
-public class SmsTemplate extends Model<SmsTemplate> {
-
-    private static final long serialVersionUID = 1L;
+public class SmsTemplate{
 
     /**
      * 数据规则编号
      */
-    @TableId
     @ApiModelProperty(value="数据规则编号")
     private String templateId;
 

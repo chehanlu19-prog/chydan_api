@@ -35,8 +35,6 @@ import lombok.NoArgsConstructor;
 @ApiModel(value = "签名规则")
 public class SignRule{
 
-    private static final long serialVersionUID = 1L;
-
     /**
      * 签名规则编号
      */

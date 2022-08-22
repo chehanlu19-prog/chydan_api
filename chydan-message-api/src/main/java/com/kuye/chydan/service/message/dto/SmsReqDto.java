@@ -1,7 +1,5 @@
 package com.kuye.chydan.service.message.dto;
 
-import com.sunyard.woopay.common.core.dto.Validate;
-import com.sunyard.woopay.common.core.util.StringUtils;
 import io.swagger.annotations.ApiModel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,7 +16,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @ApiModel(value = "短信发送请求参数")
-public class SmsReqDto implements Validate {
+public class SmsReqDto{
 	/**
 	 * 系统开户设置登录名
 	 */
@@ -48,22 +46,4 @@ public class SmsReqDto implements Validate {
 	 * 接收手机号码
 	 */
 	private String mobile;
-
-	@Override
-	public void validateParam() {
-
-		if(StringUtils.isEmpty(appid)){
-
-		}
-		if(StringUtils.isEmpty(appkey)){
-
-		}
-		if(StringUtils.isEmpty(content)){
-
-		}
-		if(StringUtils.isEmpty(mobile)){
-
-		}
-
-	}
 }
