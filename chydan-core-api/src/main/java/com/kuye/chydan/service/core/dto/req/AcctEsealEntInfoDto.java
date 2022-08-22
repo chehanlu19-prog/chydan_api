@@ -17,10 +17,8 @@
 
 package com.kuye.chydan.service.core.dto.req;
 
-
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
 
@@ -31,7 +29,7 @@ import java.time.LocalDateTime;
  * @date 2022-03-28 17:34:33
  */
 @Data
-public class AcctEsealEntInfoReq {
+public class AcctEsealEntInfoDto {
 
     private static final long serialVersionUID = 1L;
 
