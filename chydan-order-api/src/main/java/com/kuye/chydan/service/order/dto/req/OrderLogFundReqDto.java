@@ -32,7 +32,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @ApiModel(value = "资金操作订单流水表")
-public class OrderLogFund  {
+public class OrderLogFundReqDto  {
 
     private static final long serialVersionUID = 1L;
 

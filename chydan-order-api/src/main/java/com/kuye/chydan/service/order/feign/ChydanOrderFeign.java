@@ -9,7 +9,7 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
-import com.kuye.chydan.service.order.dto.req.OrderLogFund;
+import com.kuye.chydan.service.order.dto.req.OrderLogFundReqDto;
 import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
@@ -111,9 +111,13 @@ public interface ChydanOrderFeign {
 	@PostMapping("/order/eseal/download/batch")
 	R<List<AcctEsealEntInfoDto>> downloadEntEsealBatch(@RequestBody List<AcctEsealEntInfoDto> list, @RequestHeader(SecurityConstants.FROM) String from);
 
-
+	/**
+	 * 记录充值提现流水
+	 * @param orderLogFund
+	 * @return
+	 */
 	@PostMapping(value = "/orderlogfund/recharge/save")
-	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFund orderLogFund);
+	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFundReqDto orderLogFund);
 	//TODO
 	@PostMapping(value = "/trans/acctinfoelecbook/pageInfoBook")
 	R<List<AcctInfoMainBookDto>> pageInfoBook(@RequestParam("acctNo") String acctNo);
