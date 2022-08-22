@@ -119,7 +119,7 @@ public interface ChydanOrderFeign {
 	 */
 	// TODO: 2022/8/22  这个controller 在order里面没有写，实现
 	@PostMapping(value = "/orderlogfund/recharge/save")
-	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFundReqDto orderLogFund);
+	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFundDto orderLogFund);
 	//TODO
 	@PostMapping(value = "/trans/acctinfoelecbook/pageInfoBook")
 	R<List<AcctInfoMainBookDto>> pageInfoBook(@RequestParam("acctNo") String acctNo);

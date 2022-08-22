@@ -1,6 +1,5 @@
 package com.kuye.chydan.service.recon.dto;
 
-import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
 import com.kuye.chydan.common.core.dto.v2.Validate;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
