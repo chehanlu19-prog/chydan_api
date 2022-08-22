@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
  * @Version 1.0
  */
 
-@FeignClient(value = "chydan-recon-biz", contextId = "chydan-recon-1")
+@FeignClient(value = "woopay-recon-biz", contextId = "chydan-recon-1")
 public interface ChydanReconFeign {
 
 	@PostMapping("/reconciliation/billFile/getDownloadUrl")
