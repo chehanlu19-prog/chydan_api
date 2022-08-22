@@ -45,6 +45,13 @@ public class Response implements Serializable {
 		return response;
 	}
 
+	public static Response buildFailure(String errCode,String ErrMessage) {
+		Response response = new Response();
+		response.setSuccess(false);
+		response.setErrCode(errCode);
+		response.setErrMessage(ErrMessage);
+		return response;
+	}
 
 	public static Response buildFailure(ResultCode resultCode) {
 		Response response = new Response();
