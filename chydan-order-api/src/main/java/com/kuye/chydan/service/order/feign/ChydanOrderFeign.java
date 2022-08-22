@@ -6,6 +6,7 @@ import com.kuye.chydan.common.core.constant.Page;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.OrderContractInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
@@ -14,6 +15,7 @@ import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
+import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.query.PayingQueryOrderRespDto;
 import com.kuye.chydan.service.order.dto.resp.query.QueryByAppRespDto;
@@ -346,5 +348,16 @@ public interface ChydanOrderFeign {
 	//TODO 临时使用，后期删除
 	@PostMapping(value = "/ordercontractinfo/queryPageByCustomer")
 	R<List<OrderContractInfoDto>> queryTsPageByCustomer(@RequestBody QueryTsContractReqDto queryTsContractReqDto);
+
+	@PostMapping("/bankacctbindinfo/queryById")
+	R<BankAcctBindInfoDto> queryById(@RequestParam("bindLogId") String bindLogId, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 分账交易
+	 * @param amtSplitAcctReqDto
+	 * @return
+	 */
+	@PostMapping("/acct/trade/split")
+	R<AmtSplitAcctRespDto> tradeAcctSplit(@RequestBody AmtSplitAcctReqDto amtSplitAcctReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
