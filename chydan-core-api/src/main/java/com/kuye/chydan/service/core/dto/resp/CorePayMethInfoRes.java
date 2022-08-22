@@ -15,52 +15,51 @@
  * Author: woopay
  */
 
-package com.kuye.chydan.service.core.dto.req;
+package com.kuye.chydan.service.core.dto.resp;
 
-
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.time.LocalDateTime;
 
 /**
- * 收单路由
+ * 支付方式
  *
  * @author pigx code generator
- * @date 2021-11-19 16:30:57
+ * @date 2021-11-19 15:26:50
  */
 @Data
-public class CoreAcqRoute  {
+public class CorePayMethInfoRes  {
+private static final long serialVersionUID = 1L;
 
     /**
-     * 收单路由编号
+     * 支付方式编号
      */
-    private String id;
+    @ApiModelProperty(value="支付方式编号")
+    private String payMethId;
     /**
-     * 商户编号
+     * 支付方式名称
      */
-    private String merchantId;
+    @ApiModelProperty(value="支付方式名称")
+    private String payMethName;
     /**
-     * 收单通道编号
+     * 状态
      */
-    private String galleryId;
-    /**
-     * 资金方编号
-     */
-    private String funderId;
-    /**
-     * 标识状态
-     */
-    private String flagStatus;
+    @ApiModelProperty(value="状态")
+    private String status;
     /**
      * 删除标记
      */
+    @ApiModelProperty(value="删除标记")
     private String deletedFlag;
     /**
      * 创建时间
      */
+    @ApiModelProperty(value="创建时间")
     private LocalDateTime createdTime;
     /**
-     * 更新时间
+     * 修改时间
      */
+    @ApiModelProperty(value="修改时间")
     private LocalDateTime updatedTime;
     }

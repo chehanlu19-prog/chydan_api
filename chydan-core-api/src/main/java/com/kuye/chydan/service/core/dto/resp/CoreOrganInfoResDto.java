@@ -28,7 +28,7 @@ import java.time.LocalDateTime;
  * @date 2021-11-19 14:32:48
  */
 @Data
-public class CoreOrganInfo {
+public class CoreOrganInfoResDto {
 
 	/**
 	 * 编号
