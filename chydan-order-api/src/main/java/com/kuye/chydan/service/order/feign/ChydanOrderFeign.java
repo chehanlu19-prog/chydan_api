@@ -8,10 +8,12 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
+import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
 import com.kuye.chydan.service.order.dto.req.OrderLogFundReqDto;
 import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
+import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.query.PayingQueryOrderRespDto;
 import com.kuye.chydan.service.order.dto.resp.query.QueryByAppRespDto;
@@ -268,4 +270,13 @@ public interface ChydanOrderFeign {
 	//TODO
 	@DeleteMapping("/trans/acctinfoelecbook/{bookNo}")
 	R removeAcctBook(@PathVariable(value = "bookNo") String bookNo);
+
+	/**
+	 * 创建订单支付通道流水表
+	 *
+	 * @param reqDto
+	 * @return
+	 */
+	@PostMapping("/ord/gallery/create")
+	R<GalleryCreateRespDto> galleryCreate(@RequestBody GalleryCreateReqDto reqDto);
 }
