@@ -7,17 +7,15 @@ import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
-import com.kuye.chydan.service.order.dto.req.account.ElecAcctQueryReqDto;
+import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
+import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.query.PayingQueryOrderRespDto;
 import com.kuye.chydan.service.order.dto.resp.query.QueryByAppRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -84,17 +82,6 @@ public interface ChydanOrderFeign {
 
 
 	/**
-	 * 电子账户查询
-	 *
-	 * @param elecAcctQueryReqDto
-	 * @return
-	 */
-	//TODO 没有这个接口
-	@PostMapping("/elec/acct/query")
-	R queryElecAcct(@RequestBody ElecAcctQueryReqDto elecAcctQueryReqDto);
-
-
-	/**
 	 * 调上上签接口
 	 *
 	 * @return
@@ -122,4 +109,144 @@ public interface ChydanOrderFeign {
 	R<List<AcctEsealEntInfoDto>> downloadEntEsealBatch(@RequestBody List<AcctEsealEntInfoDto> list, @RequestHeader(SecurityConstants.FROM) String from);
 
 
+	//TODO
+	@PostMapping(value = "/trans/acctinfoelecbook/pageInfoBook")
+	R<List<AcctInfoMainBookDto>> pageInfoBook(@RequestParam("acctNo") String acctNo);
+
+	/**
+	 * 申请/追加营销池资金
+	 * @param mktPoolReqDto
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/elec/book/applyAndAppendElecBook")
+	R applyAndAppendElecBook(@RequestBody MktPoolReqDto mktPoolReqDto);
+
+	/**
+	 * 释放营销资金
+	 * @param mktPoolReqDto
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/elec/book/releaseElecBook")
+	R releaseElecBook(@RequestBody MktPoolReqDto mktPoolReqDto);
+
+	/**
+	 * 账簿内资金划转
+	 * @param transElecDto
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/elec/book/transElecBook")
+	R transElecBook(@RequestBody TransElecDto transElecDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 电子账簿查询
+	 *
+	 * @param acctNo
+	 * @param bookType
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/elec/book/findOneBook")
+	R<ElecBookPo> findOneBook(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 电子账簿查询
+	 *
+	 * @param bookNo
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/elec/book/query/bookNo")
+	R queryElecBook(@RequestParam("bookNo") String bookNo);
+
+
+	/**
+	 * 电子账簿创建
+	 *
+	 * @param elecBookCreateReqDto
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/elec/book/create")
+	R createElecBook(@RequestBody ElecBookCreateReqDto elecBookCreateReqDto);
+
+	/**
+	 * 电子账户查询
+	 */
+	//TODO
+	@PostMapping("/elec/acct/query")
+	R queryElecAcct(@RequestBody ElecAcctQueryReqDto elecAcctQueryReqDto);
+
+	/**
+	 * 电子账簿查询
+	 *
+	 * @param bookQueryReqDto
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/elec/book/findElecBook")
+	R<BookQueryRespDto> findElecBook(@RequestBody BookQueryReqDto bookQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 通过acctNo查询
+	 *
+	 * @param acctNo
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/trans/acctinfomain/getByAcctNo")
+	R<AcctInfoMainDto> getByAcctNo(@RequestParam("acctNo")String acctNo);
+
+
+	/**
+	 * 电子账户查询
+	 */
+	//TODO
+	@RequestMapping("/trans/acctinfomain/findOneAcct")
+	R<AcctInfoMainDto> findOneAcct(@RequestParam("blngSrcId") String blngSrcId, @RequestParam("blngSrcTp") String blngSrcTp, @RequestParam("galleryId") String galleryId,@RequestParam("outUserId") String outUserId);
+
+	/**
+	 * 电子账户新增
+	 */
+	//TODO
+	@PostMapping("/trans/acctinfomain/saveAcct")
+	R<AcctInfoMainDto> saveAcct(@RequestBody AcctInfoMainDto acctInfoMain);
+
+	/**
+	 * 电子账户修改
+	 */
+	//TODO
+	@PostMapping("/trans/acctinfomain/updateAcct")
+	R updateAcct(@RequestBody AcctInfoMainDto acctInfoMain);
+
+	/**
+	 * 电子账户删除
+	 * @param acctNo
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/trans/acctinfomain/removeAcct")
+	R removeAcct(@RequestParam("acctNo") String acctNo);
+
+
+	/**
+	 * 电子账簿查询(list)
+	 * @param acctNo
+	 * @return
+	 */
+	//TODO
+	@PostMapping("/trans/acctinfoelecbook/listBooks")
+	R<List<AcctInfoElecBook>> listBooks(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType);
+
+	/**
+	 * 电子账户删除
+	 * @param bookNo
+	 * @return
+	 */
+	//TODO
+	@DeleteMapping("/trans/acctinfoelecbook/{bookNo}")
+	R removeAcctBook(@PathVariable(value = "bookNo") String bookNo);
 }
