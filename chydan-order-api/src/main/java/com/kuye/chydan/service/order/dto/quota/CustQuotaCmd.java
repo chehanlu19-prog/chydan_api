@@ -1,8 +1,6 @@
 package com.kuye.chydan.service.order.dto.quota;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -12,7 +10,7 @@ import java.time.LocalDateTime;
  * @author chydan
  */
 @Data
-public class CreateQuotaDto{
+public class CustQuotaCmd {
 
 	/**
 	 * 额度类型：00 - 平台额度  10 - 专用额度
@@ -40,6 +38,16 @@ public class CreateQuotaDto{
 	private String merchantName;
 
 	/**
+	 * 资方ID
+	 */
+	private String funderId;
+
+	/**
+	 * 资方名称
+	 */
+	private String funderName;
+
+	/**
 	 * 授信额度
 	 */
 	private BigDecimal creditQuota;
@@ -64,10 +72,6 @@ public class CreateQuotaDto{
 	 */
 	private LocalDateTime tempQuotaExpiryDate;
 
-	/**
-	 * 1- 删除0 - 未删除, default 0
-	 */
-	private String deletedFlag;
 
 	/**
 	 * createdTime

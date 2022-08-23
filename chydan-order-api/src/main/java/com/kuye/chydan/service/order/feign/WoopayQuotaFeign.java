@@ -3,6 +3,8 @@ package com.kuye.chydan.service.order.feign;
 
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.service.order.dto.quota.CustQuotaCmd;
+import com.kuye.chydan.service.order.dto.quota.MchQuotaCmd;
 import com.kuye.chydan.service.order.dto.req.QuotaQueryReq;
 import com.kuye.chydan.service.order.dto.resp.UserQuotaResp;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -12,17 +14,58 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 
 /**
- * @author li.xiang
+ * @author hwx
  * @program: woopay
  * @description: 商户/客户额度feign服务
- * @date 2021-11-29 10:56:45
+ * @date 2022-08-22 10:56:45
  * @Version 1.0
  */
 @Component
 @FeignClient(value = "woopay-order-biz", contextId = "WoopayOrderQuotaFeign")
 public interface WoopayQuotaFeign {
 
+	/**
+	 * 查询额度信息
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
 	@PostMapping("/api/quota/queryQuota")
 	R<UserQuotaResp> queryQuota(@RequestBody QuotaQueryReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 生成客户额度信息
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/quota/cust/createQuota")
+	R createCustQuota(@RequestBody CustQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 生成商户额度信息
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/quota/mch/createQuota")
+	R createMchQuota(@RequestBody MchQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 修改客户额度信息
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/quota/cust/updateQuota")
+	R updateCustQuota(@RequestBody CustQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 修改商户额度信息
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/quota/mch/updateQuota")
+	R updateMchQuota(@RequestBody MchQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
