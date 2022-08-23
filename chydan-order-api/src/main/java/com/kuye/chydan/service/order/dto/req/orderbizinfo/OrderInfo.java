@@ -24,6 +24,7 @@ public class OrderInfo  {
 	private String outOrderId;
 	private String productCode;
 	private String orderSource;
+	private String orderType;
 	private String subject;
 	private String orderSumAmt;
 	private String overTime;
