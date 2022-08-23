@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 /**
  * @version 1.0
  * @Description 商品信息
@@ -25,7 +27,7 @@ public class GoodInfo {
 	/**
 	 * 商品价格
 	 */
-	private int goodPrice;
+	private BigDecimal goodPrice;
 
 	/**
 	 * 数量
