@@ -14,6 +14,7 @@ import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
+import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
@@ -400,5 +401,40 @@ public interface ChydanOrderFeign {
 	@PostMapping("/cr/subscribe")
 	R subscribe(@RequestBody SubscribeNotiyReqDto reqDto);
 
+	/**
+	 * 资金结算
+	 * @param settleBalanceReqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/acct/trade/settle")
+	R<SettleBalanceRespDto> tradeAcctSettle(@RequestBody SettleBalanceReqDto settleBalanceReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	@RequestMapping(value = "/ord/recon/actualRecon")
+	R<Boolean> actualRecon(@RequestParam("reconDate") String reconDate, @RequestHeader(SecurityConstants.FROM) String from);
+
+	@RequestMapping(value = "/orderlogsettle/findOne")
+	R<OrderLogSettleDto> findOneRecon(@RequestParam("organId") String organId, @RequestParam("billDate") String billDate, @RequestHeader(SecurityConstants.FROM) String from);
+
+	@RequestMapping(value = "/orderlogsettle/calc/inAmt")
+	R<CollectionPoDto> calcInAmt(@RequestParam("organId") String organId, @RequestParam("billDate") String billDate, @RequestHeader(SecurityConstants.FROM) String from);
+
+	@PostMapping(value = "/orderlogsettle/recordSettleLog")
+	R<Boolean> recordSettleLog(@RequestBody OrderLogSettleDto orderLogSettle, @RequestHeader(SecurityConstants.FROM) String from);
+
+	@PostMapping(value = "/orderlogsettle/updateSettleLog")
+	R<Boolean> updateSettleLog(OrderLogSettleDto orderLogSettle, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 统计商户在途账簿记账日内退款出金总额
+	 *
+	 * @param blngSrcId
+	 * @param blngSrcTp
+	 * @param acctDate
+	 * @param from
+	 * @return
+	 */
+	@RequestMapping("/acctlogtrade/count/out/pendAmt")
+	R<CollectionPoDto> countOutPendAmt(@RequestParam("blngSrcId") String blngSrcId, @RequestParam("blngSrcTp") String blngSrcTp, @RequestParam("galleryId") String galleryId, @RequestParam("acctDate") String acctDate, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
