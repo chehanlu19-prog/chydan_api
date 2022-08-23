@@ -16,6 +16,7 @@ import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
 import com.kuye.chydan.service.order.dto.resp.query.PayingQueryOrderRespDto;
 import com.kuye.chydan.service.order.dto.resp.query.QueryByAppRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -46,7 +47,7 @@ public interface ChydanOrderFeign {
 	R firstPayResultQuery(@RequestBody FirstPayResultQueryReq req);
 
 	@PostMapping("/api/order/pay/create")
-	SingleResponse createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<OrderInfoRes> createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping("/api/order/setCusotmer")
 	SingleResponse customerOrder(@RequestBody OrderLinkCustomerReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);

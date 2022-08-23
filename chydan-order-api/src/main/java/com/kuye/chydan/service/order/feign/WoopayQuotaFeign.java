@@ -1,8 +1,8 @@
 package com.kuye.chydan.service.order.feign;
 
 
+import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
-import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.service.order.dto.req.QuotaQueryReq;
 import com.kuye.chydan.service.order.dto.resp.UserQuotaResp;
 import org.springframework.cloud.openfeign.FeignClient;
