@@ -15,6 +15,7 @@ import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
+import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
@@ -48,7 +49,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping("/api/order/firstpay/result/query")
-	R firstPayResultQuery(@RequestBody FirstPayResultQueryReq req);
+	SingleResponse<FirstPayResultQueryRes> firstPayResultQuery(@RequestBody FirstPayResultQueryReq req);
 
 	@PostMapping("/api/order/pay/create")
 	SingleResponse<OrderInfoRes> createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
