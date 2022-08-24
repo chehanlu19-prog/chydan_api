@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.order.dto.resp.query;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
@@ -44,6 +45,7 @@ public class QueryByAppRespDto {
 	/**
 	 * 分期信息
 	 */
+	@NoArgsConstructor
 	@Data
 	public static class PayInfo{
 
@@ -108,6 +110,7 @@ public class QueryByAppRespDto {
 	/**
 	 * 商品信息
 	 */
+	@NoArgsConstructor
 	@Data
 	public static class GoodInfo{
 
@@ -150,6 +153,7 @@ public class QueryByAppRespDto {
 	/**
 	 * 商户信息
 	 */
+	@NoArgsConstructor
 	@Data
 	public class MerchantInfo {
 
@@ -173,6 +177,7 @@ public class QueryByAppRespDto {
 	 * 订单信息
 	 */
 	@Data
+	@NoArgsConstructor
 	public class OrderInfo {
 
 		/**
@@ -231,6 +236,7 @@ public class QueryByAppRespDto {
 	/**
 	 * 用户信息
 	 */
+	@NoArgsConstructor
 	@Data
 	public class CustomersInfo {
 

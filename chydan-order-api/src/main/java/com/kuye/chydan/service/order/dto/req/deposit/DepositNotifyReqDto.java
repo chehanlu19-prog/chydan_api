@@ -63,6 +63,12 @@ public class DepositNotifyReqDto  {
 	@ApiModelProperty(value = "保留字段")
 	private Object reserved;
 
+	/**
+	 * 资方id
+	 */
+	@ApiModelProperty(value = "资方id")
+	private String funderId;
+
 
 	/**
 	 * 保证金变动信息
