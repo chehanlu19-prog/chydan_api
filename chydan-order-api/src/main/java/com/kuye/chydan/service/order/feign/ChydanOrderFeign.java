@@ -6,11 +6,13 @@ import com.kuye.chydan.common.core.constant.Page;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
-import com.kuye.chydan.service.order.dto.*;
+import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
+import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
+import com.kuye.chydan.service.order.dto.OrderContractInfoDto;
+import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.*;
-import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.query.PayingQueryOrderReqDto;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
@@ -18,6 +20,7 @@ import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.query.PayingQueryOrderRespDto;
 import com.kuye.chydan.service.order.dto.resp.query.QueryByAppRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -117,18 +120,21 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 记录充值提现流水
+	 *
 	 * @param orderLogFund
 	 * @return
 	 */
 	// TODO: 2022/8/22  这个controller 在order里面没有写，实现
 	@PostMapping(value = "/orderlogfund/recharge/save")
 	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFundDto orderLogFund);
+
 	//TODO
 	@PostMapping(value = "/trans/acctinfoelecbook/pageInfoBook")
 	R<List<AcctInfoMainBookDto>> pageInfoBook(@RequestParam("acctNo") String acctNo);
 
 	/**
 	 * 申请/追加营销池资金
+	 *
 	 * @param mktPoolReqDto
 	 * @return
 	 */
@@ -138,6 +144,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 释放营销资金
+	 *
 	 * @param mktPoolReqDto
 	 * @return
 	 */
@@ -147,6 +154,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 账簿内资金划转
+	 *
 	 * @param transElecDto
 	 * @return
 	 */
@@ -212,7 +220,7 @@ public interface ChydanOrderFeign {
 	 */
 	//TODO
 	@PostMapping("/trans/acctinfomain/getByAcctNo")
-	R<AcctInfoMainDto> getByAcctNo(@RequestParam("acctNo")String acctNo);
+	R<AcctInfoMainDto> getByAcctNo(@RequestParam("acctNo") String acctNo);
 
 
 	/**
@@ -220,9 +228,9 @@ public interface ChydanOrderFeign {
 	 */
 	//TODO  return的page 需要转换一下，mybatis自带的page没有
 	@PostMapping("/trans/acctinfomain/pageInfo")
-	R<Page<AcctInfoMainBookDto>> pageAcctInfo(@RequestParam("size")long size,
-											  @RequestParam("total")long total,
-											  @RequestParam("current")long current,
+	R<Page<AcctInfoMainBookDto>> pageAcctInfo(@RequestParam("size") long size,
+											  @RequestParam("total") long total,
+											  @RequestParam("current") long current,
 											  @RequestBody AcctInfoMainBookDto acctInfoMain);
 
 
@@ -231,7 +239,7 @@ public interface ChydanOrderFeign {
 	 */
 	//TODO
 	@RequestMapping("/trans/acctinfomain/findOneAcct")
-	R<AcctInfoMainDto> findOneAcct(@RequestParam("blngSrcId") String blngSrcId, @RequestParam("blngSrcTp") String blngSrcTp, @RequestParam("galleryId") String galleryId,@RequestParam("outUserId") String outUserId);
+	R<AcctInfoMainDto> findOneAcct(@RequestParam("blngSrcId") String blngSrcId, @RequestParam("blngSrcTp") String blngSrcTp, @RequestParam("galleryId") String galleryId, @RequestParam("outUserId") String outUserId);
 
 	/**
 	 * 电子账户新增
@@ -249,6 +257,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 电子账户删除
+	 *
 	 * @param acctNo
 	 * @return
 	 */
@@ -259,6 +268,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 电子账簿查询(list)
+	 *
 	 * @param acctNo
 	 * @return
 	 */
@@ -268,6 +278,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 电子账户删除
+	 *
 	 * @param bookNo
 	 * @return
 	 */
@@ -295,6 +306,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 更新充值订单
+	 *
 	 * @param orderLogFund
 	 * @return
 	 */
@@ -337,6 +349,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 根据订单id,下载分期合同
+	 *
 	 * @return
 	 */
 	//TODO 临时使用，后期删除
@@ -345,6 +358,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 根据分期合同id,下载分期合同
+	 *
 	 * @return
 	 */
 	//TODO 临时使用，后期删除
@@ -353,6 +367,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 根据用户id,查询用户的分期合同列表
+	 *
 	 * @return
 	 */
 	//TODO 临时使用，后期删除
@@ -364,6 +379,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 分账交易
+	 *
 	 * @param amtSplitAcctReqDto
 	 * @return
 	 */
@@ -374,6 +390,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 根据外部订单号查询充值订单
+	 *
 	 * @param outOrderId
 	 * @return
 	 */
@@ -403,6 +420,7 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 资金结算
+	 *
 	 * @param settleBalanceReqDto
 	 * @param from
 	 * @return
@@ -436,5 +454,17 @@ public interface ChydanOrderFeign {
 	 */
 	@RequestMapping("/acctlogtrade/count/out/pendAmt")
 	R<CollectionPoDto> countOutPendAmt(@RequestParam("blngSrcId") String blngSrcId, @RequestParam("blngSrcTp") String blngSrcTp, @RequestParam("galleryId") String galleryId, @RequestParam("acctDate") String acctDate, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 查询订单信息
+	 *
+	 * @param dto
+	 * @param from
+	 * @return
+	 */
+	@RequestMapping("/api/order/query")
+	R<QueryOrderInfoResDto> queryOrderById(@RequestBody QueryOrderInfoReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
+
 
 }
