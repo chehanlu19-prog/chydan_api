@@ -34,7 +34,7 @@ public class UserQuotaResp {
     /**
      * 编号
      */
-    private String id;
+    private Long id;
     /**
      * 类型
      */

@@ -3,6 +3,7 @@ package com.kuye.chydan.service.order.feign;
 
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.dto.v2.Response;
 import com.kuye.chydan.service.order.dto.quota.CustQuotaCmd;
 import com.kuye.chydan.service.order.dto.quota.MchQuotaCmd;
 import com.kuye.chydan.service.order.dto.req.QuotaQueryReq;
@@ -40,7 +41,7 @@ public interface WoopayQuotaFeign {
 	 * @return
 	 */
 	@PostMapping("/api/quota/cust/createQuota")
-	R createCustQuota(@RequestBody CustQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Response createCustQuota(@RequestBody CustQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 生成商户额度信息
@@ -49,7 +50,7 @@ public interface WoopayQuotaFeign {
 	 * @return
 	 */
 	@PostMapping("/api/quota/mch/createQuota")
-	R createMchQuota(@RequestBody MchQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Response createMchQuota(@RequestBody MchQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 修改客户额度信息
@@ -58,7 +59,7 @@ public interface WoopayQuotaFeign {
 	 * @return
 	 */
 	@PostMapping("/api/quota/cust/updateQuota")
-	R updateCustQuota(@RequestBody CustQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Response updateCustQuota(@RequestBody CustQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 修改商户额度信息
@@ -67,5 +68,5 @@ public interface WoopayQuotaFeign {
 	 * @return
 	 */
 	@PostMapping("/api/quota/mch/updateQuota")
-	R updateMchQuota(@RequestBody MchQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Response updateMchQuota(@RequestBody MchQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }

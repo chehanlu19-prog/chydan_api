@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
  */
 @Data
 public class CustQuotaCmd {
+	private Long id;
 
 	/**
 	 * 额度类型：00 - 平台额度  10 - 专用额度

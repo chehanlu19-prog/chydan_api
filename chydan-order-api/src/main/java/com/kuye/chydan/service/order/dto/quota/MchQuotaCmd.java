@@ -12,6 +12,8 @@ import java.time.LocalDateTime;
 @Data
 public class MchQuotaCmd {
 
+	private Long id;
+
 	/**
 	 * 额度类型：平台额度  专用额度
 	 */
