@@ -464,7 +464,7 @@ public interface ChydanOrderFeign {
 	 * @param from
 	 * @return
 	 */
-	@RequestMapping("/api/order/query")
+	@PostMapping("/api/order/query")
 	R<QueryOrderInfoResDto> queryOrderById(@RequestBody QueryOrderInfoReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
