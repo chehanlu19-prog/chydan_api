@@ -1,6 +1,7 @@
-package com.kuye.chydan.service.order.dto.req.query;
+package com.kuye.chydan.service.order.dto.req.orderbizinfo;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * @author taoye
@@ -9,13 +10,14 @@ import lombok.Data;
  * @date 2022/8/18 12:15
  */
 @Data
+@NoArgsConstructor
 public class PayingQueryOrderReqDto {
 
 	/**
 	 * 用户id
 	 */
 
-	private String userId;
+	private String customerId;
 
 	/**
 	 * 商户号
@@ -33,11 +35,11 @@ public class PayingQueryOrderReqDto {
 	 * 当前页数
 	 */
 
-	private int pageNo;
+	private Integer pageNo;
 
 	/**
 	 * 查询笔数
 	 */
 
-	private int pageSize;
+	private Integer pageSize;
 }

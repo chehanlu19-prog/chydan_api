@@ -1,4 +1,4 @@
-package com.kuye.chydan.service.order.dto.resp.query;
+package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,6 +15,7 @@ import java.util.List;
  * @date 2022/8/18 14:09
  */
 @Data
+@NoArgsConstructor
 public class QueryByAppRespDto {
 
 	/**
@@ -47,7 +48,7 @@ public class QueryByAppRespDto {
 	 */
 	@NoArgsConstructor
 	@Data
-	public static class PayInfo{
+	public  class PayInfo{
 
 		/**
 		 * 支付单号
@@ -112,7 +113,7 @@ public class QueryByAppRespDto {
 	 */
 	@NoArgsConstructor
 	@Data
-	public static class GoodInfo{
+	public  class GoodInfo{
 
 		/**
 		 * 商品名称
