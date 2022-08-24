@@ -72,7 +72,7 @@ public class QueryByAppRespDto {
 		/**
 		 * 计划付款金额
 		 */
-		private String planPayAmt;
+		private BigDecimal planPayAmt;
 
 		/**
 		 * 计划付款时间
@@ -83,7 +83,7 @@ public class QueryByAppRespDto {
 		/**
 		 * 支付金额
 		 */
-		private String payAmt;
+		private BigDecimal payAmt;
 
 		/**
 		 * 支付时间
@@ -122,12 +122,12 @@ public class QueryByAppRespDto {
 		/**
 		 * 商品价格
 		 */
-		private int goodPrice;
+		private Integer goodPrice;
 
 		/**
 		 * 数量
 		 */
-		private int quantity;
+		private Integer quantity;
 
 		/**
 		 * 商品图片
