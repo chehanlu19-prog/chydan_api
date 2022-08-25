@@ -14,16 +14,17 @@ import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.PayingQueryOrderReqDto;
+import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
-import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.PayingQueryOrderRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
+import com.kuye.chydan.service.order.dto.resp.repay.CreateRepayRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
@@ -466,6 +467,27 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/api/order/query")
 	R<QueryOrderInfoResDto> queryOrderById(@RequestBody QueryOrderInfoReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 创建尾单
+	 *
+	 * @param dto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/order/repay/createRepay")
+	R<CreateRepayRespDto> createRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 创建尾单
+	 *
+	 * @param dto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/order/rapay/createOverdueRepay")
+	R<QueryOrderInfoResDto> createOverdueRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 }
