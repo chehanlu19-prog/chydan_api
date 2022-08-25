@@ -22,4 +22,7 @@ public class EntEsealQueryReqDto  {
 	@ApiModelProperty("通道编号")
 	private String galleryId;
 
+	@ApiModelProperty("收款id")
+	private String outUserId;
+
 }
