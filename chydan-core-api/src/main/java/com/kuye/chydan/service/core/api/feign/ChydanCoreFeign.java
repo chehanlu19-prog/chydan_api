@@ -12,16 +12,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
-
-
-
-
-
-
-
-
-
 /**
  * @description: 核心feign
  * @author: jiaB.Jin
