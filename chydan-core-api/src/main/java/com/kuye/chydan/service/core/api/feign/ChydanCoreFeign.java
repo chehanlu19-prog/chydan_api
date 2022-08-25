@@ -173,7 +173,7 @@ public interface ChydanCoreFeign {
 	 * @return
 	 */
 	@PostMapping("/core/eseal/query")
-	R<CustEsealQueryRespDto> custEsealQuery(@RequestBody CustEsealQueryReqDto req);
+	R<CustEsealQueryRespDto> custEsealQuery(@RequestBody CustEsealQueryReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 下载个人签章
