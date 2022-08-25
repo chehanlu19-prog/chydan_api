@@ -26,7 +26,7 @@ public class DiscountListDto {
 	 */
 	@NotNull
 	@ApiModelProperty(value="调整金额")
-	private String adjustAmt;
+	private String discountAmt;
 
 	/**
 	 * 调整活动编号
@@ -35,5 +35,21 @@ public class DiscountListDto {
 	@ApiModelProperty(value="调整活动编号")
 	private String activityId;
 
+	/**
+	 * 出账帐薄号
+	 */
+	@ApiModelProperty(value="出账帐薄号")
+	private String outAcctNo;
 
+	/**
+	 * 调整名称
+	 */
+	@ApiModelProperty(value="调整名称")
+	private String discountName;
+
+	/**
+	 * 营销类型
+	 */
+	@ApiModelProperty(value="营销类型")
+	private String discountType;
 }
