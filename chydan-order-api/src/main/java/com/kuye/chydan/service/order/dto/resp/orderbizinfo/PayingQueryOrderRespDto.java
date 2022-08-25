@@ -24,7 +24,7 @@ public class PayingQueryOrderRespDto {
 
 	@NoArgsConstructor
 	@Data
-	public class OrderInfo {
+	public static class OrderInfo {
 
 		private String orderId;
 		private String orderType;

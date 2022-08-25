@@ -48,7 +48,7 @@ public class QueryByAppRespDto {
 	 */
 	@NoArgsConstructor
 	@Data
-	public  class PayInfo{
+	public static class PayInfo {
 
 		/**
 		 * 支付单号
@@ -66,7 +66,7 @@ public class QueryByAppRespDto {
 		private String status;
 
 		/**
-		 *支付方式
+		 * 支付方式
 		 */
 		private String payType;
 
@@ -108,12 +108,13 @@ public class QueryByAppRespDto {
 		private BigDecimal refundDiscountAmt;
 
 	}
+
 	/**
 	 * 商品信息
 	 */
 	@NoArgsConstructor
 	@Data
-	public  class GoodInfo{
+	public static class GoodInfo {
 
 		/**
 		 * 商品名称
@@ -156,22 +157,22 @@ public class QueryByAppRespDto {
 	 */
 	@NoArgsConstructor
 	@Data
-	public class MerchantInfo {
+	public static class MerchantInfo {
 
 		/**
-		 *商户号
+		 * 商户号
 		 */
-		private	String merchantId;
+		private String merchantId;
 
 		/**
-		 *商户名称
+		 * 商户名称
 		 */
-		private	String merchantName;
+		private String merchantName;
 
 		/**
-		 *商家小程序id
+		 * 商家小程序id
 		 */
-		private	String appId;
+		private String appId;
 	}
 
 	/**
@@ -179,7 +180,7 @@ public class QueryByAppRespDto {
 	 */
 	@Data
 	@NoArgsConstructor
-	public class OrderInfo {
+	public static class OrderInfo {
 
 		/**
 		 * 订单号
@@ -187,37 +188,37 @@ public class QueryByAppRespDto {
 		private String orderId;
 
 		/**
-		 *外部订单号
+		 * 外部订单号
 		 */
 		private String outOrderId;
 
 		/**
-		 *订单状态
+		 * 订单状态
 		 */
 		private String orderStatus;
 
 		/**
-		 *订单标题
+		 * 订单标题
 		 */
 		private String subject;
 
 		/**
-		 *订单金额
+		 * 订单金额
 		 */
 		private BigDecimal orderAmt;
 
 		/**
-		 *优惠金额
+		 * 优惠金额
 		 */
 		private BigDecimal discountAmt;
 
 		/**
-		 *用户已付金额
+		 * 用户已付金额
 		 */
 		private BigDecimal paidAmt;
 
 		/**
-		 *用户应付金额
+		 * 用户应付金额
 		 */
 		private BigDecimal payableAmt;
 
@@ -239,7 +240,7 @@ public class QueryByAppRespDto {
 	 */
 	@NoArgsConstructor
 	@Data
-	public class CustomersInfo {
+	public static class CustomersInfo {
 
 		/**
 		 * 客户Id
