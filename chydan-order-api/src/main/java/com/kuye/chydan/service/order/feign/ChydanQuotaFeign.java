@@ -4,6 +4,7 @@ package com.kuye.chydan.service.order.feign;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.Response;
+import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.quota.CustQuotaCmd;
 import com.kuye.chydan.service.order.dto.quota.MchQuotaCmd;
 import com.kuye.chydan.service.order.dto.req.QuotaQueryReq;
@@ -22,8 +23,8 @@ import org.springframework.web.bind.annotation.RequestHeader;
  * @Version 1.0
  */
 @Component
-@FeignClient(value = "woopay-order-biz", contextId = "WoopayOrderQuotaFeign")
-public interface WoopayQuotaFeign {
+@FeignClient(value = "chydan-order-biz", contextId = "WoopayOrderQuotaFeign")
+public interface ChydanQuotaFeign {
 
 	/**
 	 * 查询额度信息
@@ -32,7 +33,7 @@ public interface WoopayQuotaFeign {
 	 * @return
 	 */
 	@PostMapping("/api/quota/queryQuota")
-	R<UserQuotaResp> queryQuota(@RequestBody QuotaQueryReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<UserQuotaResp> queryQuota(@RequestBody QuotaQueryReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 生成客户额度信息
