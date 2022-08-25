@@ -5,14 +5,17 @@ import com.alibaba.fastjson.JSONObject;
 import com.kuye.chydan.common.core.constant.Page;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.dto.v2.Response;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
 import com.kuye.chydan.service.order.dto.OrderContractInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
+import com.kuye.chydan.service.order.dto.quota.MchQuotaCmd;
 import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.*;
+import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
@@ -45,12 +48,19 @@ public interface ChydanOrderFeign {
 
 	/**
 	 * 首款支付结果查询
-	 *
 	 * @param req
 	 * @return
 	 */
 	@PostMapping("/api/order/firstpay/result/query")
 	SingleResponse<FirstPayResultQueryRes> firstPayResultQuery(@RequestBody FirstPayResultQueryReq req);
+
+	/**
+	 * 首款营销调整
+	 * @param reqDto
+	 * @return
+	 */
+	@PostMapping("/api/order/pay/discount")
+	SingleResponse payDiscount(@RequestBody PayDiscountReqDto reqDto);
 
 	@PostMapping("/api/order/pay/create")
 	SingleResponse<OrderInfoRes> createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
