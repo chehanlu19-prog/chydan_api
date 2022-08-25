@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 
 /**
  * 创建尾单
+ *
  * @author chydan
  */
 @Data
@@ -13,6 +14,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class CreateRepayReq {
 
+	private String sourceType;
+	private String sourceId;
 	private String bizChannel;
 	private String customerId;
 	private String payOrderId;
