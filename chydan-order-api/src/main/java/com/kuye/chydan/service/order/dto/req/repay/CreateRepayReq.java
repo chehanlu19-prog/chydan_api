@@ -16,7 +16,7 @@ public class CreateRepayReq {
 
 	private String sourceType;
 	private String sourceId;
-	private String bizChannel;
+	private String orderSource;
 	private String customerId;
 	private String payOrderId;
 	private String overTime;
