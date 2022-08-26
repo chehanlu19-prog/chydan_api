@@ -519,7 +519,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping("/api/order/repay/createRepay")
-	R<CreateRepayRespDto> createRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<CreateRepayRespDto> createRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 创建尾单
@@ -529,7 +529,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping("/api/order/rapay/createOverdueRepay")
-	R<QueryOrderInfoResDto> createOverdueRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<QueryOrderInfoResDto> createOverdueRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 }
