@@ -26,7 +26,6 @@ public class OverdueOrderInfo {
 	private String merchantLogo;
 	private String waitRepayAmt;
 	private String subject;
-	private String canStage;
 	private OverduePayInfo payInfoList;
 	private List<GoodInfo> goodInfos;
 }
