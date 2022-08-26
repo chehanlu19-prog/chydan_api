@@ -14,10 +14,6 @@ import java.util.List;
 @Data
 public class FirstPayResultQueryRes {
 
-	private String result;
-
-	private String resultMsg;
-
 	@ApiModelProperty("订单号")
 	private String orderId;
 
