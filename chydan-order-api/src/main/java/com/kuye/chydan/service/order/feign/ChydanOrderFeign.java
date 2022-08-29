@@ -34,6 +34,7 @@ import com.kuye.chydan.service.order.dto.req.account.ElecBookCreateReqDto;
 import com.kuye.chydan.service.order.dto.req.account.ElecBookPo;
 import com.kuye.chydan.service.order.dto.req.account.MktPoolReqDto;
 import com.kuye.chydan.service.order.dto.req.account.TransElecDto;
+import com.kuye.chydan.service.order.dto.req.contract.QueryContractReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.BestSignReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.CreateOrderReq;
@@ -50,6 +51,7 @@ import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
+import com.kuye.chydan.service.order.dto.resp.contract.QueryContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.discount.PayDiscountRes;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.FullPayQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
@@ -538,4 +540,8 @@ public interface ChydanOrderFeign {
 	@ApiOperation(value = "全额支付结果查询—小程序", notes = "全额支付结果查询—小程序")
 	@PostMapping(value = "/api/fullPay/res/query")
 	SingleResponse<FullPayQueryRespDto> fullPayQueryRes(@RequestBody FullPayQueryReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	@ApiOperation(value = "用户合同列表查询—小程序", notes = "用户合同列表查询—小程序")
+	@PostMapping(value = "/api/contract/queryPageByUser")
+	SingleResponse<Page<QueryContractRespDto>> queryPageByCustomer(@RequestBody QueryContractReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 }
