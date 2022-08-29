@@ -49,7 +49,7 @@ import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.discount.PayDiscountRes;
-import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfo;
+import com.kuye.chydan.service.order.dto.common.OrderInfo;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;

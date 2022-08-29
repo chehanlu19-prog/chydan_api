@@ -62,7 +62,7 @@ public class FullPayQueryRespDto {
 	 * 订单金额
 	 */
 	@ApiModelProperty(value = "订单金额")
-	private String orderAmt;
+	private BigDecimal orderAmt;
 
 	/**
 	 * 用户已付金额
