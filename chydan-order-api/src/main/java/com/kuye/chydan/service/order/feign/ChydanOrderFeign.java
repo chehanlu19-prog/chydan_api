@@ -537,5 +537,5 @@ public interface ChydanOrderFeign {
 
 	@ApiOperation(value = "全额支付结果查询—小程序", notes = "全额支付结果查询—小程序")
 	@PostMapping(value = "/api/fullPay/res/query")
-	SingleResponse<FullPayQueryRespDto> payQueryByApp(@RequestBody FullPayQueryReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<FullPayQueryRespDto> fullPayQueryRes(@RequestBody FullPayQueryReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 }
