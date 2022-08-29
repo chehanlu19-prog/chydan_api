@@ -536,7 +536,7 @@ public interface ChydanOrderFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/api/order/rapay/createOverdueRepay")
+	@PostMapping("/api/order/repay/createOverdueRepay")
 	SingleResponse<QueryOrderInfoResDto> createOverdueRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
