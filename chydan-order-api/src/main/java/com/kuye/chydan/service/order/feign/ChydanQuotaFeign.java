@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
  * @Version 1.0
  */
 @Component
-@FeignClient(value = "chydan-order-biz", contextId = "WoopayOrderQuotaFeign")
+@FeignClient(value = "chydan-order-biz", contextId = "ChydanQuotaFeign")
 public interface ChydanQuotaFeign {
 
 	/**
