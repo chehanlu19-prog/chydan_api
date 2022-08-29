@@ -10,6 +10,7 @@ import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
 import com.kuye.chydan.service.order.dto.OrderContractInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
+import com.kuye.chydan.service.order.dto.common.OrderInfo;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
 import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
@@ -37,6 +38,7 @@ import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.BestSignReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.CreateOrderReq;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.FirstPayResultQueryReq;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.FullPayQueryReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.OrderLinkCustomerReq;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.PayingQueryOrderReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryByAppReq;
@@ -49,11 +51,12 @@ import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.discount.PayDiscountRes;
-import com.kuye.chydan.service.order.dto.common.OrderInfo;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.FullPayQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateRepayRespDto;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -532,4 +535,7 @@ public interface ChydanOrderFeign {
 	SingleResponse<QueryOrderInfoResDto> createOverdueRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
+	@ApiOperation(value = "全额支付结果查询—小程序", notes = "全额支付结果查询—小程序")
+	@PostMapping(value = "/api/fullPay/res/query")
+	SingleResponse<FullPayQueryRespDto> payQueryByApp(@RequestBody FullPayQueryReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 }
