@@ -19,12 +19,12 @@ import java.util.List;
 @NoArgsConstructor
 public class PayingQueryOrderRespDto {
 
-	private List<OrderInfo> orderInfos;
+	private List<OrderInfoList> orderInfos;
 
 
 	@NoArgsConstructor
 	@Data
-	public static class OrderInfo {
+	public static class OrderInfoList {
 
 		private String orderId;
 		private String orderType;
