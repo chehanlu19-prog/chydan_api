@@ -45,6 +45,8 @@ import com.kuye.chydan.service.order.dto.req.orderbizinfo.PayingQueryOrderReqDto
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryByAppReq;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryOrderInfoReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryPagingOrderReq;
+import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundManagerReqDto;
+import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
@@ -57,6 +59,7 @@ import com.kuye.chydan.service.order.dto.resp.orderbizinfo.FullPayQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
+import com.kuye.chydan.service.order.dto.resp.refund.InvokeRefundRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateRepayRespDto;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -544,4 +547,23 @@ public interface ChydanOrderFeign {
 	@ApiOperation(value = "用户合同列表查询—小程序", notes = "用户合同列表查询—小程序")
 	@PostMapping(value = "/api/contract/queryPageByUser")
 	SingleResponse<Page<QueryContractRespDto>> queryPageByCustomer(@RequestBody QueryContractReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 订单申请退款
+	 * @param dto
+	 * @return
+	 */
+	@PostMapping("/api/order/invoke/refund")
+	SingleResponse<InvokeRefundRespDto> invokeRefund(@RequestBody InvokeRefundReqDto dto);
+
+	/**
+	 * 订单申请退款（管理端）
+	 * @param dto
+	 * @return
+	 */
+	@PostMapping("/api/order/invoke/refund")
+	@ApiOperation(value = "订单申请退款（管理端）", notes = "订单申请退款（管理端）")
+	SingleResponse<InvokeRefundRespDto> invokeRefundManager(@RequestBody InvokeRefundManagerReqDto dto);
+
+
 }
