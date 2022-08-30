@@ -4,6 +4,8 @@ import com.kuye.chydan.common.core.util.BeanUtils;
 import com.kuye.chydan.service.order.dto.req.account.AmtTradeAcctReqDto;
 import io.swagger.annotations.ApiModelProperty;
 
+import java.math.BigDecimal;
+
 /**
  * @author Nemo
  * @description TODO
@@ -62,7 +64,7 @@ public class AmtTradeAcctReqDtoBuilder extends AmtTradeAcctReqDto {
     }
 
     @ApiModelProperty(value = "记账金额")
-    public com.kuye.chydan.service.order.dto.builder.AmtTradeAcctReqDtoBuilder acctAmt(String acctAmt) {
+    public com.kuye.chydan.service.order.dto.builder.AmtTradeAcctReqDtoBuilder acctAmt(BigDecimal acctAmt) {
         this.setAcctAmt(acctAmt);
         return this;
     }

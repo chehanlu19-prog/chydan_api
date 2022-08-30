@@ -28,6 +28,10 @@ public class BookQueryReqDto implements Serializable, Validate {
     private String blngSrcId;
 
     @NotNull
+    @ApiModelProperty(value="所属源类型")
+    private String blngTp;
+
+    @NotNull
     @ApiModelProperty(value="电子账簿类型：01-收款账簿，02-退款备付金账簿，03-营销账簿，04-服务费账簿，05-资金账簿")
     private String bookType;
 

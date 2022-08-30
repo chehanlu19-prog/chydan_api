@@ -4,11 +4,14 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoReq;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoRespInfo;
+import com.kuye.chydan.service.order.dto.req.account.AmtTradeAcctReqDto;
+import com.kuye.chydan.service.order.dto.req.account.BookQueryReqDto;
+import com.kuye.chydan.service.order.dto.req.account.ElecBookPo;
+import com.kuye.chydan.service.order.dto.req.account.TransElecDto;
+import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -31,5 +34,42 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/queryFunder")
     SingleResponse<List<QueryAcctInfoRespInfo>> queryQuota(@RequestBody QueryAcctInfoReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 查询资方账户信息
+     * @param reqDto
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/queryAcctBookById")
+    SingleResponse<BookQueryRespDto> queryAcctBookById(@RequestBody BookQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 提现-账户(账簿)内划转 冻结转可用 可用转冻结
+     * @param transElecDto
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/withdraw/transAcctBooK")
+    SingleResponse transAcctBooK(@RequestBody TransElecDto transElecDto,@RequestHeader(SecurityConstants.FROM)String from);
+
+    /**
+     * 充值/提现 记账
+     * @param amtTradeAcctReqDto
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/withdraw/withRechargeAcctBooK")
+    SingleResponse withRechargeAcctBooK(@RequestBody AmtTradeAcctReqDto amtTradeAcctReqDto, @RequestHeader(SecurityConstants.FROM)String from);
+
+    /**
+     * 电子账簿查询
+     *
+     * @param acctNo
+     * @param bookType
+     * @return
+     */
+    @RequestMapping("/api/account/book/findOne")
+    SingleResponse<ElecBookPo> findOne(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType, @RequestHeader(SecurityConstants.FROM) String from);
 
 }

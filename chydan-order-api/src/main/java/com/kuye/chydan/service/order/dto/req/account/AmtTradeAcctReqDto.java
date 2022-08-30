@@ -8,6 +8,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 
 /**
  * 资金记账
@@ -44,7 +45,7 @@ public class AmtTradeAcctReqDto implements Serializable, Validate {
 
     @NotNull
     @ApiModelProperty(value="记账金额")
-    private String acctAmt;
+    private BigDecimal acctAmt;
 
     @ApiModelProperty(value="记账描述")
     private String description;
