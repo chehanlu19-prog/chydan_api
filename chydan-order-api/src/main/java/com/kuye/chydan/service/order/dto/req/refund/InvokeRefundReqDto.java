@@ -2,6 +2,8 @@ package com.kuye.chydan.service.order.dto.req.refund;
 
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 /**
  * Description:订单退款申请请求业务参数
  * User: li.xiang
@@ -49,6 +51,11 @@ public class InvokeRefundReqDto{
 	 * 退款原因
 	 */
 	private String reason;
+
+	/**
+	 * 请求时间
+	 */
+	private LocalDateTime reqTime;
 
 
 }

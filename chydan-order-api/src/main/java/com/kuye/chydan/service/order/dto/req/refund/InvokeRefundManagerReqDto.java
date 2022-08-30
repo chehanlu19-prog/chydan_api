@@ -4,6 +4,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 /**
  * Description:订单退款申请请求业务参数(管理端)
  * User: li.xiang
@@ -48,5 +50,10 @@ public class InvokeRefundManagerReqDto {
 	 */
 	@ApiModelProperty(value="退款原因")
 	private String reason;
+
+	/**
+	 * 请求时间
+	 */
+	private LocalDateTime reqTime;
 
 }
