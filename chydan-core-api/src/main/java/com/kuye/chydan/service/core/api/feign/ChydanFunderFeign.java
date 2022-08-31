@@ -1,0 +1,41 @@
+package com.kuye.chydan.service.core.api.feign;
+
+import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.service.core.dto.req.AcctFundRechargeDto;
+import com.kuye.chydan.service.core.dto.req.FunderWithdrawReqDto;
+import com.kuye.chydan.service.core.dto.resp.FunderRechargeRespContent;
+import com.kuye.chydan.service.core.dto.resp.FunderWithdrawRespDto;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+
+/**
+ * @author ：hwx
+ * @date ：Created in 2022/8/31 15:08
+ * @description：
+ * @modified By：
+ * @version:
+ */
+@FeignClient(name = "woopay-core-biz", contextId = "chydan-core-funder")
+public interface ChydanFunderFeign {
+
+    /**
+     * 资方提现
+     * @param reqDto
+     * @param from
+     * @return
+     */
+    @PostMapping(value = "/funder/acct/withdraw")
+    SingleResponse<FunderWithdrawRespDto> funderWithdraw(@RequestBody FunderWithdrawReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 资方充值
+     * @param reqDto
+     * @param from
+     * @return
+     */
+    @PostMapping(value = "/funder/acct/recharge")
+    SingleResponse<FunderRechargeRespContent> recharge(@RequestBody AcctFundRechargeDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
+}

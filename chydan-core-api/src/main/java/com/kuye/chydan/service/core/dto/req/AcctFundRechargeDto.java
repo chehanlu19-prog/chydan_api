@@ -82,6 +82,10 @@ public class AcctFundRechargeDto implements ApiReqContentDto {
     @ApiModelProperty(value = "账户类型：11=个人账户 12=企业账户")
     private String bankAccountType;
 
+    private String organId;
+
+    private String organType;
+
     @Override
     public void validateParam() {
         //必输性校验
