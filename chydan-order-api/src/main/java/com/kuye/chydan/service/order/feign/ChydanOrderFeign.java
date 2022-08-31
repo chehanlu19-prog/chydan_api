@@ -10,7 +10,6 @@ import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
 import com.kuye.chydan.service.order.dto.OrderContractInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
-import com.kuye.chydan.service.order.dto.common.OrderInfo;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
 import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
@@ -58,6 +57,7 @@ import com.kuye.chydan.service.order.dto.resp.contract.QueryContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.discount.PayDiscountRes;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.FullPayQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.PayingQueryOrderRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.refund.InvokeRefundRespDto;
@@ -142,7 +142,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/api/order/customer/list")
-	SingleResponse<List<OrderInfo>> customerOrderList(@RequestBody PayingQueryOrderReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<List<PayingQueryOrderRespDto.OrderInfoList>> customerOrderList(@RequestBody PayingQueryOrderReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 支付订单查询—小程序
