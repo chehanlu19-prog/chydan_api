@@ -48,6 +48,7 @@ import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryPagingOrderReq;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundManagerReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
+import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
 import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
@@ -61,6 +62,7 @@ import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.refund.InvokeRefundRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateRepayRespDto;
+import com.kuye.chydan.service.order.dto.resp.repay.QueryRepayResultRes;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
@@ -101,6 +103,15 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/api/order/pay/discount")
 	SingleResponse<PayDiscountRes> payDiscount(@RequestBody PayDiscountReqDto reqDto);
+
+	/**
+	 * 尾款支付结果查询
+	 * @param req
+	 * @return
+	 */
+	@PostMapping("/api/order/repayment/result/query")
+	SingleResponse<QueryRepayResultRes> repayResultQuery(@RequestBody QueryRepayResultReq req);
+
 
 	@PostMapping("/api/order/pay/create")
 	SingleResponse<OrderInfoRes> createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
