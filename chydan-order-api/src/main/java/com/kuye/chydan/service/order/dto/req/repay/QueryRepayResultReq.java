@@ -18,4 +18,8 @@ public class QueryRepayResultReq{
 
     private String repayOrderId;
 
+	public static QueryRepayResultReq build(String repayOrderId) {
+		return new QueryRepayResultReq(repayOrderId);
+	}
+
 }

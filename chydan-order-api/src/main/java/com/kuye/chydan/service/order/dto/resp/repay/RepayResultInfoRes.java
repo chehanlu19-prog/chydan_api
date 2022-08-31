@@ -32,6 +32,16 @@ public class RepayResultInfoRes {
     private String sourceType;
 
 	/**
+	 * 订单状态
+	 */
+	private String orderStatus;
+
+	/**
+	 * 订单标题
+	 */
+	private String subject;
+
+	/**
 	 * 优惠金额
 	 */
 	private String discountAmt;
@@ -45,6 +55,11 @@ public class RepayResultInfoRes {
 	 * 用户已付金额
 	 */
 	private String paidAmt;
+
+	/**
+	 * 用户应付金额
+	 */
+	private String payableAmt;
 
     /**
      * 创建时间

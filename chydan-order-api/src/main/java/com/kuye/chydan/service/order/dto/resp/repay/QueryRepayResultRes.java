@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.order.dto.resp.repay;
 
+import com.kuye.chydan.service.order.dto.common.DiscountInfo;
 import lombok.Data;
 
 import java.util.List;
@@ -23,4 +24,9 @@ public class QueryRepayResultRes {
 	 * 还款金额
 	 */
 	private String repaymentAmount;
+
+	/**
+	 * 营销调整信息
+	 */
+	private List<DiscountInfo> discountInfo;
 }
