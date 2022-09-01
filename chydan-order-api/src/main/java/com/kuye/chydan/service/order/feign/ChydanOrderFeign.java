@@ -61,6 +61,7 @@ import com.kuye.chydan.service.order.dto.resp.orderbizinfo.PayingQueryOrderRespD
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.refund.InvokeRefundRespDto;
+import com.kuye.chydan.service.order.dto.resp.repay.CreateOverdueRepayRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateRepayRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.QueryRepayResultRes;
 import io.swagger.annotations.ApiOperation;
@@ -548,7 +549,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping("/api/order/repay/createOverdueRepay")
-	SingleResponse<QueryOrderInfoResDto> createOverdueRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<CreateOverdueRepayRespDto> createOverdueRepay(@RequestBody CreateRepayReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	@ApiOperation(value = "全额支付结果查询—小程序", notes = "全额支付结果查询—小程序")
