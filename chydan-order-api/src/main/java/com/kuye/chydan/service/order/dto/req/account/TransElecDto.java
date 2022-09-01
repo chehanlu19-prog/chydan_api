@@ -40,7 +40,15 @@ public class TransElecDto implements Serializable, Validate {
     @ApiModelProperty(value="操作金额")
     private String transAmt;
 
+    /**
+     * 通道id
+     */
     private String galleryId;
+
+    /**
+     * 流水号
+     */
+    private String tradeNo;
 
     @Override
     public void validateParam() {

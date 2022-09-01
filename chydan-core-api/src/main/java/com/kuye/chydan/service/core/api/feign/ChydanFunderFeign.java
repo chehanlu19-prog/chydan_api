@@ -4,6 +4,8 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.core.dto.req.AcctFundRechargeDto;
 import com.kuye.chydan.service.core.dto.req.FunderWithdrawReqDto;
+import com.kuye.chydan.service.core.dto.req.QueryFunderReqDto;
+import com.kuye.chydan.service.core.dto.resp.AcctInfoRespDto;
 import com.kuye.chydan.service.core.dto.resp.FunderRechargeRespContent;
 import com.kuye.chydan.service.core.dto.resp.FunderWithdrawRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -27,7 +29,7 @@ public interface ChydanFunderFeign {
      * @param from
      * @return
      */
-    @PostMapping(value = "/funder/acct/withdraw")
+    @PostMapping(value = "/core/funder/acct/withdraw")
     SingleResponse<FunderWithdrawRespDto> funderWithdraw(@RequestBody FunderWithdrawReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
 
     /**
@@ -36,6 +38,15 @@ public interface ChydanFunderFeign {
      * @param from
      * @return
      */
-    @PostMapping(value = "/funder/acct/recharge")
+    @PostMapping(value = "/core/funder/acct/recharge")
     SingleResponse<FunderRechargeRespContent> recharge(@RequestBody AcctFundRechargeDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 资方账户信息查询
+     * @param dto
+     * @param from
+     * @return
+     */
+    @PostMapping(value = "/core/funder/acct/query")
+    AcctInfoRespDto queryFunderAccount(QueryFunderReqDto dto,@RequestHeader(SecurityConstants.FROM) String from);
 }
