@@ -35,6 +35,7 @@ import com.kuye.chydan.service.order.dto.req.account.MktPoolReqDto;
 import com.kuye.chydan.service.order.dto.req.account.TransElecDto;
 import com.kuye.chydan.service.order.dto.req.contract.QueryContractReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
+import com.kuye.chydan.service.order.dto.req.discount.RepayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.BestSignReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.CreateOrderReq;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.FirstPayResultQueryReq;
@@ -104,6 +105,14 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/api/order/pay/discount")
 	SingleResponse<PayDiscountRes> payDiscount(@RequestBody PayDiscountReqDto reqDto);
+
+	/**
+	 * 尾款营销调整
+	 * @param reqDto
+	 * @return
+	 */
+	@PostMapping("/api/order/repayment/discount")
+	SingleResponse<PayDiscountRes> repayDiscount(@RequestBody RepayDiscountReqDto reqDto);
 
 	/**
 	 * 尾款支付结果查询
