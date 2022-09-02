@@ -234,4 +234,22 @@ public interface ChydanCoreFeign {
 	 */
 	@PostMapping("/core/seal/customerSeal/update")
 	R updateCustomerEseal(@RequestBody CustEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 更新用户签章信息
+	 *
+	 * @return
+	 */
+	@PostMapping("/core/funder/acct/query")
+	AcctInfoRespDto queryFunderAcct(@RequestBody QueryFunderReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 根据商户创建商品信息
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	SingleResponse<CreateGoodInfoResDto> createGoodInfo(@RequestBody OrganInfoQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
