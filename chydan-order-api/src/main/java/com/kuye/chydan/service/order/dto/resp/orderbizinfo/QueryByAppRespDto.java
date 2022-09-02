@@ -2,6 +2,7 @@ package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import com.kuye.chydan.service.order.dto.common.CustomerInfo;
 import com.kuye.chydan.service.order.dto.common.DeferredPayInfo;
+import com.kuye.chydan.service.order.dto.common.DiscountInfo;
 import com.kuye.chydan.service.order.dto.common.GoodInfo;
 import com.kuye.chydan.service.order.dto.common.MerchantInfo;
 import com.kuye.chydan.service.order.dto.common.OrderInfo;
@@ -45,4 +46,5 @@ public class QueryByAppRespDto {
 	 */
 	private List<DeferredPayInfo> payInfo;
 
+	private List<DiscountInfo> discountInfos;
 }
