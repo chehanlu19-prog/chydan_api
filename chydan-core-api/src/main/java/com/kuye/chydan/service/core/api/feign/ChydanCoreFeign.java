@@ -243,14 +243,4 @@ public interface ChydanCoreFeign {
 	@PostMapping("/core/funder/acct/query")
 	AcctInfoRespDto queryFunderAcct(@RequestBody QueryFunderReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-
-	/**
-	 * 根据商户创建商品信息
-	 * @param reqDto
-	 * @param from
-	 * @return
-	 */
-	@PostMapping("/core/organ/create/goodInfo")
-	SingleResponse<CreateGoodInfoResDto> createGoodInfo(@RequestBody OrganInfoQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
 }
