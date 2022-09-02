@@ -2,6 +2,8 @@ package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.service.core.dto.account.BankAcctListRespDto;
+import com.kuye.chydan.service.core.dto.account.BankAcctReqDto;
 import com.kuye.chydan.service.core.dto.req.AcctFundRechargeDto;
 import com.kuye.chydan.service.core.dto.req.FunderWithdrawReqDto;
 import com.kuye.chydan.service.core.dto.req.QueryFunderReqDto;
@@ -49,4 +51,13 @@ public interface ChydanFunderFeign {
      */
     @PostMapping(value = "/core/funder/acct/query")
     AcctInfoRespDto queryFunderAccount(QueryFunderReqDto dto,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     *
+     * @param reqDto
+     * @param from
+     * @return
+     */
+    @PostMapping(value = "/core/funder/bankacct/query")
+    SingleResponse<BankAcctListRespDto> queryBankAcct(@RequestBody BankAcctReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
 }
