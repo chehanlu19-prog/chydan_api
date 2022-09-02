@@ -250,6 +250,7 @@ public interface ChydanCoreFeign {
 	 * @param from
 	 * @return
 	 */
+	@PostMapping("/core/organ/create/goodInfo")
 	SingleResponse<CreateGoodInfoResDto> createGoodInfo(@RequestBody OrganInfoQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
