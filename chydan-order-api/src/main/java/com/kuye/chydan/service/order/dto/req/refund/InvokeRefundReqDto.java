@@ -57,5 +57,9 @@ public class InvokeRefundReqDto{
 	 */
 	private LocalDateTime reqTime;
 
+	/**
+	 * 退款来源
+	 */
+	private String source;
 
 }
