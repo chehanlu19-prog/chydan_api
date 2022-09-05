@@ -8,20 +8,16 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
-import com.kuye.chydan.service.order.dto.OrderContractInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
 import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
-import com.kuye.chydan.service.order.dto.req.ContractFIleReqDto;
 import com.kuye.chydan.service.order.dto.req.CustOperateLogReqDto;
 import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
 import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
 import com.kuye.chydan.service.order.dto.req.OrderLogSettleDto;
-import com.kuye.chydan.service.order.dto.req.QueryTsContractReqDto;
 import com.kuye.chydan.service.order.dto.req.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
-import com.kuye.chydan.service.order.dto.req.TsContractReqDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoElecBook;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
@@ -33,6 +29,7 @@ import com.kuye.chydan.service.order.dto.req.account.ElecBookCreateReqDto;
 import com.kuye.chydan.service.order.dto.req.account.ElecBookPo;
 import com.kuye.chydan.service.order.dto.req.account.MktPoolReqDto;
 import com.kuye.chydan.service.order.dto.req.account.TransElecDto;
+import com.kuye.chydan.service.order.dto.req.contract.DownloadContractReqDto;
 import com.kuye.chydan.service.order.dto.req.contract.QueryContractReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.RepayDiscountReqDto;
@@ -54,6 +51,7 @@ import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
+import com.kuye.chydan.service.order.dto.resp.contract.DownloadContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.QueryContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.discount.PayDiscountRes;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.FullPayQueryRespDto;
@@ -420,33 +418,6 @@ public interface ChydanOrderFeign {
 	@PostMapping(value = "/orderlogfund/withdraw/update")
 	R<Boolean> updateWithdraw(@RequestBody OrderLogFundDto orderLogFundDto);
 
-	/**
-	 * 根据订单id,下载分期合同
-	 *
-	 * @return
-	 */
-	//TODO 临时使用，后期删除
-	@PostMapping(value = "/ordercontractinfo/contract/downloadByOrder")
-	R<String> downloadByOrder(@RequestBody ContractFIleReqDto apiReqContractDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
-	 * 根据分期合同id,下载分期合同
-	 *
-	 * @return
-	 */
-	//TODO 临时使用，后期删除
-	@PostMapping(value = "/ordercontractinfo/contract/downloadByContract")
-	R<String> downloadByContract(@RequestBody TsContractReqDto tsContractReqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
-	 * 根据用户id,查询用户的分期合同列表
-	 *
-	 * @return
-	 */
-	//TODO 临时使用，后期删除
-	@PostMapping(value = "/ordercontractinfo/queryPageByCustomer")
-	R<List<OrderContractInfoDto>> queryTsPageByCustomer(@RequestBody QueryTsContractReqDto queryTsContractReqDto);
-
 	@PostMapping("/bankacctbindinfo/queryById")
 	R<BankAcctBindInfoDto> queryById(@RequestParam("bindLogId") String bindLogId, @RequestHeader(SecurityConstants.FROM) String from);
 
@@ -586,5 +557,8 @@ public interface ChydanOrderFeign {
 	@ApiOperation(value = "订单申请退款（管理端）", notes = "订单申请退款（管理端）")
 	SingleResponse<InvokeRefundRespDto> invokeRefundManager(@RequestBody InvokeRefundManagerReqDto dto);
 
+	@ApiOperation(value = "用户合同下载—小程序", notes = "用户合同列表下载—小程序")
+	@PostMapping(value = "/api/contract/download/user")
+	SingleResponse<DownloadContractRespDto> downloadByContract(@RequestBody DownloadContractReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
