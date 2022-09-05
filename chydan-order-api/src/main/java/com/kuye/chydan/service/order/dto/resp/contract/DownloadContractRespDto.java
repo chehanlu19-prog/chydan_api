@@ -20,12 +20,6 @@ public class DownloadContractRespDto {
 	/**
 	 * 桶名
 	 */
-	@ApiModelProperty(value = "桶名")
-	private String tsBucketName;
-
-	/**
-	 * 合同名称
-	 */
-	@ApiModelProperty(value = "分期合同名称")
-	private String tsContractFileName;
+	@ApiModelProperty(value = "文件路径")
+	private String fileUrl;
 }
