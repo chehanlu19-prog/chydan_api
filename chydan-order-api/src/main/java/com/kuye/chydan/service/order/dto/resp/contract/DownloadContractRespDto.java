@@ -27,5 +27,5 @@ public class DownloadContractRespDto {
 	 * 合同名称
 	 */
 	@ApiModelProperty(value = "分期合同名称")
-	private String tsContractName;
+	private String tsContractFileName;
 }
