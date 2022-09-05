@@ -143,6 +143,27 @@ public interface ChydanOrderFeign {
 	SingleResponse<JSONObject> firstPayWX(@RequestBody PaymentInfo reqDto);
 
 	/**
+	 * 首款微信支付
+	 *
+	 * @param reqDto
+	 * @return
+	 */
+	@PostMapping("/api/payment/fullpay/wx")
+	SingleResponse<JSONObject> fullPayWX(@RequestBody PaymentInfo reqDto);
+
+
+	/**
+	 * 还款微信支付
+	 *
+	 * @param reqDto
+	 * @return
+	 */
+	@PostMapping("/api/repayment/wx")
+	SingleResponse<JSONObject> repaymentWX(@RequestBody PaymentInfo reqDto);
+
+
+
+	/**
 	 * 用户订单列表查询
 	 *
 	 * @param req
