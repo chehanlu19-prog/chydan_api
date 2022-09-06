@@ -396,49 +396,6 @@ public interface ChydanOrderFeign {
 	@PostMapping("/ord/gallery/update")
 	R galleryLogUpdate(@RequestBody GalleryLogUpdateReqDto reqDto);
 
-	/**
-	 * 更新充值订单
-	 *
-	 * @param orderLogFund
-	 * @return
-	 */
-	// TODO: 2022/8/22  这个controller 在order里面没有写，实现
-	@PostMapping(value = "/orderlogfund/recharge/update")
-	R<Boolean> updateOrderLogFund(@RequestBody OrderLogFundDto orderLogFund);
-
-	/**
-	 * 电子账簿查询
-	 *
-	 * @param acctNo
-	 * @param bookType
-	 * @return
-	 */
-	// TODO: 2022/8/22  这个controller 在order里面没有写，实现 
-	@RequestMapping("/elec/book/findOne")
-	R<ElecBookPo> findOne(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType, @RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
-	 * 电子账簿查询
-	 *
-	 * @param elecBookBatchQueryReqDto
-	 * @return
-	 */
-	//TODO 临时使用，后期删除
-	@PostMapping("/elec/book/query")
-	R queryElecBook(@RequestBody ElecBookBatchQueryReqDto elecBookBatchQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-	//TODO 临时使用，后期删除
-	@RequestMapping(value = "/orderlogfund/withdraw/query")
-	R<OrderLogFundDto> queryWithdraw(@RequestParam("outOrderId") String outOrderId);
-
-	//TODO 临时使用，后期删除
-	@PostMapping(value = "/orderlogfund/withdraw/save")
-	R<Boolean> saveWithdraw(@RequestBody OrderLogFundDto orderLogFundDto);
-
-	//TODO 临时使用，后期删除
-	@PostMapping(value = "/orderlogfund/withdraw/update")
-	R<Boolean> updateWithdraw(@RequestBody OrderLogFundDto orderLogFundDto);
-
 	@PostMapping("/bankacctbindinfo/queryById")
 	R<BankAcctBindInfoDto> queryById(@RequestParam("bindLogId") String bindLogId, @RequestHeader(SecurityConstants.FROM) String from);
 
