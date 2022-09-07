@@ -35,7 +35,7 @@ public class RepayResultInfoRes {
 	/**
 	 * 产品码
 	 */
-	private String productType;
+	private String productCode;
 
 	/**
 	 * 订单状态
