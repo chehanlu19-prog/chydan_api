@@ -40,6 +40,9 @@ public class FullPayQueryRespDto {
 	@ApiModelProperty(value = "订单来源")
 	private String sourceType;
 
+	@ApiModelProperty("产品码 线上支付,线下扫码")
+	private String productCode;
+
 	/**
 	 * 订单状态：00 待支付/10 支付中/11 待还款/19 支付失败 /12 已取消 /21 已退款/20 退款中/31-已结清
 	 */

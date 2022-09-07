@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import com.kuye.chydan.service.order.dto.common.GoodInfo;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -28,6 +29,10 @@ public class PayingQueryOrderRespDto {
 
 		private String orderId;
 		private String orderType;
+
+		@ApiModelProperty("产品码 线上支付,线下扫码")
+		private String productCode;
+
 		private String customerId;
 		private String customerName;
 		private BigDecimal orderSumAmt;
