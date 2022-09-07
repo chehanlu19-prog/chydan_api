@@ -37,6 +37,12 @@ public class OrderInfo {
 	@ApiModelProperty("回调地址")
 	private String returnUrl;
 
+	@ApiModelProperty("中断地址 用户取消支付跳转的页面")
+	private String quitUrl;
+
+	@ApiModelProperty("通知地址")
+	private String notifyUrl;
+
 	@ApiModelProperty("订单标题")
 	private String subject;
 
