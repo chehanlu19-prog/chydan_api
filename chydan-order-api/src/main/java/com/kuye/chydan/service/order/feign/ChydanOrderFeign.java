@@ -10,14 +10,7 @@ import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
-import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
-import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
-import com.kuye.chydan.service.order.dto.req.CustOperateLogReqDto;
-import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
-import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
-import com.kuye.chydan.service.order.dto.req.OrderLogSettleDto;
-import com.kuye.chydan.service.order.dto.req.SettleBalanceReqDto;
-import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
+import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoElecBook;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
@@ -48,6 +41,7 @@ import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
 import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
+import com.kuye.chydan.service.order.dto.resp.QueryCustWaitRepayMchInfoResp;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
@@ -538,5 +532,11 @@ public interface ChydanOrderFeign {
 	@ApiOperation(value = "用户合同下载—小程序", notes = "用户合同列表下载—小程序")
 	@PostMapping(value = "/api/contract/download/user")
 	SingleResponse<DownloadContractRespDto> downloadByContract(@RequestBody DownloadContractReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 根据客户待还款订单查询商户信息
+	 */
+	@PostMapping("/api/order/cust/waitrepay/mch/query")
+	SingleResponse<QueryCustWaitRepayMchInfoResp> queryCustWaitRepayMchInfo(@RequestBody QueryCustWaitRepayMchInfoReq dto);
 
 }
