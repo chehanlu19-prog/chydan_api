@@ -34,6 +34,9 @@ public class OrderInfo {
 	@ApiModelProperty("产品码 线上支付,线下扫码")
 	private String productCode;
 
+	@ApiModelProperty("回调地址")
+	private String returnUrl;
+
 	@ApiModelProperty("订单标题")
 	private String subject;
 
