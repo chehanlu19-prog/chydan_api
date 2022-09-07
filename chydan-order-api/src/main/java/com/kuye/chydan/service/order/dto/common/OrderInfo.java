@@ -31,6 +31,9 @@ public class OrderInfo {
 	@ApiModelProperty("订单来源")
 	private String orderSource;
 
+	@ApiModelProperty("产品码 线上支付,线下扫码")
+	private String productCode;
+
 	@ApiModelProperty("订单标题")
 	private String subject;
 
