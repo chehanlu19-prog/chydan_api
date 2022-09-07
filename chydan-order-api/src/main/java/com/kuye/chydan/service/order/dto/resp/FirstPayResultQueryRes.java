@@ -23,6 +23,9 @@ public class FirstPayResultQueryRes {
 	@ApiModelProperty("订单来源")
 	private String sourceType;
 
+	@ApiModelProperty("产品码")
+	private String productType;
+
 	@ApiModelProperty("订单状态")
 	private String orderStatus;
 

@@ -2,6 +2,7 @@ package com.kuye.chydan.service.order.dto.resp.repay;
 
 import com.kuye.chydan.service.order.dto.common.DeferredPayInfo;
 import com.kuye.chydan.service.order.dto.common.DiscountInfo;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.List;
@@ -30,6 +31,11 @@ public class RepayResultInfoRes {
      * 订单来源
      */
     private String sourceType;
+
+	/**
+	 * 产品码
+	 */
+	private String productType;
 
 	/**
 	 * 订单状态
