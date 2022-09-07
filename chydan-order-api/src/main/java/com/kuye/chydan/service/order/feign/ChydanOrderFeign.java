@@ -11,13 +11,12 @@ import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.*;
-import com.kuye.chydan.service.order.dto.req.account.AcctInfoElecBook;
+import com.kuye.chydan.service.order.dto.req.account.AcctInfoBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
 import com.kuye.chydan.service.order.dto.req.account.AmtSplitAcctReqDto;
 import com.kuye.chydan.service.order.dto.req.account.BookQueryReqDto;
 import com.kuye.chydan.service.order.dto.req.account.ElecAcctQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.account.ElecBookBatchQueryReqDto;
 import com.kuye.chydan.service.order.dto.req.account.ElecBookCreateReqDto;
 import com.kuye.chydan.service.order.dto.req.account.ElecBookPo;
 import com.kuye.chydan.service.order.dto.req.account.MktPoolReqDto;
@@ -360,7 +359,7 @@ public interface ChydanOrderFeign {
 	 */
 	//TODO
 	@PostMapping("/trans/acctinfoelecbook/listBooks")
-	R<List<AcctInfoElecBook>> listBooks(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType);
+	R<List<AcctInfoBookDto>> listBooks(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType);
 
 	/**
 	 * 电子账户删除

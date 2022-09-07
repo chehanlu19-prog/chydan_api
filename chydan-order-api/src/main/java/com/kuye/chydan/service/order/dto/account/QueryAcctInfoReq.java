@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.order.dto.account;
 
+import com.kuye.chydan.common.core.constant.Page;
 import lombok.Data;
 
 /**
@@ -11,9 +12,46 @@ import lombok.Data;
  */
 @Data
 public class QueryAcctInfoReq {
+    /**
+     * 机构编号
+     */
     private String userId;
 
+    /**
+     * 通道编号
+     */
     private String galleryId;
 
+    /**
+     * 机构类型
+     */
     private String userType;
+
+    /**
+     * 通道用户id
+     */
+    private String galleryUserId;
+
+    /**
+     * 账户状态
+     */
+    private String status;
+
+    /**
+     * 账号号
+     */
+    private String acctNo;
+
+    /**
+     * 账户名称
+     */
+    private String acctName;
+
+    private String bookNo;
+
+    private String bookName;
+
+    private String bookType;
+
+    private Page page;
 }

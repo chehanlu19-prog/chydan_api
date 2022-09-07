@@ -4,10 +4,7 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoReq;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoRespInfo;
-import com.kuye.chydan.service.order.dto.req.account.AmtTradeAcctReqDto;
-import com.kuye.chydan.service.order.dto.req.account.BookQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.account.ElecBookPo;
-import com.kuye.chydan.service.order.dto.req.account.TransElecDto;
+import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
@@ -72,4 +69,21 @@ public interface ChydanAcctFeign {
     @RequestMapping("/api/account/book/findOne")
     SingleResponse<ElecBookPo> findOne(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType, @RequestHeader(SecurityConstants.FROM) String from);
 
+    /**
+     * 查询账户列表
+     * @param req
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/listAccts")
+    SingleResponse<List<AcctInfoMainDto>> listAccts(@RequestBody QueryAcctInfoReq req,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 查询账簿列表
+     * @param req
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/listBooks")
+    SingleResponse<List<AcctInfoBookDto>> listBooks(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
 }

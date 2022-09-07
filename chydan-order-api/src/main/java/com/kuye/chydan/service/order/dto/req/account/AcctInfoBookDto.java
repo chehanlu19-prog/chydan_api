@@ -31,7 +31,7 @@ import java.time.LocalDateTime;
  */
 @Data
 
-public class AcctInfoElecBook{
+public class AcctInfoBookDto {
 private static final long serialVersionUID = 1L;
 
     /**
@@ -54,56 +54,20 @@ private static final long serialVersionUID = 1L;
      */
     @ApiModelProperty(value="主体账户号")
     private String acctNo;
-    /**
-     * 电子账簿总额
-     */
-    @ApiModelProperty(value="电子账簿总额")
-    private BigDecimal totalAmt;
-    /**
-     * 电子账簿冻结余额
-     */
-    @ApiModelProperty(value="电子账簿冻结余额")
-    private BigDecimal freezeAmt;
+
     /**
      * 电子账簿可用余额
      */
     @ApiModelProperty(value="电子账簿可用余额")
-    private BigDecimal usableAmt;
-    /**
-     * 电子账簿在途余额
-     */
-    @ApiModelProperty(value="电子账簿在途余额")
-    private BigDecimal pendAmt;
-    /**
-     * 币种
-     */
-    @ApiModelProperty(value="币种")
-    private String currency;
-    /**
-     * 电子账簿生效时间
-     */
-    @ApiModelProperty(value="电子账簿生效时间")
-    private LocalDateTime effectTime;
-    /**
-     * 电子账簿失效时间
-     */
-    @ApiModelProperty(value="电子账簿失效时间")
-    private LocalDateTime invalidTime;
-    /**
-     * 电子账簿状态
-     */
-    @ApiModelProperty(value="电子账簿状态")
-    private String status;
+    private BigDecimal amt;
+
+
     /**
      * 删除标记
      */
     @ApiModelProperty(value="删除标记")
     private String deletedFlag;
-    /**
-     * 更新标识
-     */
-    @ApiModelProperty(value="更新标识")
-    private String updatedFlag;
+
     /**
      * 创建时间
      */
