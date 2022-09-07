@@ -10,8 +10,18 @@ import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
-import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoBookDto;
+import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
+import com.kuye.chydan.service.order.dto.req.BookBatchQueryReqDto;
+import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
+import com.kuye.chydan.service.order.dto.req.CustOperateLogReqDto;
+import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
+import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
+import com.kuye.chydan.service.order.dto.req.OrderLogFund;
+import com.kuye.chydan.service.order.dto.req.OrderLogSettleDto;
+import com.kuye.chydan.service.order.dto.req.QueryCustWaitRepayMchInfoReq;
+import com.kuye.chydan.service.order.dto.req.SettleBalanceReqDto;
+import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
 import com.kuye.chydan.service.order.dto.req.account.AmtSplitAcctReqDto;
@@ -537,5 +547,33 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/api/order/cust/waitrepay/mch/query")
 	SingleResponse<QueryCustWaitRepayMchInfoResp> queryCustWaitRepayMchInfo(@RequestBody QueryCustWaitRepayMchInfoReq dto);
+
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping(value = "/orderlogfund/recharge/save")
+	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFund orderLogFund);
+
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping(value = "/orderlogfund/recharge/update")
+	R<Boolean> updateOrderLogFund(@RequestBody OrderLogFund orderLogFund);
+
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping(value = "/orderlogfund/withdraw/save")
+	R<Boolean> saveWithdraw(@RequestBody OrderLogFund orderLogFund);
+
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping(value = "/orderlogfund/withdraw/update")
+	R<Boolean> updateWithdraw(@RequestBody OrderLogFund orderLogFund);
+
+	/**
+	 * 电子账簿批量查询接口
+	 *
+	 * @param bookBatchQueryReqDto
+	 * @return
+	 */
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping("/elec/book/query/batch")
+	R batchQueryElecBook(@RequestBody BookBatchQueryReqDto bookBatchQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
 
 }
