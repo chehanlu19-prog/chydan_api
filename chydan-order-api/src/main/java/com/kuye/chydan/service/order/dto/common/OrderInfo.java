@@ -28,6 +28,9 @@ public class OrderInfo {
 	@ApiModelProperty("订单类型")
 	private String orderType;
 
+	@ApiModelProperty("订单来源")
+	private String orderSource;
+
 	@ApiModelProperty("订单标题")
 	private String subject;
 
