@@ -65,6 +65,12 @@ public class PayInfoList {
 	 * 逾期天数
 	 */
 	private String overdueDays;
+
+	/**
+	 * 已退金额
+	 */
+	private String refundAmt;
+
 	/**
 	 * 已退营销金额
 	 */
