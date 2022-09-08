@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import com.kuye.chydan.service.order.dto.common.CustomerInfo;
+import com.kuye.chydan.service.order.dto.common.GoodInfoList;
 import com.kuye.chydan.service.order.dto.common.MerchantInfo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -80,7 +81,7 @@ public class OrderInfoListRespDto {
 	private MerchantInfo merchantInfo;
 
 	@ApiModelProperty("商品信息")
-	private List<GoodInfo> goodInfoList;
+	private List<GoodInfoList> goodInfoList;
 
 	@ApiModelProperty("最近还款日期")
 	@DateTimeFormat(pattern = "yyyy-MM-dd")

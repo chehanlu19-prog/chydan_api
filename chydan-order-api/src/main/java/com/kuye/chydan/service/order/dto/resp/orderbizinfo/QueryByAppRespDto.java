@@ -2,6 +2,7 @@ package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import com.kuye.chydan.service.order.dto.common.CustomerInfo;
 import com.kuye.chydan.service.order.dto.common.DiscountInfoList;
+import com.kuye.chydan.service.order.dto.common.GoodInfoList;
 import com.kuye.chydan.service.order.dto.common.MerchantInfo;
 import com.kuye.chydan.service.order.dto.common.PayInfoList;
 import io.swagger.annotations.ApiModel;
@@ -95,7 +96,7 @@ public class QueryByAppRespDto {
 	 * 商品信息
 	 */
 	@ApiModelProperty("商品信息")
-	private List<GoodInfo> goodInfo;
+	private List<GoodInfoList> goodInfo;
 
 	@ApiModelProperty("营销调整信息")
 	private List<DiscountInfoList> discountInfo;
