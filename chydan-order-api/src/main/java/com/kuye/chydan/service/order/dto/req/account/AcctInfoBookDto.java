@@ -68,14 +68,4 @@ private static final long serialVersionUID = 1L;
     @ApiModelProperty(value="删除标记")
     private String deletedFlag;
 
-    /**
-     * 创建时间
-     */
-    @ApiModelProperty(value="创建时间")
-    private LocalDateTime createdTime;
-    /**
-     * 修改时间
-     */
-    @ApiModelProperty(value="修改时间")
-    private LocalDateTime updatedTime;
     }

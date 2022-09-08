@@ -86,4 +86,13 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/listBooks")
     SingleResponse<List<AcctInfoBookDto>> listBooks(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 账簿划转记账
+     * @param req
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/transBook")
+    SingleResponse transBook(@RequestBody TransAcctReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 }
