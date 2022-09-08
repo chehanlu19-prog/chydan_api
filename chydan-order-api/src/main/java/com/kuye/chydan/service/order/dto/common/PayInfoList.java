@@ -10,12 +10,16 @@ import lombok.*;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class DeferredPayInfo {
-
+public class PayInfoList {
 	/**
 	 * 序号
 	 */
 	private int seqno;
+
+	/**
+	 * 支付子单号
+	 */
+	private String subOrderId;
 
 	/**
 	 * 状态
@@ -28,29 +32,19 @@ public class DeferredPayInfo {
 	private String payType;
 
 	/**
-	 * 支付时间
-	 */
-	private String payTime;
-
-	/**
 	 * 计划付款时间
 	 */
-	private String planPayDate;
-
-	/**
-	 * 支付金额
-	 */
-	private String payAmt;
+	private String planRepayDate;
 
 	/**
 	 * 计划付款金额
 	 */
-	private String planPayAmt;
+	private String planRepayAmt;
 
 	/**
-	 * 已退金额
+	 * 支付金额
 	 */
-	private String refundAmt;
+	private String paidAmt;
 
 	/**
 	 * 优惠金额
@@ -58,27 +52,31 @@ public class DeferredPayInfo {
 	private String discountAmt;
 
 	/**
+	 * 支付时间
+	 */
+	private String paidTime;
+
+	/**
+	 * 逾期支付金额
+	 */
+	private String overdueAmt;
+
+	/**
+	 * 逾期天数
+	 */
+	private String overdueDays;
+	/**
 	 * 已退营销金额
 	 */
 	private String refundDiscountAmt;
 
 	/**
-	 * 逾期支付金额
-	 */
-	private String overduePayAmt;
-
-	/**
-	 * 逾期天数
-	 */
-	private int overdueDays;
-
-	/**
 	 * 支付单号
 	 */
-	private String payOrderId;
+	private String payNo;
 
 	/**
 	 * 买断标识
 	 */
-	private String buyoutFlag;
+	private String depositLoanStatus;
 }

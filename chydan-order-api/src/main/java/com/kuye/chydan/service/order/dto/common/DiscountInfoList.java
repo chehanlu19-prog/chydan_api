@@ -1,0 +1,34 @@
+package com.kuye.chydan.service.order.dto.common;
+
+import lombok.*;
+
+/**
+ * @description:优惠信息
+ * @author: ali.lv
+ * @create: 2022/8/16 4:11 下午
+ **/
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class DiscountInfoList {
+	/**
+	 * 调整流水编号
+	 */
+	private String discountMktId;
+	/**
+	 * 营销类型
+	 */
+	private String discountType;
+	/**
+	 * 活动Id
+	 */
+	private String activity;
+	/**
+	 * 营销名称
+	 */
+	private String discountName;
+	/**
+	 * 出账帐薄号
+	 */
+	private String outAcctNo;
+}

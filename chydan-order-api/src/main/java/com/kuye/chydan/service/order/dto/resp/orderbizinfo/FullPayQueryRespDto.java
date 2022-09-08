@@ -1,7 +1,7 @@
 package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import com.kuye.chydan.service.order.dto.common.CustomerInfo;
-import com.kuye.chydan.service.order.dto.common.GoodInfo;
+import com.kuye.chydan.service.order.dto.common.GoodInfoList;
 import com.kuye.chydan.service.order.dto.common.MerchantInfo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -111,7 +111,7 @@ public class FullPayQueryRespDto {
 	 * 商品信息
 	 */
 	@ApiModelProperty(value = "提示信息 非必填")
-	private List<GoodInfo> goodInfo;
+	private List<GoodInfoList> goodInfo;
 
 	/**
 	 * 提示信息

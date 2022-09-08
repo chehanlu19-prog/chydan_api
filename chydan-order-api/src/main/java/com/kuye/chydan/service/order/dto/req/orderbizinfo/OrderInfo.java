@@ -1,7 +1,7 @@
 package com.kuye.chydan.service.order.dto.req.orderbizinfo;
 
 import com.alibaba.fastjson.JSONObject;
-import com.kuye.chydan.service.order.dto.common.GoodInfo;
+import com.kuye.chydan.service.order.dto.common.GoodInfoList;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -30,6 +30,6 @@ public class OrderInfo  {
 	private String overTime;
 	private String disableStg;
 	private JSONObject extendParams;
-	private List<GoodInfo> goodInfo;
+	private List<GoodInfoList> goodInfo;
 
 }

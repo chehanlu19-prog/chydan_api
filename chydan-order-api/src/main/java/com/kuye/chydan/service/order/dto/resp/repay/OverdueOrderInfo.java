@@ -1,6 +1,6 @@
 package com.kuye.chydan.service.order.dto.resp.repay;
 
-import com.kuye.chydan.service.order.dto.common.GoodInfo;
+import com.kuye.chydan.service.order.dto.common.GoodInfoList;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -27,5 +27,5 @@ public class OverdueOrderInfo {
 	private String waitRepayAmt;
 	private String subject;
 	private List<OverduePayInfo> payInfoList;
-	private List<GoodInfo> goodInfos;
+	private List<GoodInfoList> goodInfos;
 }

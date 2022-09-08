@@ -2,20 +2,12 @@ package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 
 import com.alibaba.fastjson.JSONObject;
-import com.kuye.chydan.common.core.constant.R;
-import com.kuye.chydan.common.core.util.StringUtils;
 import com.kuye.chydan.service.order.dto.common.*;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-import org.springframework.util.CollectionUtils;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -87,7 +79,7 @@ public class QueryOrderInfoResDto {
 	/**
 	 * 商品信息
 	 */
-	private List<GoodInfo> goodInfos;
+	private List<GoodInfoList> goodInfos;
 
 	/**
 	 * 客户信息

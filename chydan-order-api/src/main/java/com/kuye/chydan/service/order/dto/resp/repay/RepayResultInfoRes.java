@@ -1,8 +1,7 @@
 package com.kuye.chydan.service.order.dto.resp.repay;
 
-import com.kuye.chydan.service.order.dto.common.DeferredPayInfo;
-import com.kuye.chydan.service.order.dto.common.DiscountInfo;
-import io.swagger.annotations.ApiModelProperty;
+import com.kuye.chydan.service.order.dto.common.PayInfoList;
+import com.kuye.chydan.service.order.dto.common.DiscountInfoList;
 import lombok.Data;
 
 import java.util.List;
@@ -85,11 +84,11 @@ public class RepayResultInfoRes {
     /**
      * 分期付款信息
 	 */
-    private List<DeferredPayInfo> deferredPayInfo;
+    private List<PayInfoList> deferredPayInfo;
 
     /**
      * 营销调整信息
      */
-    private List<DiscountInfo> discountInfo;
+    private List<DiscountInfoList> discountInfo;
 
 }
