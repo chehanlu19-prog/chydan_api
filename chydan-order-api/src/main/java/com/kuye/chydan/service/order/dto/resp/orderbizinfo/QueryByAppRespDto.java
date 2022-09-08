@@ -1,10 +1,9 @@
 package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import com.kuye.chydan.service.order.dto.common.CustomerInfo;
-import com.kuye.chydan.service.order.dto.common.DeferredPayInfo;
-import com.kuye.chydan.service.order.dto.common.DiscountInfo;
-import com.kuye.chydan.service.order.dto.common.GoodInfo;
+import com.kuye.chydan.service.order.dto.common.DiscountInfoList;
 import com.kuye.chydan.service.order.dto.common.MerchantInfo;
+import com.kuye.chydan.service.order.dto.common.PayInfoList;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -78,7 +77,7 @@ public class QueryByAppRespDto {
 	 * 分期信息
 	 */
 	@ApiModelProperty("分期信息")
-	private List<DeferredPayInfo> payInfo;
+	private List<PayInfoList> payInfo;
 
 	/**
 	 * 用户信息
@@ -99,5 +98,5 @@ public class QueryByAppRespDto {
 	private List<GoodInfo> goodInfo;
 
 	@ApiModelProperty("营销调整信息")
-	private List<DiscountInfo> discountInfo;
+	private List<DiscountInfoList> discountInfo;
 }

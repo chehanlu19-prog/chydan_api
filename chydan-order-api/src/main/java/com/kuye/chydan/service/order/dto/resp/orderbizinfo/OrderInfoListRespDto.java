@@ -1,7 +1,6 @@
 package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import com.kuye.chydan.service.order.dto.common.CustomerInfo;
-import com.kuye.chydan.service.order.dto.common.GoodInfo;
 import com.kuye.chydan.service.order.dto.common.MerchantInfo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
