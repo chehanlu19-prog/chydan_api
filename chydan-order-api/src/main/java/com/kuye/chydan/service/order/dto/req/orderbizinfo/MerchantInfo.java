@@ -16,6 +16,7 @@ import lombok.NoArgsConstructor;
 public class MerchantInfo  {
 
 	private String merchantId;
+	private String merchantName;
 	private String appId;
 	private String returnUrl;
 	private String cancelUrl;
