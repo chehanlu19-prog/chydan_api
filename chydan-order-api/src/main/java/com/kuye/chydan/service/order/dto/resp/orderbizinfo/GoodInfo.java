@@ -2,6 +2,9 @@ package com.kuye.chydan.service.order.dto.resp.orderbizinfo;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
@@ -11,7 +14,9 @@ import java.math.BigDecimal;
  * @desc
  * @date 2022/9/8 18:03
  */
-
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @ApiModel("商品信息")
 public class GoodInfo {
 
