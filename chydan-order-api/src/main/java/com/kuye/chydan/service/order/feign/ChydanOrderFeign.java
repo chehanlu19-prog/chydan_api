@@ -574,6 +574,8 @@ public interface ChydanOrderFeign {
 	@PostMapping("/elec/book/query/batch")
 	R batchQueryElecBook(@RequestBody BookBatchQueryReqDto bookBatchQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-
+	@RequestMapping(value = "/orderlogfund/withdraw/query")
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	R<OrderLogFund> queryWithdraw(@RequestParam("outOrderId") String outOrderId);
 
 }

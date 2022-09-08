@@ -5,46 +5,97 @@ import com.kuye.chydan.service.order.dto.common.DeferredPayInfo;
 import com.kuye.chydan.service.order.dto.common.DiscountInfo;
 import com.kuye.chydan.service.order.dto.common.GoodInfo;
 import com.kuye.chydan.service.order.dto.common.MerchantInfo;
-import com.kuye.chydan.service.order.dto.common.OrderInfo;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
  * @author taoye
  * @version 1.0
- * @desc 支付订单查询—小程序
+ * @desc 订单查询—小程序
  * @date 2022/8/18 14:09
  */
 @Data
 @NoArgsConstructor
 public class QueryByAppRespDto {
 
+
+	@ApiModelProperty("订单号")
+	private String orderId;
+
+	@ApiModelProperty("订单类型")
+	private String orderType;
+
+	@ApiModelProperty("订单来源")
+	private String orderSource;
+
+	@ApiModelProperty("订单状态")
+	private String orderStatus;
+
+	@ApiModelProperty("产品码 线上支付,线下扫码")
+	private String productCode;
+
+	@ApiModelProperty("订单标题")
+	private String subject;
+
+	@ApiModelProperty("优惠金额")
+	private BigDecimal discountAmt;
+
+	@ApiModelProperty("订单总金额")
+	private String orderAmt;
+
+	@ApiModelProperty("用户已付金额")
+	private BigDecimal paidAmt;
+
+	@ApiModelProperty("用户应付金额")
+	private BigDecimal payableAmt;
+
+	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	@ApiModelProperty("创建时间")
+	private LocalDateTime createdTime;
+
+	@ApiModelProperty("支付完成时间")
+	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	private LocalDateTime payTime;
+
+	@ApiModelProperty("跳转商家地址")
+	private String returnUrl;
+
+	@ApiModelProperty("已退金额")
+	private BigDecimal refundAmt;
+
+	@ApiModelProperty("已退营销金额金额")
+	private BigDecimal refundDiscountAmt;
+
+	/**
+	 * 分期信息
+	 */
+	@ApiModelProperty("分期信息")
+	private List<DeferredPayInfo> payInfo;
+
 	/**
 	 * 用户信息
 	 */
+	@ApiModelProperty("用户信息")
 	private CustomerInfo customerInfo;
-
-	/**
-	 * 订单信息
-	 */
-	private OrderInfo orderInfo;
 
 	/**
 	 * 商户信息
 	 */
+	@ApiModelProperty("商户信息")
 	private MerchantInfo merchantInfo;
 
 	/**
 	 * 商品信息
 	 */
+	@ApiModelProperty("商品信息")
 	private List<GoodInfo> goodInfo;
 
-	/**
-	 * 分期信息
-	 */
-	private List<DeferredPayInfo> payInfo;
-
-	private List<DiscountInfo> discountInfos;
+	@ApiModelProperty("营销调整信息")
+	private List<DiscountInfo> discountInfo;
 }

@@ -32,22 +32,22 @@ public class FullPayQueryRespDto {
 	 * 订单类型
 	 */
 	@ApiModelProperty(value = "订单类型")
-	private String bizType;
+	private String orderType;
 
 	/**
 	 * 订单来源
 	 */
 	@ApiModelProperty(value = "订单来源")
-	private String sourceType;
-
-	@ApiModelProperty("产品码 线上支付,线下扫码")
-	private String productCode;
+	private String orderSource;
 
 	/**
 	 * 订单状态：00 待支付/10 支付中/11 待还款/19 支付失败 /12 已取消 /21 已退款/20 退款中/31-已结清
 	 */
 	@ApiModelProperty(value = "订单状态：00 待支付/10 支付中/11 待还款/19 支付失败 /12 已取消 /21 已退款/20 退款中/31-已结清")
 	private String orderStatus;
+
+	@ApiModelProperty("产品码 线上支付,线下扫码")
+	private String productCode;
 
 	/**
 	 * 订单标题
@@ -83,14 +83,14 @@ public class FullPayQueryRespDto {
 	 */
 	@ApiModelProperty(value = "创建时间")
 	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-	private LocalDateTime createTime;
+	private LocalDateTime createdTime;
 
 	/**
 	 * 支付完成时间 非必填
 	 */
 	@ApiModelProperty(value = "支付完成时间 非必填")
 	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-	private LocalDateTime paidTime;
+	private LocalDateTime payTime;
 
 	/**
 	 * 返回地址
@@ -98,11 +98,13 @@ public class FullPayQueryRespDto {
 	@ApiModelProperty(value = "返回地址 非必填")
 	private String returnUrl;
 
-	/**
-	 * 提示信息
-	 */
-	@ApiModelProperty(value = "提示信息 非必填")
-	private String tips;
+	@ApiModelProperty("已退金额")
+	private BigDecimal refundAmt;
+
+	@ApiModelProperty("已退营销金额金额")
+	private BigDecimal refundDiscountAmt;
+
+
 
 
 	/**
@@ -110,6 +112,12 @@ public class FullPayQueryRespDto {
 	 */
 	@ApiModelProperty(value = "提示信息 非必填")
 	private List<GoodInfo> goodInfo;
+
+	/**
+	 * 提示信息
+	 */
+	@ApiModelProperty(value = "提示信息 非必填")
+	private String tips;
 
 	/**
 	 * 客户信息
