@@ -5,6 +5,7 @@ import com.kuye.chydan.service.order.dto.common.DeferredPayInfo;
 import com.kuye.chydan.service.order.dto.common.DiscountInfo;
 import com.kuye.chydan.service.order.dto.common.GoodInfo;
 import com.kuye.chydan.service.order.dto.common.MerchantInfo;
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,6 +23,7 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
+@ApiModel("订单查询—小程序")
 public class QueryByAppRespDto {
 
 
