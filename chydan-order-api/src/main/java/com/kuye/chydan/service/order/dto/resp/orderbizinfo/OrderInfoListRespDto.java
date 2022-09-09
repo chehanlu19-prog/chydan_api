@@ -88,7 +88,7 @@ public class OrderInfoListRespDto {
 	private LocalDateTime planPayDate;
 
 	@ApiModelProperty("剩余还款金额")
-	private BigDecimal waitRepayAmt;
+	private BigDecimal remainPayAmt;
 
 	@ApiModelProperty("剩余期数")
 	private Integer remainPeriod;
