@@ -95,7 +95,7 @@ public class OrderInfoList {
 	/**
 	 * 商品信息
 	 */
-	private List<GoodInfoList> goodInfoLis;
+	private List<GoodInfoList> goodInfoList;
 
 	/**
 	 * 提示信息
@@ -106,5 +106,10 @@ public class OrderInfoList {
 	 * 商户信息
 	 */
 	private MerchantInfo merchantInfo;
+
+	/**
+	 * 商品信息
+	 */
+	private List<DiscountInfoList> discountInfoList;
 
 }
