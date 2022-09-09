@@ -58,7 +58,7 @@ public class OrderInfoListRespDto {
 
 	@ApiModelProperty("创建时间")
 	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-	private LocalDateTime createdDate;
+	private LocalDateTime createdTime;
 
 	@ApiModelProperty("支付完成时间")
 	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
