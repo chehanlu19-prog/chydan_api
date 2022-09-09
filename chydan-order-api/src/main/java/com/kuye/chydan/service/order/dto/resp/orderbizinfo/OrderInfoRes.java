@@ -21,5 +21,6 @@ public class OrderInfoRes {
 	private String usableQuota;
 	private String canStage;
 	private String msg;
+	private String orderAmt;
 
 }
