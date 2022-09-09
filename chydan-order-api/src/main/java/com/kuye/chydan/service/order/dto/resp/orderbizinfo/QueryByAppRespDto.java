@@ -78,7 +78,7 @@ public class QueryByAppRespDto {
 	 * 分期信息
 	 */
 	@ApiModelProperty("分期信息")
-	private List<PayInfoList> payInfo;
+	private List<PayInfoList> payInfoList;
 
 	/**
 	 * 用户信息
@@ -96,8 +96,8 @@ public class QueryByAppRespDto {
 	 * 商品信息
 	 */
 	@ApiModelProperty("商品信息")
-	private List<GoodInfoList> goodInfo;
+	private List<GoodInfoList> goodInfoList;
 
 	@ApiModelProperty("营销调整信息")
-	private List<DiscountInfoList> discountInfo;
+	private List<DiscountInfoList> discountInfoList;
 }
