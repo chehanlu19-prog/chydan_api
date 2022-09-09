@@ -90,12 +90,12 @@ public class OrderInfoList {
 	/**
 	 * 分期付款信息
 	 */
-	private List<PayInfoList> payInfoLists;
+	private List<PayInfoList> payInfoList;
 
 	/**
 	 * 商品信息
 	 */
-	private List<GoodInfoList> goodInfoList;
+	private List<GoodInfoList> goodInfoLis;
 
 	/**
 	 * 提示信息
