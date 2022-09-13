@@ -30,6 +30,9 @@ public class QueryByAppRespDto {
 	@ApiModelProperty("订单号")
 	private String orderId;
 
+	@ApiModelProperty("外部订单号")
+	private String outOrderId;
+
 	@ApiModelProperty("订单类型")
 	private String orderType;
 
