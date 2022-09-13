@@ -80,4 +80,14 @@ public class MchQuotaCmd {
 	 */
 	private String creditStatus;
 
+	/**
+	 * createdTime
+	 */
+	private LocalDateTime startTime;
+
+	/**
+	 * updatedTime
+	 */
+	private LocalDateTime endTime;
+
 }
