@@ -65,6 +65,7 @@ import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.refund.InvokeRefundRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateOverdueRepayRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateRepayRespDto;
+import com.kuye.chydan.service.order.dto.resp.repay.QueryRepayRes;
 import com.kuye.chydan.service.order.dto.resp.repay.QueryRepayResultRes;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -123,6 +124,13 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/order/repayment/result/query")
 	SingleResponse<QueryRepayResultRes> repayResultQuery(@RequestBody QueryRepayResultReq req);
 
+	/**
+	 * 尾款订单查询
+	 * @param req
+	 * @return
+	 */
+	@PostMapping("/api/order/repayment/query")
+	SingleResponse<QueryRepayRes> repaymentQuery(@RequestBody QueryRepayResultReq req);
 
 	@PostMapping("/api/order/pay/create")
 	SingleResponse<OrderInfoRes> createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
