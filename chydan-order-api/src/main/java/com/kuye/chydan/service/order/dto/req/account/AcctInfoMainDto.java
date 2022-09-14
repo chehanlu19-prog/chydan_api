@@ -22,6 +22,7 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * 账户信息表
@@ -30,9 +31,7 @@ import java.time.LocalDateTime;
  * @date 2021-11-23 21:25:41
  */
 @Data
-
 public class AcctInfoMainDto {
-	private static final long serialVersionUID = 1L;
 
 	/**
 	 * 账户号
@@ -54,26 +53,29 @@ public class AcctInfoMainDto {
 	 */
 	@ApiModelProperty(value = "通道编号")
 	private String galleryId;
+
+	/**
+	 * 通道编号
+	 */
+	@ApiModelProperty(value="通道名称")
+	private String galleryName;
+
 	/**
 	 * 所属源类型
 	 */
 	@ApiModelProperty(value = "所属源类型")
-	private String blngSrcTp;
+	private String userType;
 	/**
 	 * 所属源编号
 	 */
 	@ApiModelProperty(value = "所属源编号")
-	private String blngSrcId;
+	private String userId;
 	/**
 	 * 外部通道用户号
 	 */
 	@ApiModelProperty(value = "外部通道用户号")
-	private String outUserId;
-	/**
-	 * 外部通道电子账户号
-	 */
-	@ApiModelProperty(value = "外部通道电子账户号")
-	private String outAcctNo;
+	private String galleryUserId;
+
 	/**
 	 * 账户金额
 	 */
@@ -99,16 +101,7 @@ public class AcctInfoMainDto {
 	 */
 	@ApiModelProperty(value = "币种")
 	private String currency;
-	/**
-	 * 账户生效时间
-	 */
-	@ApiModelProperty(value = "账户生效时间")
-	private LocalDateTime effectTime;
-	/**
-	 * 账户失效时间
-	 */
-	@ApiModelProperty(value = "账户失效时间")
-	private LocalDateTime invalidTime;
+
 	/**
 	 * 账户状态
 	 */
@@ -119,16 +112,7 @@ public class AcctInfoMainDto {
 	 */
 	@ApiModelProperty(value = "删除标记")
 	private String deletedFlag;
-	/**
-	 * 更新标识
-	 */
-	@ApiModelProperty(value = "更新标识")
-	private String updatedFlag;
-	/**
-	 * 可透支余额
-	 */
-	@ApiModelProperty(value = "可透支余额")
-	private BigDecimal overQuota;
+
 	/**
 	 * 创建时间
 	 */
@@ -141,7 +125,9 @@ public class AcctInfoMainDto {
 	private LocalDateTime updatedTime;
 
 	@ApiModelProperty(value = "不可提现余额")
-	private BigDecimal nonWithdrawAmt;
+	private BigDecimal withdrawLimitAmt;
 
 	private Object authTypeItem;
+
+	private List<AcctInfoBookDto> books;
 }

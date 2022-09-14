@@ -34,9 +34,6 @@ import java.util.List;
 @Data
 @ApiModel(value = "账户信息表")
 public class AcctInfoMainBookDto {
-private static final long serialVersionUID = 1L;
-	@ApiModelProperty(value="unid作为区分前端父子级的id")
-	private String unid;
 
     /**
      * 账户号
@@ -86,22 +83,18 @@ private static final long serialVersionUID = 1L;
      * 所属源类型
      */
     @ApiModelProperty(value="所属源类型")
-    private String blngSrcTp;
+    private String userType;
     /**
      * 所属源编号
      */
     @ApiModelProperty(value="所属源编号")
-    private String blngSrcId;
+    private String userId;
     /**
      * 外部通道用户号
      */
     @ApiModelProperty(value="外部通道用户号")
-    private String outUserId;
-    /**
-     * 外部通道电子账户号
-     */
-    @ApiModelProperty(value="外部通道电子账户号")
-    private String outNo;
+    private String galleryUserId;
+
     /**
      * 账户金额
      */
@@ -127,16 +120,7 @@ private static final long serialVersionUID = 1L;
      */
     @ApiModelProperty(value="币种")
     private String currency;
-    /**
-     * 账户生效时间
-     */
-    @ApiModelProperty(value="生效时间")
-    private LocalDateTime effectTime;
-    /**
-     * 账户失效时间
-     */
-    @ApiModelProperty(value="失效时间")
-    private LocalDateTime invalidTime;
+
     /**
      * 账户状态
      */
@@ -147,16 +131,7 @@ private static final long serialVersionUID = 1L;
      */
     @ApiModelProperty(value="删除标记")
     private String deletedFlag;
-    /**
-     * 更新标识
-     */
-    @ApiModelProperty(value="更新标识")
-    private String updatedFlag;
-    /**
-     * 可透支余额
-     */
-    @ApiModelProperty(value="可透支余额")
-    private BigDecimal overQuota;
+
     /**
      * 创建时间
      */
@@ -173,5 +148,4 @@ private static final long serialVersionUID = 1L;
 
 	private List<AcctInfoMainBookDto> children;
 
-
-    }
+}

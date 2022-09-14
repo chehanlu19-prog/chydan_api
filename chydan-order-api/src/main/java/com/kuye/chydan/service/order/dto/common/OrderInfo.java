@@ -28,6 +28,21 @@ public class OrderInfo {
 	@ApiModelProperty("订单类型")
 	private String orderType;
 
+	@ApiModelProperty("订单来源")
+	private String orderSource;
+
+	@ApiModelProperty("产品码 线上支付,线下扫码")
+	private String productCode;
+
+	@ApiModelProperty("回调地址")
+	private String returnUrl;
+
+	@ApiModelProperty("中断地址 用户取消支付跳转的页面")
+	private String quitUrl;
+
+	@ApiModelProperty("通知地址")
+	private String notifyUrl;
+
 	@ApiModelProperty("订单标题")
 	private String subject;
 

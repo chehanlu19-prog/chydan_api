@@ -9,7 +9,7 @@ import lombok.Data;
  * @createTime 2021/12/17 10:59
  */
 @Data
-public class ElecBookPo extends AcctInfoElecBook {
+public class ElecBookPo extends AcctInfoBookDto {
 
     /**
      * 账户名称

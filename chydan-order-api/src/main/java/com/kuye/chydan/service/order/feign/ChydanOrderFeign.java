@@ -11,20 +11,22 @@ import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.payment.PaymentInfo;
 import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
+import com.kuye.chydan.service.order.dto.req.BookBatchQueryReqDto;
 import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
 import com.kuye.chydan.service.order.dto.req.CustOperateLogReqDto;
 import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
 import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
+import com.kuye.chydan.service.order.dto.req.OrderLogFund;
 import com.kuye.chydan.service.order.dto.req.OrderLogSettleDto;
+import com.kuye.chydan.service.order.dto.req.QueryCustWaitRepayMchInfoReq;
 import com.kuye.chydan.service.order.dto.req.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
-import com.kuye.chydan.service.order.dto.req.account.AcctInfoElecBook;
+import com.kuye.chydan.service.order.dto.req.account.AcctInfoBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
 import com.kuye.chydan.service.order.dto.req.account.AmtSplitAcctReqDto;
 import com.kuye.chydan.service.order.dto.req.account.BookQueryReqDto;
 import com.kuye.chydan.service.order.dto.req.account.ElecAcctQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.account.ElecBookBatchQueryReqDto;
 import com.kuye.chydan.service.order.dto.req.account.ElecBookCreateReqDto;
 import com.kuye.chydan.service.order.dto.req.account.ElecBookPo;
 import com.kuye.chydan.service.order.dto.req.account.MktPoolReqDto;
@@ -48,6 +50,7 @@ import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
 import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
+import com.kuye.chydan.service.order.dto.resp.QueryCustWaitRepayMchInfoResp;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
@@ -55,13 +58,14 @@ import com.kuye.chydan.service.order.dto.resp.contract.DownloadContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.QueryContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.discount.PayDiscountRes;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.FullPayQueryRespDto;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoListRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
-import com.kuye.chydan.service.order.dto.resp.orderbizinfo.PayingQueryOrderRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.refund.InvokeRefundRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateOverdueRepayRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateRepayRespDto;
+import com.kuye.chydan.service.order.dto.resp.repay.QueryRepayRes;
 import com.kuye.chydan.service.order.dto.resp.repay.QueryRepayResultRes;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -120,6 +124,13 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/order/repayment/result/query")
 	SingleResponse<QueryRepayResultRes> repayResultQuery(@RequestBody QueryRepayResultReq req);
 
+	/**
+	 * 尾款订单查询
+	 * @param req
+	 * @return
+	 */
+	@PostMapping("/api/order/repayment/query")
+	SingleResponse<QueryRepayRes> repaymentQuery(@RequestBody QueryRepayResultReq req);
 
 	@PostMapping("/api/order/pay/create")
 	SingleResponse<OrderInfoRes> createOrder(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
@@ -144,7 +155,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/api/order/customer/list")
-	SingleResponse<List<PayingQueryOrderRespDto.OrderInfoList>> customerOrderList(@RequestBody PayingQueryOrderReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<List<OrderInfoListRespDto>> customerOrderList(@RequestBody PayingQueryOrderReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 支付订单查询—小程序
@@ -339,7 +350,7 @@ public interface ChydanOrderFeign {
 	 */
 	//TODO
 	@PostMapping("/trans/acctinfoelecbook/listBooks")
-	R<List<AcctInfoElecBook>> listBooks(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType);
+	R<List<AcctInfoBookDto>> listBooks(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType);
 
 	/**
 	 * 电子账户删除
@@ -368,49 +379,6 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/ord/gallery/update")
 	R galleryLogUpdate(@RequestBody GalleryLogUpdateReqDto reqDto);
-
-	/**
-	 * 更新充值订单
-	 *
-	 * @param orderLogFund
-	 * @return
-	 */
-	// TODO: 2022/8/22  这个controller 在order里面没有写，实现
-	@PostMapping(value = "/orderlogfund/recharge/update")
-	R<Boolean> updateOrderLogFund(@RequestBody OrderLogFundDto orderLogFund);
-
-	/**
-	 * 电子账簿查询
-	 *
-	 * @param acctNo
-	 * @param bookType
-	 * @return
-	 */
-	// TODO: 2022/8/22  这个controller 在order里面没有写，实现 
-	@RequestMapping("/elec/book/findOne")
-	R<ElecBookPo> findOne(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType, @RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
-	 * 电子账簿查询
-	 *
-	 * @param elecBookBatchQueryReqDto
-	 * @return
-	 */
-	//TODO 临时使用，后期删除
-	@PostMapping("/elec/book/query")
-	R queryElecBook(@RequestBody ElecBookBatchQueryReqDto elecBookBatchQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-	//TODO 临时使用，后期删除
-	@RequestMapping(value = "/orderlogfund/withdraw/query")
-	R<OrderLogFundDto> queryWithdraw(@RequestParam("outOrderId") String outOrderId);
-
-	//TODO 临时使用，后期删除
-	@PostMapping(value = "/orderlogfund/withdraw/save")
-	R<Boolean> saveWithdraw(@RequestBody OrderLogFundDto orderLogFundDto);
-
-	//TODO 临时使用，后期删除
-	@PostMapping(value = "/orderlogfund/withdraw/update")
-	R<Boolean> updateWithdraw(@RequestBody OrderLogFundDto orderLogFundDto);
 
 	@PostMapping("/bankacctbindinfo/queryById")
 	R<BankAcctBindInfoDto> queryById(@RequestParam("bindLogId") String bindLogId, @RequestHeader(SecurityConstants.FROM) String from);
@@ -554,5 +522,41 @@ public interface ChydanOrderFeign {
 	@ApiOperation(value = "用户合同下载—小程序", notes = "用户合同列表下载—小程序")
 	@PostMapping(value = "/api/contract/download/user")
 	SingleResponse<DownloadContractRespDto> downloadByContract(@RequestBody DownloadContractReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 根据客户待还款订单查询商户信息
+	 */
+	@PostMapping("/api/order/cust/waitrepay/mch/query")
+	SingleResponse<QueryCustWaitRepayMchInfoResp> queryCustWaitRepayMchInfo(@RequestBody QueryCustWaitRepayMchInfoReq dto);
+
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping(value = "/orderlogfund/recharge/save")
+	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFund orderLogFund);
+
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping(value = "/orderlogfund/recharge/update")
+	R<Boolean> updateOrderLogFund(@RequestBody OrderLogFund orderLogFund);
+
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping(value = "/orderlogfund/withdraw/save")
+	R<Boolean> saveWithdraw(@RequestBody OrderLogFund orderLogFund);
+
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping(value = "/orderlogfund/withdraw/update")
+	R<Boolean> updateWithdraw(@RequestBody OrderLogFund orderLogFund);
+
+	/**
+	 * 电子账簿批量查询接口
+	 *
+	 * @param bookBatchQueryReqDto
+	 * @return
+	 */
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	@PostMapping("/elec/book/query/batch")
+	R batchQueryElecBook(@RequestBody BookBatchQueryReqDto bookBatchQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	@RequestMapping(value = "/orderlogfund/withdraw/query")
+	// TODO: 2022/9/7 解决exchange报错加的,没有实现
+	R<OrderLogFund> queryWithdraw(@RequestParam("outOrderId") String outOrderId);
 
 }

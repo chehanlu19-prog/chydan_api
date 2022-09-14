@@ -62,14 +62,14 @@ public interface ChydanCpcnServiceFeign {
 	 * @Description: 充值
 	 */
 	@PostMapping("/recharge")
-	R<RechargeResDto> recharge(@RequestBody RechargeDto rechargeDto);
+	R<RechargeResDto> recharge(@RequestBody RechargeDto rechargeDto,@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: withDrawal
 	 * @Description: 提现
 	 */
 	@PostMapping("/withDrawal")
-	R<WithDrawalResDto> withDrawal(@RequestBody WithDrawalDto withDrawalDto);
+	R<WithDrawalResDto> withDrawal(@RequestBody WithDrawalDto withDrawalDto,@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: rechargeOrWithDrawalQuery
