@@ -95,4 +95,13 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/transBook")
     SingleResponse transBook(@RequestBody TransAcctReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 营销池资金释放
+     * @param req
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/mktReleaseOrAppend")
+    SingleResponse mktReleaseOrAppend(@RequestBody MktPoolReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 }

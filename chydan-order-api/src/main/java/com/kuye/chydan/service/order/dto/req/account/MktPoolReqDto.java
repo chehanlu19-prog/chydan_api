@@ -21,6 +21,9 @@ public class MktPoolReqDto {
     @ApiModelProperty(value="机构类型")
     private String organType;
 
+    @ApiModelProperty(value="账户号")
+    private String acctNo;
+
     @ApiModelProperty(value="营销池id")
     private String mktId;
 
