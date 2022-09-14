@@ -41,7 +41,7 @@ public interface ChydanPaymentFeign {
 	 * @param reqDto
 	 * @return
 	 */
-	@PostMapping("/api/repayment/wx")
+	@PostMapping("/api/payment/repayment/wx")
 	SingleResponse<JSONObject> repaymentWX(@RequestBody PaymentInfo reqDto);
 
 }
