@@ -491,7 +491,7 @@ public interface ChydanOrderFeign {
 	 * 查询还款消息发送条数
 	 */
 	@PostMapping("api/order/msgCount/send")
-	R<RepayMsgSendRespDto> repayMsgSend(@RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<RepayMsgSendRespDto> repayMsgSend(@RequestHeader(SecurityConstants.FROM) String from);
 
 	// TODO: 2022/9/7 解决exchange报错加的,没有实现
 	@PostMapping(value = "/orderlogfund/recharge/save")
