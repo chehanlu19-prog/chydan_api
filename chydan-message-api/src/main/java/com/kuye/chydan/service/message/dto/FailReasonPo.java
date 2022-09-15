@@ -16,4 +16,6 @@ public class FailReasonPo {
 	private String msg;
 
 	private String result;
+
+	private String phoneNumber;
 }
