@@ -46,6 +46,12 @@ public class CoreCustomerInfReqDto {
 	 */
 	@ApiModelProperty(value = "客户在woopay小程序的唯一识别号")
 	private String unionId;
+
+	/**
+	 * 客户在woopay小程序的唯一识别号
+	 */
+	@ApiModelProperty(value = "客户在woopay小程序的唯一识别号")
+	private String openId;
 	/**
 	 * 手机号码
 	 */
