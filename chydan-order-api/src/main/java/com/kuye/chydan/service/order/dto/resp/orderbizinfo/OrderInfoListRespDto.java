@@ -96,4 +96,7 @@ public class OrderInfoListRespDto {
 	@ApiModelProperty("逾期天数")
 	private Integer overdueDays;
 
+	@ApiModelProperty("部分退款标识,true为发生过部分退款,反之false")
+	private Boolean partRefundFlag;
+
 }

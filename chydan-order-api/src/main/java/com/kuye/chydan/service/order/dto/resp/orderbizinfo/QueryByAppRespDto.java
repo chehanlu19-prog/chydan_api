@@ -103,4 +103,7 @@ public class QueryByAppRespDto {
 
 	@ApiModelProperty("营销调整信息")
 	private List<DiscountInfoList> discountInfoList;
+
+	@ApiModelProperty("禁用分期标识")
+	private String disableStg;
 }
