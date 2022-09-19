@@ -43,6 +43,11 @@ public class QueryRepayResultRes {
 	private String overdueAmt;
 
 	/**
+	 * 还款状态
+	 */
+	private String repayStatus;
+
+	/**
 	 * 还款结果信息
 	 */
 	private List<OrderInfoList> orderInfoList;
