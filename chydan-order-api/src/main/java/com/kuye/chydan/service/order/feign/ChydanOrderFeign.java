@@ -8,6 +8,7 @@ import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
+import com.kuye.chydan.service.order.dto.WaitPayAmountDto;
 import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.req.contract.DownloadContractReqDto;
@@ -522,5 +523,12 @@ public interface ChydanOrderFeign {
 	@RequestMapping(value = "/orderlogfund/withdraw/query")
 	// TODO: 2022/9/7 解决exchange报错加的,没有实现
 	R<OrderLogFund> queryWithdraw(@RequestParam("outOrderId") String outOrderId);
+
+	/**
+	 * 获取待还款总金额，最近一次待还款金额
+	 */
+	@PostMapping("/api/order/cust/waitrepay/getWaitPayAmount")
+	SingleResponse<WaitPayAmountDto> getWaitPayAmount(@RequestBody QueryCustWaitRepayMchInfoReq dto,@RequestHeader(SecurityConstants.FROM) String from);
+
 
 }
