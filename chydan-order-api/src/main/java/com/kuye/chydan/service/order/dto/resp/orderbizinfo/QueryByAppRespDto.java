@@ -106,4 +106,10 @@ public class QueryByAppRespDto {
 
 	@ApiModelProperty("禁用分期标识")
 	private String disableStg;
+
+	@ApiModelProperty("首付款营销金额,订单优惠取得字段")
+	private BigDecimal firstDiscountAmt;
+
+	@ApiModelProperty("订单金额-收付款营销金额")
+	private BigDecimal orderSumAmt;
 }
