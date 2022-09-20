@@ -112,4 +112,8 @@ public class QueryByAppRespDto {
 
 	@ApiModelProperty("订单金额-收付款营销金额")
 	private BigDecimal orderSumAmt;
+
+	@ApiModelProperty("合同名称")
+	private String contractName;
+
 }
