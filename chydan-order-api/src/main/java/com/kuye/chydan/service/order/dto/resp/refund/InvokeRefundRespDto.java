@@ -31,7 +31,11 @@ public class InvokeRefundRespDto {
 	@ApiModelProperty(value="订单状态")
 	private String refundStatus;
 
-
+	/**
+	 * 退款金额
+	 */
+	@ApiModelProperty(value="退款金额")
+	private String refundAmt;
 
 
 }
