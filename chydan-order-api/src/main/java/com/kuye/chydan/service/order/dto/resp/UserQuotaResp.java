@@ -86,7 +86,7 @@ public class UserQuotaResp {
     /**
      * 临时额度有效期
      */
-    private LocalDateTime tempQuotaExpiryDate;
+    private String tempQuotaExpiryDate;
 
     /**
      * 1- 删除0 - 未删除, default 0
@@ -96,12 +96,12 @@ public class UserQuotaResp {
     /**
      * createdTime
      */
-    private LocalDateTime createdTime;
+    private String createdTime;
 
     /**
      * updatedTime
      */
-    private LocalDateTime updatedTime;
+    private String updatedTime;
 
     /**
      * 授信状态
