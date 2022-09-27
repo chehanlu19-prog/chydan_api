@@ -192,7 +192,7 @@ public interface ChydanCoreFeign {
 	 */
 	//GalleryOrderManager
 	@PostMapping(value = "/corecalculate/calcfee")
-	R calclateFee(@RequestBody CalcuFeeReqDto calcuFeeReqDto);
+	R calclateFee(@RequestBody CalcuFeeReqDto calcuFeeReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	/**
