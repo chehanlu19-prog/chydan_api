@@ -9,24 +9,61 @@ import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
 import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.WaitPayAmountDto;
-import com.kuye.chydan.service.order.dto.req.*;
-import com.kuye.chydan.service.order.dto.req.account.*;
+import com.kuye.chydan.service.order.dto.common.ResultRespDto;
+import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
+import com.kuye.chydan.service.order.dto.req.BookBatchQueryReqDto;
+import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
+import com.kuye.chydan.service.order.dto.req.CustOperateLogReqDto;
+import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
+import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
+import com.kuye.chydan.service.order.dto.req.OrderLogFund;
+import com.kuye.chydan.service.order.dto.req.OrderLogSettleDto;
+import com.kuye.chydan.service.order.dto.req.QueryCustWaitRepayMchInfoReq;
+import com.kuye.chydan.service.order.dto.req.SettleBalanceReqDto;
+import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
+import com.kuye.chydan.service.order.dto.req.account.AcctInfoBookDto;
+import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainBookDto;
+import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
+import com.kuye.chydan.service.order.dto.req.account.AmtSplitAcctReqDto;
+import com.kuye.chydan.service.order.dto.req.account.BookQueryReqDto;
+import com.kuye.chydan.service.order.dto.req.account.ElecAcctQueryReqDto;
+import com.kuye.chydan.service.order.dto.req.account.ElecBookCreateReqDto;
+import com.kuye.chydan.service.order.dto.req.account.ElecBookPo;
+import com.kuye.chydan.service.order.dto.req.account.MktPoolReqDto;
+import com.kuye.chydan.service.order.dto.req.account.TransElecDto;
 import com.kuye.chydan.service.order.dto.req.contract.DownloadContractReqDto;
 import com.kuye.chydan.service.order.dto.req.contract.QueryContractReqDto;
+import com.kuye.chydan.service.order.dto.req.deposit.DepositNotifyReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.RepayDiscountReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.BestSignReqDto;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.CreateOrderReq;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.FirstPayResultQueryReq;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.FullPayQueryReqDto;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.OrderLinkCustomerReq;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.PayingQueryOrderReqDto;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryByAppReq;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryOrderInfoReqDto;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryPagingOrderReq;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundManagerReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
-import com.kuye.chydan.service.order.dto.resp.*;
+import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
+import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
+import com.kuye.chydan.service.order.dto.resp.QueryCustWaitRepayMchInfoResp;
+import com.kuye.chydan.service.order.dto.resp.RepayMsgSendRespDto;
+import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.DownloadContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.QueryContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.discount.PayDiscountRes;
-import com.kuye.chydan.service.order.dto.resp.orderbizinfo.*;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.FullPayQueryRespDto;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoListRespDto;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
+import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.refund.InvokeRefundRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateOverdueRepayRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateRepayRespDto;
@@ -35,7 +72,13 @@ import com.kuye.chydan.service.order.dto.resp.repay.QueryRepayResultRes;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -530,5 +573,8 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/order/cust/waitrepay/getWaitPayAmount")
 	SingleResponse<WaitPayAmountDto> getWaitPayAmount(@RequestBody QueryCustWaitRepayMchInfoReq dto,@RequestHeader(SecurityConstants.FROM) String from);
 
+	@ApiOperation(value = "资方保证金通知", notes = "资方保证金通知")
+	@PostMapping(value = "/api/deposit/notify/inner")
+	SingleResponse<ResultRespDto> depositChangeNotify(@RequestBody DepositNotifyReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
 
 }
