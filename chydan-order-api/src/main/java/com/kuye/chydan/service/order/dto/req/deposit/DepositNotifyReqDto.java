@@ -74,7 +74,7 @@ public class DepositNotifyReqDto  {
 	 * 保证金变动信息
 	 */
 	@Data
-	public class DepositAmtChgInfo {
+	public static class DepositAmtChgInfo {
 
 		/**
 		 * 可用余额变动金额
@@ -96,7 +96,7 @@ public class DepositNotifyReqDto  {
 	}
 
 	@Data
-	public class DepositAmtInfo {
+	public static class DepositAmtInfo {
 		/**
 		 * 可用余额
 		 */
