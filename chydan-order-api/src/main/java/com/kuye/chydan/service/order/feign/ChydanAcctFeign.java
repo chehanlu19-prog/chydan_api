@@ -104,4 +104,28 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/mktReleaseOrAppend")
     SingleResponse mktReleaseOrAppend(@RequestBody MktPoolReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 根据账户号查询账户
+     * @param acctNo
+     * @return
+     */
+    @PostMapping("/api/account/getByAcctNo")
+    SingleResponse<AcctInfoMainDto> getByAcctNo(@RequestParam("acctNo") String acctNo,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 修改账户信息
+     * @param acctInfoMainDto
+     * @return
+     */
+    @PostMapping("/api/account/updateAcct")
+    SingleResponse updateAcct(@RequestBody AcctInfoMainDto acctInfoMainDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 删除账户
+     * @param acctNo
+     * @return
+     */
+    @PostMapping("/api/account/removeAcct")
+    SingleResponse removeAcct(@RequestParam("acctNo") String acctNo,@RequestHeader(SecurityConstants.FROM) String from);
 }
