@@ -33,6 +33,7 @@ import com.kuye.chydan.service.order.dto.req.account.MktPoolReqDto;
 import com.kuye.chydan.service.order.dto.req.account.TransElecDto;
 import com.kuye.chydan.service.order.dto.req.contract.DownloadContractReqDto;
 import com.kuye.chydan.service.order.dto.req.contract.QueryContractReqDto;
+import com.kuye.chydan.service.order.dto.req.deposit.CancelNotifyReqDto;
 import com.kuye.chydan.service.order.dto.req.deposit.DepositNotifyReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.RepayDiscountReqDto;
@@ -577,4 +578,9 @@ public interface ChydanOrderFeign {
 	@PostMapping(value = "/api/deposit/notify/inner")
 	SingleResponse<ResultRespDto> depositChangeNotify(@RequestBody DepositNotifyReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
 
+
+	@ApiOperation(value = "保证金-资方收买撤销通知", notes = "保证金-资方收买撤销通知")
+	@PostMapping(value = "/funder/deposit/cancel/notify/inner")
+	R<ResultRespDto> depositCancelNotify(@RequestBody CancelNotifyReqDto reqDto,
+										 @RequestHeader(SecurityConstants.FROM) String from);
 }
