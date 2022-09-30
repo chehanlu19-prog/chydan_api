@@ -580,7 +580,7 @@ public interface ChydanOrderFeign {
 
 
 	@ApiOperation(value = "保证金-资方收买撤销通知", notes = "保证金-资方收买撤销通知")
-	@PostMapping(value = "/funder/deposit/cancel/notify/inner")
-	R<ResultRespDto> depositCancelNotify(@RequestBody CancelNotifyReqDto reqDto,
+	@PostMapping(value = "/api/deposit/funder/deposit/cancel/notify/inner")
+	SingleResponse<ResultRespDto> depositCancelNotify(@RequestBody CancelNotifyReqDto reqDto,
 										 @RequestHeader(SecurityConstants.FROM) String from);
 }
