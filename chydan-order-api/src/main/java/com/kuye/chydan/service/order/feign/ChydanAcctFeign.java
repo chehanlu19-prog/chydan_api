@@ -130,7 +130,7 @@ public interface ChydanAcctFeign {
     SingleResponse removeAcct(@RequestParam("acctNo") String acctNo,@RequestHeader(SecurityConstants.FROM) String from);
 
     /**
-     * 修改账户信息
+     * 修改账薄信息
      * @param acctInfoBookDto
      * @return
      */
@@ -138,11 +138,19 @@ public interface ChydanAcctFeign {
     SingleResponse updateAcctBook(@RequestBody AcctInfoBookDto acctInfoBookDto,@RequestHeader(SecurityConstants.FROM) String from);
 
     /**
-     * 删除账户
+     * 删除账薄
      * @param acctNo
      * @return
      */
     @PostMapping("/api/account/removeAcctBook")
     SingleResponse removeAcctBook(@RequestParam("bookNo") String acctNo,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 根据账薄号查询账薄
+     * @param bookNo
+     * @return
+     */
+    @PostMapping("/api/account/getByAcctNo")
+    SingleResponse<AcctInfoBookDto> getByBookNo(@RequestParam("bookNo") String bookNo,@RequestHeader(SecurityConstants.FROM) String from);
 
 }
