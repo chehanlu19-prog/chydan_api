@@ -128,4 +128,21 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/removeAcct")
     SingleResponse removeAcct(@RequestParam("acctNo") String acctNo,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 修改账户信息
+     * @param acctInfoBookDto
+     * @return
+     */
+    @PostMapping("/api/account/updateAcctBook")
+    SingleResponse updateAcctBook(@RequestBody AcctInfoBookDto acctInfoBookDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 删除账户
+     * @param acctNo
+     * @return
+     */
+    @PostMapping("/api/account/removeAcctBook")
+    SingleResponse removeAcctBook(@RequestParam("bookNo") String acctNo,@RequestHeader(SecurityConstants.FROM) String from);
+
 }
