@@ -56,6 +56,12 @@ private static final long serialVersionUID = 1L;
     private String acctNo;
 
     /**
+     * 主体账户名
+     */
+    @ApiModelProperty(value="主体账户名")
+    private String acctName;
+
+    /**
      * 电子账簿可用余额
      */
     @ApiModelProperty(value="电子账簿可用余额")
