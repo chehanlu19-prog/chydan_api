@@ -150,7 +150,7 @@ public interface ChydanAcctFeign {
      * @param bookNo
      * @return
      */
-    @PostMapping("/api/account/getByAcctNo")
+    @PostMapping("/api/account/getByBookNo")
     SingleResponse<AcctInfoBookDto> getByBookNo(@RequestParam("bookNo") String bookNo,@RequestHeader(SecurityConstants.FROM) String from);
 
 }
