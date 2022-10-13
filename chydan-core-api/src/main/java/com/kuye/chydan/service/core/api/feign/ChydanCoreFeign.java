@@ -136,14 +136,6 @@ public interface ChydanCoreFeign {
 	R<EntEsealQueryRespDto> entEsealQuery(@RequestBody EntEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
-	 * 查询所有未下载签章图片的企业信息
-	 *
-	 * @return
-	 */
-	@PostMapping("/acctesealentinfo/query/undownload")
-	R<List<AcctEsealEntInfoDto>> unDownloadEnt(@RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
 	 * 批量更新企业签章信息
 	 *
 	 * @return
@@ -216,7 +208,6 @@ public interface ChydanCoreFeign {
 	@PostMapping("/sysfileinfo")
 	R filerecordSave(@RequestBody SysFileReqDto sysFile);
 
-
 	/**
 	 * 查询支付方式名称
 	 *
@@ -225,7 +216,6 @@ public interface ChydanCoreFeign {
 	 */
 	@PostMapping(value = "/core/organ/pay/meth/name")
 	R<String> queryPayMethName(@RequestBody PayMethQueryReqDto reqDto);
-
 
 	/**
 	 * 更新用户签章信息
@@ -242,5 +232,13 @@ public interface ChydanCoreFeign {
 	 */
 	@PostMapping("/core/funder/acct/query")
 	AcctInfoRespDto queryFunderAcct(@RequestBody QueryFunderReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 更新已签约商户信息
+	 * @return
+	 */
+	@PostMapping("/acctinfomain/apply/mch")
+	AppliedMchInfoRespDto queryAppliedMchInfo(@RequestHeader(SecurityConstants.FROM) String from);
 
 }
