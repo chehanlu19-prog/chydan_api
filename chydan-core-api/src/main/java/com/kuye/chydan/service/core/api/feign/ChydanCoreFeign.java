@@ -239,6 +239,6 @@ public interface ChydanCoreFeign {
 	 * @return
 	 */
 	@PostMapping("/acctinfomain/apply/mch")
-	AppliedMchInfoRespDto queryAppliedMchInfo(@RequestHeader(SecurityConstants.FROM) String from);
+	R<List<AppliedMchInfoRespDto>> queryAppliedMchInfo(@RequestHeader(SecurityConstants.FROM) String from);
 
 }
