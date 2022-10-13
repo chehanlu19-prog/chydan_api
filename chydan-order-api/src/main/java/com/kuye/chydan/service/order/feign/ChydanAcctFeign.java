@@ -2,6 +2,7 @@ package com.kuye.chydan.service.order.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.service.order.dto.account.CollectionPo;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoReq;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoRespInfo;
 import com.kuye.chydan.service.order.dto.req.account.*;
@@ -152,5 +153,17 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/getByBookNo")
     SingleResponse<AcctInfoBookDto> getByBookNo(@RequestParam("bookNo") String bookNo,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 统计商户在途账簿记账日内退款出金总额
+     *
+     * @param userId
+     * @param userType
+     * @param acctDate
+     * @param from
+     * @return
+     */
+    @RequestMapping("/api/account/count/out/pendAmt")
+    SingleResponse<CollectionPo> countOutPendAmt(@RequestParam("userId") String userId, @RequestParam("userType") String userType, @RequestParam("galleryId") String galleryId, @RequestParam("acctDate") String acctDate, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
