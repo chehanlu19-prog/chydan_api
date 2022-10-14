@@ -41,6 +41,7 @@ import com.kuye.chydan.service.core.dto.resp.CreditQuotaQueryRespDto;
 import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
 import com.kuye.chydan.service.core.dto.resp.CustNameResultDto;
 import com.kuye.chydan.service.core.dto.resp.EntEsealQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.MchStoreInfo;
 import com.kuye.chydan.service.core.dto.resp.PayMethResultDto;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -283,6 +284,6 @@ public interface ChydanCoreFeign {
 
 	@ApiOperation(value = "内部接口-查询商家下的门店列表信息")
 	@PostMapping(value = "/coreInnerInvoke/query/StoreList")
-	R queryStoreList(@RequestBody OrganInfoQueryDto req,@RequestHeader(SecurityConstants.FROM) String from);
+	R<List<MchStoreInfo>> queryStoreList(@RequestBody OrganInfoQueryDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
