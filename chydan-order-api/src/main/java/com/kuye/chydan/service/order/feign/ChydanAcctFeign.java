@@ -5,6 +5,7 @@ import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.account.CollectionPo;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoReq;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoRespInfo;
+import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.req.account.*;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -165,5 +166,13 @@ public interface ChydanAcctFeign {
      */
     @RequestMapping("/api/account/count/out/pendAmt")
     SingleResponse<CollectionPo> countOutPendAmt(@RequestParam("userId") String userId, @RequestParam("userType") String userType, @RequestParam("galleryId") String galleryId, @RequestParam("acctDate") String acctDate, @RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 资金结算
+     * @param settleBalanceReqDto
+     * @return
+     */
+    @PostMapping("/api/account/trade/settle")
+    SingleResponse tradeAcctSettle(@RequestBody SettleBalanceReqDto settleBalanceReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
