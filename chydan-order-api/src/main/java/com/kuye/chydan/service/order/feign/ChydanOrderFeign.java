@@ -147,9 +147,6 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/order/pay/queryByApp")
 	R queryDetailByApp(@RequestBody QueryByAppReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-
-
-
 	/**
 	 * 用户订单列表查询
 	 *
@@ -168,34 +165,6 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping(value = "/api/order/pay/queryByApp/inner")
 	SingleResponse<QueryByAppRespDto> payQueryByApp(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from);
-
-
-	/**
-	 * 调上上签接口
-	 *
-	 * @return
-	 */
-	//TODO 没有这个接口
-	@PostMapping(value = "/order/eseal/bestSign")
-	R bestSign(@RequestBody BestSignReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
-	 * 上上签下载签章图片至文件服务器
-	 *
-	 * @return
-	 */
-	//TODO 没有这个接口
-	@PostMapping(value = "/order/eseal/signatureImageDownload")
-	R signatureImageDownload(@RequestParam("account") String account);
-
-	/**
-	 * 批量下载企业签章信息
-	 *
-	 * @return
-	 */
-	//TODO 没有这个接口
-	@PostMapping("/order/eseal/download/batch")
-	R<List<AcctEsealEntInfoDto>> downloadEntEsealBatch(@RequestBody List<AcctEsealEntInfoDto> list, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 记录充值提现流水

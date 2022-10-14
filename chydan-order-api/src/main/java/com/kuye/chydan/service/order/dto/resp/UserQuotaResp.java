@@ -17,6 +17,7 @@
 
 package com.kuye.chydan.service.order.dto.resp;
 
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -86,7 +87,7 @@ public class UserQuotaResp {
     /**
      * 临时额度有效期
      */
-    private String tempQuotaExpiryDate;
+    private LocalDateTime tempQuotaExpiryDate;
 
     /**
      * 1- 删除0 - 未删除, default 0
@@ -96,16 +97,20 @@ public class UserQuotaResp {
     /**
      * createdTime
      */
-    private String createdTime;
+    private LocalDateTime createdTime;
 
     /**
      * updatedTime
      */
-    private String updatedTime;
+    private LocalDateTime updatedTime;
 
     /**
      * 授信状态
      */
     private String creditStatus;
+
+	private LocalDateTime startTime;
+
+	private LocalDateTime endTime;
 
 }
