@@ -5,10 +5,50 @@ import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.ApiRespContentDto;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
-import com.kuye.chydan.service.core.dto.req.*;
-import com.kuye.chydan.service.core.dto.resp.*;
+import com.kuye.chydan.service.core.dto.req.AcctEsealEntInfoDto;
+import com.kuye.chydan.service.core.dto.req.AcqRuleQueryDto;
+import com.kuye.chydan.service.core.dto.req.AppliedMchInfoReqDto;
+import com.kuye.chydan.service.core.dto.req.CalcuFeeReqDto;
+import com.kuye.chydan.service.core.dto.req.CodeStoreDto;
+import com.kuye.chydan.service.core.dto.req.CoreAcqRouteReqDto;
+import com.kuye.chydan.service.core.dto.req.CoreCustomerInfReqDto;
+import com.kuye.chydan.service.core.dto.req.CoreOrganQueryDto;
+import com.kuye.chydan.service.core.dto.req.CoreStoreInfoReqDto;
+import com.kuye.chydan.service.core.dto.req.CreditQuotaQueryReqDto;
+import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
+import com.kuye.chydan.service.core.dto.req.CustNameQueryDto;
+import com.kuye.chydan.service.core.dto.req.CustomerLoginDto;
+import com.kuye.chydan.service.core.dto.req.CustomerPhoneUpdDto;
+import com.kuye.chydan.service.core.dto.req.EntEsealQueryReqDto;
+import com.kuye.chydan.service.core.dto.req.InnerPayMethInfoQueryDto;
+import com.kuye.chydan.service.core.dto.req.OrgNameQueryDto;
+import com.kuye.chydan.service.core.dto.req.OrganExpendInfoQueryDto;
+import com.kuye.chydan.service.core.dto.req.OrganInfoQueryDto;
+import com.kuye.chydan.service.core.dto.req.PayMethQueryDto;
+import com.kuye.chydan.service.core.dto.req.PayMethQueryReqDto;
+import com.kuye.chydan.service.core.dto.req.QueryFunderReqDto;
+import com.kuye.chydan.service.core.dto.req.SysFileReqDto;
+import com.kuye.chydan.service.core.dto.resp.AcctInfoRespDto;
+import com.kuye.chydan.service.core.dto.resp.AppliedMchInfoRespDto;
+import com.kuye.chydan.service.core.dto.resp.CoreAcqGalleryInfoResDto;
+import com.kuye.chydan.service.core.dto.resp.CoreAcqRouteResDto;
+import com.kuye.chydan.service.core.dto.resp.CoreOrganExpandInfoDto;
+import com.kuye.chydan.service.core.dto.resp.CoreOrganInfoResDto;
+import com.kuye.chydan.service.core.dto.resp.CoreOrganResultDto;
+import com.kuye.chydan.service.core.dto.resp.CorePayMethInfoRes;
+import com.kuye.chydan.service.core.dto.resp.CoreStoreResultDto;
+import com.kuye.chydan.service.core.dto.resp.CreditQuotaQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.CustNameResultDto;
+import com.kuye.chydan.service.core.dto.resp.EntEsealQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.PayMethResultDto;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -240,5 +280,9 @@ public interface ChydanCoreFeign {
 	 */
 	@PostMapping("/acctinfomain/apply/mch")
 	R<List<AppliedMchInfoRespDto>> queryAppliedMchInfo(@RequestBody AppliedMchInfoReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+	@ApiOperation(value = "内部接口-查询商家下的门店列表信息")
+	@PostMapping(value = "/coreInnerInvoke/query/StoreList")
+	R queryStoreList(@RequestBody OrganInfoQueryDto req,@RequestHeader(SecurityConstants.FROM) String from);
 
 }
