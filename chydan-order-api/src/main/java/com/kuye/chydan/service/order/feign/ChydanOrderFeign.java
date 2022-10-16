@@ -35,6 +35,7 @@ import com.kuye.chydan.service.order.dto.req.contract.DownloadContractReqDto;
 import com.kuye.chydan.service.order.dto.req.contract.QueryContractReqDto;
 import com.kuye.chydan.service.order.dto.req.deposit.CancelNotifyReqDto;
 import com.kuye.chydan.service.order.dto.req.deposit.DepositNotifyReqDto;
+import com.kuye.chydan.service.order.dto.req.deposit.MchBuybackReq;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.RepayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.BestSignReqDto;
@@ -50,11 +51,7 @@ import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundManagerReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
-import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
-import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
-import com.kuye.chydan.service.order.dto.resp.QueryCustWaitRepayMchInfoResp;
-import com.kuye.chydan.service.order.dto.resp.RepayMsgSendRespDto;
-import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
+import com.kuye.chydan.service.order.dto.resp.*;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.DownloadContractRespDto;
@@ -552,4 +549,8 @@ public interface ChydanOrderFeign {
 	@PostMapping(value = "/api/deposit/funder/deposit/cancel/notify/inner")
 	SingleResponse<ResultRespDto> depositCancelNotify(@RequestBody CancelNotifyReqDto reqDto,
 										 @RequestHeader(SecurityConstants.FROM) String from);
+
+	@PostMapping("/api/deposit/mch/buyback")
+	SingleResponse<List<MchBuybackResp>> getMchBuyback(@RequestBody MchBuybackReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
