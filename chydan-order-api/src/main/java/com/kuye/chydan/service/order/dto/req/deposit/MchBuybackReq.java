@@ -18,8 +18,11 @@ public class MchBuybackReq {
 	@ApiModelProperty("查询日期")
 	private String queryDate;
 
-	public static MchBuybackReq build(String queryDate) {
-		return new MchBuybackReq(queryDate);
+	@ApiModelProperty("商户编号")
+	private String merchantId;
+
+	public static MchBuybackReq build(String queryDate,String merchantId) {
+		return new MchBuybackReq(queryDate,merchantId);
 	}
 
 }

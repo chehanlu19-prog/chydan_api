@@ -17,10 +17,10 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class MchBuybackResp {
 
-	@ApiModelProperty("商户编号")
-	private String merchantId;
-
 	@ApiModelProperty("回购金额")
 	private BigDecimal buybackAmt;
+
+	@ApiModelProperty("回购回款金额")
+	private BigDecimal buybackReturnAmt;
 
 }
