@@ -276,10 +276,10 @@ public interface ChydanCoreFeign {
 
 
 	/**
-	 * 更新已签约商户信息
+	 * 查询已签约商户信息
 	 * @return
 	 */
-	@PostMapping("/acctinfomain/apply/mch")
+	@PostMapping("/coreInnerInvoke/apply/mch")
 	R<List<AppliedMchInfoRespDto>> queryAppliedMchInfo(@RequestBody AppliedMchInfoReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
 
 	@ApiOperation(value = "内部接口-查询商家下的门店列表信息")

@@ -11,16 +11,7 @@ import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.WaitPayAmountDto;
 import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.common.ResultRespDto;
-import com.kuye.chydan.service.order.dto.req.AcctEsealEntInfoDto;
-import com.kuye.chydan.service.order.dto.req.BookBatchQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
-import com.kuye.chydan.service.order.dto.req.CustOperateLogReqDto;
-import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
-import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
-import com.kuye.chydan.service.order.dto.req.OrderLogFund;
-import com.kuye.chydan.service.order.dto.req.OrderLogSettleDto;
-import com.kuye.chydan.service.order.dto.req.QueryCustWaitRepayMchInfoReq;
-import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
+import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
@@ -79,6 +70,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
+import java.util.Set;
 
 
 /**
@@ -551,6 +543,11 @@ public interface ChydanOrderFeign {
 										 @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping("/api/deposit/mch/buyback")
-	SingleResponse<List<MchBuybackResp>> getMchBuyback(@RequestBody MchBuybackReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<MchBuybackResp> getMchBuyback(@RequestBody MchBuybackReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	@PostMapping("/api/funder/dashboard")
+	SingleResponse<FunderDashboardInfoResp> getFunderDashboardInfo(@RequestBody FunderDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/api/cust/clean/dashboard")
+	SingleResponse<Set<String>> getCustCleanOrder(@RequestBody CustCleanDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
