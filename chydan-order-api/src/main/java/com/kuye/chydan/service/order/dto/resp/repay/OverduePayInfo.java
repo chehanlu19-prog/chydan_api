@@ -24,4 +24,5 @@ public class OverduePayInfo {
 	private String repayStatus;
 	private String refundAmt;
 	private String refundDiscountAmt;
+	private String paidAmt;
 }
