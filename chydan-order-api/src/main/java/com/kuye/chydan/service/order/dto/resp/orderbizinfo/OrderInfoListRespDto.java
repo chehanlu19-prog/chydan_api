@@ -99,4 +99,10 @@ public class OrderInfoListRespDto {
 	@ApiModelProperty("部分退款标识,true为发生过部分退款,反之false")
 	private Boolean partRefundFlag;
 
+	@ApiModelProperty(value = "门店id")
+	private String storeId;
+
+	@ApiModelProperty(value = "门店名称")
+	private String storeName;
+
 }
