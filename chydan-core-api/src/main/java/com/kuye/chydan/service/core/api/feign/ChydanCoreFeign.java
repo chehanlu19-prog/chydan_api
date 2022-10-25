@@ -27,6 +27,7 @@ import com.kuye.chydan.service.core.dto.req.OrganInfoQueryDto;
 import com.kuye.chydan.service.core.dto.req.PayMethQueryDto;
 import com.kuye.chydan.service.core.dto.req.PayMethQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.QueryFunderReqDto;
+import com.kuye.chydan.service.core.dto.req.QueryStoreListDto;
 import com.kuye.chydan.service.core.dto.req.SysFileReqDto;
 import com.kuye.chydan.service.core.dto.resp.AcctInfoRespDto;
 import com.kuye.chydan.service.core.dto.resp.AppliedMchInfoRespDto;
@@ -43,6 +44,7 @@ import com.kuye.chydan.service.core.dto.resp.CustNameResultDto;
 import com.kuye.chydan.service.core.dto.resp.EntEsealQueryRespDto;
 import com.kuye.chydan.service.core.dto.resp.MchStoreInfo;
 import com.kuye.chydan.service.core.dto.resp.PayMethResultDto;
+import com.kuye.chydan.service.core.dto.resp.QueryStoreByMerchantRespDto;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -286,4 +288,6 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/coreInnerInvoke/query/StoreList")
 	R<List<MchStoreInfo>> queryStoreList(@RequestBody OrganInfoQueryDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
+	@PostMapping(value = "/coreInnerInvoke/get/storeList")
+	R<List<QueryStoreByMerchantRespDto>> storeList(@RequestBody QueryStoreListDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 }
