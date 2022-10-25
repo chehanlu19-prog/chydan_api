@@ -1,9 +1,6 @@
 package com.kuye.chydan.service.core.dto.resp;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-
-import java.util.List;
 
 /**
  * @author taoye
@@ -13,25 +10,9 @@ import java.util.List;
 @Data
 public class QueryStoreByMerchantRespDto {
 
-	/**
-	 * 处理结果
-	 */
-	@ApiModelProperty(value="处理结果")
-	private String result;
 
-	/**
-	 * 结果描述
-	 */
-	@ApiModelProperty(value="结果描述")
-	private String resultMsg;
+	private String storeId;
 
-	@ApiModelProperty(value="门店列表")
-	private List<StoreList> storeList;
+	private String storeName;
 
-	@Data
-	public static class StoreList {
-		private String storeId;
-
-		private String storeName;
-	}
 }
