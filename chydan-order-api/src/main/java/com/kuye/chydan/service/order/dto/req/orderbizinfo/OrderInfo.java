@@ -31,5 +31,7 @@ public class OrderInfo  {
 	private String disableStg;
 	private JSONObject extendParams;
 	private List<GoodInfoList> goodInfo;
+	private String mchMktAmt;
+	private String mchOrderAmt;
 
 }
