@@ -549,5 +549,16 @@ public interface ChydanOrderFeign {
 	SingleResponse<FunderDashboardInfoResp> getFunderDashboardInfo(@RequestBody FunderDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 	@PostMapping("/api/cust/clean/dashboard")
 	SingleResponse<Set<String>> getCustCleanOrder(@RequestBody CustCleanDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/api/new/cust/pay")
+	SingleResponse<Integer> getNewCustPay(@RequestParam("queryDate") String queryDate, @RequestHeader(SecurityConstants.FROM) String from);
+	/**
+	 * 订单转全额付
+	 * @param orderId
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/order/change/fullpay")
+	SingleResponse changeToFullPay(@RequestParam("orderId") String  orderId,@RequestParam("fullPayReason") String fullPayReason, @RequestHeader(SecurityConstants.FROM) String from);
+
 
 }
