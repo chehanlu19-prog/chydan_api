@@ -19,5 +19,11 @@ public class CustFirstOrderResp {
      * 新客类型：老客｜平台新客｜四次付老客 ｜商户新客
      */
     @ApiModelProperty("新客类型：NEW_CUST-全平台新客（没有全额付四次付订单） NEW_CUST_FOUR-四次付新客（有全额付但没有四次付订单） OLD_CUST-老客")
-    private String custType;
+    private String custPlatType;
+
+    /**
+     * 商户新客类型：老客｜新客
+     */
+    @ApiModelProperty("商家新客类型：NEW-新客 OLD-老客")
+    private String custMchType;
 }
