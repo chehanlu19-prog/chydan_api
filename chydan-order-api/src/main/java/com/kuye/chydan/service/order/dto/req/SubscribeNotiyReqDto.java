@@ -17,9 +17,4 @@ public class SubscribeNotiyReqDto {
 	@NotNull
 	private List<SubscribeList> subscribeList;
 
-	/*@Override
-	public void validateParam() {
-		//必输性校验
-		ParamValidateUtils.validate(this);
-	}*/
 }

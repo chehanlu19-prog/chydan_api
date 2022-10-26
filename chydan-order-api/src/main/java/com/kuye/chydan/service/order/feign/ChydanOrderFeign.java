@@ -382,8 +382,8 @@ public interface ChydanOrderFeign {
 	/**
 	 * 订阅通知
 	 */
-	@PostMapping("/cr/subscribe")
-	R subscribe(@RequestBody SubscribeNotiyReqDto reqDto);
+	@PostMapping("/api/order/subscribe")
+	SingleResponse subscribe(@RequestBody SubscribeNotiyReqDto reqDto);
 
 	/**
 	 * 资金结算
