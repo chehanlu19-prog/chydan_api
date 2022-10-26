@@ -13,7 +13,11 @@ import lombok.Data;
 @Data
 public class CustFirstOrderResp {
 
+    @ApiModelProperty("客户号")
     private String customerId;
+
+    @ApiModelProperty("商户号")
+    private String merchantId;
 
     /**
      * 新客类型：老客｜平台新客｜四次付老客 ｜商户新客
