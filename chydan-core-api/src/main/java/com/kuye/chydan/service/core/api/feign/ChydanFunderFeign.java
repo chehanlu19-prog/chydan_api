@@ -10,10 +10,12 @@ import com.kuye.chydan.service.core.dto.req.QueryFunderReqDto;
 import com.kuye.chydan.service.core.dto.resp.AcctInfoRespDto;
 import com.kuye.chydan.service.core.dto.resp.FunderRechargeRespContent;
 import com.kuye.chydan.service.core.dto.resp.FunderWithdrawRespDto;
+import com.kuye.chydan.service.core.dto.resp.OrderLogFundRes;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * @author ：hwx
@@ -60,4 +62,9 @@ public interface ChydanFunderFeign {
      */
     @PostMapping(value = "/core/funder/bankacct/query")
     SingleResponse<BankAcctListRespDto> queryBankAcct(@RequestBody BankAcctReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+	@PostMapping("/core/funder/withdrawandrecharge/query")
+	SingleResponse<OrderLogFundRes> queryFunderWithdrawAndRecharge(@RequestParam("outOrderId") String outOrderId, @RequestHeader(SecurityConstants.FROM) String from);
+
+
 }
