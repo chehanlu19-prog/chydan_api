@@ -552,7 +552,7 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/new/cust/pay")
 	SingleResponse<Integer> getNewCustPay(@RequestParam("queryDate") String queryDate, @RequestHeader(SecurityConstants.FROM) String from);
 	@PostMapping("/api/cusum/trx")
-	SingleResponse<CusumDashboardInfoResp> cusumTrxDetail(@RequestParam("queryDate") String queryDate,@RequestParam("testMerchant") String testMerchant, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<CusumDashboardInfoResp> cusumTrxDetail(@RequestBody CusumDashboardInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
 	/**
 	 * 订单转全额付
 	 * @param orderId
@@ -561,6 +561,4 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/api/order/change/fullpay")
 	SingleResponse changeToFullPay(@RequestParam("orderId") String  orderId,@RequestParam("fullPayReason") String fullPayReason, @RequestHeader(SecurityConstants.FROM) String from);
-
-
 }
