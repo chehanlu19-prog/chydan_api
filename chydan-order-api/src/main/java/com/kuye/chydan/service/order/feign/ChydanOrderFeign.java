@@ -40,6 +40,7 @@ import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryOrderInfoReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryPagingOrderReq;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundManagerReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
+import com.kuye.chydan.service.order.dto.req.refund.QueryRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
 import com.kuye.chydan.service.order.dto.resp.*;
@@ -54,6 +55,7 @@ import com.kuye.chydan.service.order.dto.resp.orderbizinfo.OrderInfoRes;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryByAppRespDto;
 import com.kuye.chydan.service.order.dto.resp.orderbizinfo.QueryOrderInfoResDto;
 import com.kuye.chydan.service.order.dto.resp.refund.InvokeRefundRespDto;
+import com.kuye.chydan.service.order.dto.resp.refund.QueryRefundRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateOverdueRepayRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.CreateRepayRespDto;
 import com.kuye.chydan.service.order.dto.resp.repay.QueryRepayRes;
@@ -479,6 +481,14 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/order/invoke/refund")
 	@ApiOperation(value = "订单申请退款（管理端）", notes = "订单申请退款（管理端）")
 	SingleResponse<InvokeRefundRespDto> invokeRefundManager(@RequestBody InvokeRefundManagerReqDto dto);
+
+	/**
+	 * 退款订单查询
+	 * @param dto
+	 * @return
+	 */
+	@PostMapping("/api/order/refund/query/merchant")
+	SingleResponse<QueryRefundRespDto> queryRefundInfo(@RequestBody QueryRefundReqDto dto);
 
 	@ApiOperation(value = "用户合同下载—小程序", notes = "用户合同列表下载—小程序")
 	@PostMapping(value = "/api/contract/download/user")
