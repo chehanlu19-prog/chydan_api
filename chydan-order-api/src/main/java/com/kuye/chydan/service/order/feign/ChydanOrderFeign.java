@@ -551,6 +551,8 @@ public interface ChydanOrderFeign {
 	SingleResponse<Set<String>> getCustCleanOrder(@RequestBody CustCleanDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 	@PostMapping("/api/new/cust/pay")
 	SingleResponse<Integer> getNewCustPay(@RequestParam("queryDate") String queryDate, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/api/cusum/trx")
+	SingleResponse<CusumDashboardInfoResp> cusumTrxDetail(@RequestParam("queryDate") String queryDate,@RequestParam("testMerchant") String testMerchant, @RequestHeader(SecurityConstants.FROM) String from);
 	/**
 	 * 订单转全额付
 	 * @param orderId
