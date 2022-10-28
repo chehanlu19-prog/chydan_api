@@ -14,9 +14,15 @@ import lombok.Data;
 @ApiModel(value = "对账单下载响应业务参数")
 public class DownloadBillRespDto {
 
+//	/**
+//	 * 对账单下载链接
+//	 */
+//	@ApiModelProperty(value="对账单下载链接")
+//	private String fileDownload;
+
 	/**
 	 * 对账单下载链接
 	 */
 	@ApiModelProperty(value="对账单下载链接")
-	private String fileDownload;
+	private String billDownloadUrl;
 }
