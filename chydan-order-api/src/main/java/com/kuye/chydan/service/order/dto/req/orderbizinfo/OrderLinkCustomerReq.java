@@ -23,4 +23,7 @@ public class OrderLinkCustomerReq {
 	@ApiModelProperty("用户号")
 	private String customerId;
 
+	private String customerName;
+
+	private String phoneNumber;
 }
