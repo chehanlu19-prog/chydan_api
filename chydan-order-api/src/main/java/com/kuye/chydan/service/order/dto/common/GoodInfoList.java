@@ -54,4 +54,5 @@ public class GoodInfoList {
 	 */
 	private String goodId;
 
+	private String goodDesc;
 }
