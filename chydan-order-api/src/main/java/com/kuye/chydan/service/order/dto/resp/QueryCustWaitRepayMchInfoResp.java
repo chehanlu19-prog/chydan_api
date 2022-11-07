@@ -22,6 +22,8 @@ public class QueryCustWaitRepayMchInfoResp {
 	public static class MerchantIdList{
 
 		private String merchantId;
+		private String storeId;
+		private String storeName;
 
 	}
 }
