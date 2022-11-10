@@ -557,6 +557,8 @@ public interface ChydanOrderFeign {
 
 	@PostMapping("/api/funder/dashboard")
 	SingleResponse<FunderDashboardInfoResp> getFunderDashboardInfo(@RequestBody FunderDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/api/funder/cusum/dashboard")
+	SingleResponse<FunderDashboardCusumInfoResp> getFunderDashboardCusumInfo(@RequestBody FunderDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 	@PostMapping("/api/cust/clean/dashboard")
 	SingleResponse<Set<String>> getCustCleanOrder(@RequestBody CustCleanDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 	@PostMapping("/api/new/cust/pay")
