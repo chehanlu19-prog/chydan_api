@@ -36,6 +36,7 @@
 		<module>chydan-channel-api</module>
 		<module>chydan-api-common</module>
         <module>chydan-recon-api</module>
+		<module>chydan-mall-api</module>
     </modules>
 
 	<properties>
