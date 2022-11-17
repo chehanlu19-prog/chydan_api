@@ -276,5 +276,5 @@ public interface ChydanCoreFeign {
 
 	//查询关联门店信息
 	@GetMapping(value = "/coreorganinfo/relate/store/byUscc")
-	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("uscc") String uscc);
+	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("account") String account);
 }
