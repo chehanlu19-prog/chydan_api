@@ -44,10 +44,52 @@ public class EnterpriseInfoResp {
 	private String opLoc;
 
 	/**
+	 * 企业规模
+	 */
+	@ApiModelProperty(value="企业规模")
+	private String entSize;
+
+	/**
+	 * 注册资金
+	 */
+	@ApiModelProperty(value="注册资金")
+	private String regFund;
+
+	/**
+	 * 注册币种
+	 */
+	@ApiModelProperty(value="注册币种")
+	private String regFundCurrency;
+
+	/**
 	 * 企业类型
 	 */
 	@ApiModelProperty(value="企业类型")
 	private String unitType;
+
+	/**
+	 * 经营范围
+	 */
+	@ApiModelProperty(value="经营范围")
+	private String opScope;
+
+	/**
+	 * 登记时间
+	 */
+	@ApiModelProperty(value="登记时间")
+	private String regDate;
+
+	/**
+	 * 登记机关
+	 */
+	@ApiModelProperty(value="登记机关")
+	private String regOrg;
+
+	/**
+	 * 登记机关名称
+	 */
+	@ApiModelProperty(value="登记机关名称")
+	private String regName;
 
 	/**
 	 * 行业代码
@@ -83,13 +125,13 @@ public class EnterpriseInfoResp {
 	 * 法人证件类型
 	 */
 	@ApiModelProperty(value="法人证件类型")
-	private String legalIDType;
+	private String legalIdType;
 
 	/**
 	 * 法人证件号码
 	 */
 	@ApiModelProperty(value="法人证件号码")
-	private String legalIDNo;
+	private String legalIdNo;
 
 	/**
 	 * 法人手机号
