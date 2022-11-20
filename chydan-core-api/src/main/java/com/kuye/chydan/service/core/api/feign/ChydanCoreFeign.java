@@ -267,14 +267,18 @@ public interface ChydanCoreFeign {
 	R<CoreStoreInfoRespDto> queryStoreById(@RequestBody CoreStoreInfoReqDto coreStoreInfo,@RequestHeader(SecurityConstants.FROM) String from);
 
 	//查询企业信息
-	@GetMapping(value = "/coreorganinfo/getEnt/byUscc")
+	@GetMapping(value = "/mall/getEnt/byUscc")
 	SingleResponse<EnterpriseInfoResp> queryEntInfo(@RequestParam("uscc") String uscc);
 
 	//查询关联商户
-	@GetMapping(value = "/coreorganinfo/relate/merchant/byUscc")
+	@GetMapping(value = "/mall/relate/merchant/byUscc")
 	SingleResponse<RelateInfoResp> getRelateMerchant(@RequestParam("uscc") String uscc);
 
 	//查询关联门店信息
-	@GetMapping(value = "/coreorganinfo/relate/store/byUscc")
+	@GetMapping(value = "/mall/relate/store/byUscc")
 	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("account") String account);
+
+	//新增四次付门店
+	@GetMapping(value = "/mall/relate/store/add")
+	SingleResponse<RelateInfoResp> addRelateStore(@RequestParam("account") String account,@RequestParam("storeName") String storeName);
 }
