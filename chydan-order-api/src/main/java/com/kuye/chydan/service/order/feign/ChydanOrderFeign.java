@@ -12,19 +12,7 @@ import com.kuye.chydan.service.order.dto.OrderLogFundDto;
 import com.kuye.chydan.service.order.dto.WaitPayAmountDto;
 import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.common.ResultRespDto;
-import com.kuye.chydan.service.order.dto.req.BookBatchQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
-import com.kuye.chydan.service.order.dto.req.CustCleanDashboardInfoReq;
-import com.kuye.chydan.service.order.dto.req.CustOperateLogReqDto;
-import com.kuye.chydan.service.order.dto.req.CusumDashboardInfoReq;
-import com.kuye.chydan.service.order.dto.req.FunderDashboardInfoReq;
-import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
-import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
-import com.kuye.chydan.service.order.dto.req.OrderLogFund;
-import com.kuye.chydan.service.order.dto.req.OrderLogSettleDto;
-import com.kuye.chydan.service.order.dto.req.QueryCustWaitRepayMchInfoReq;
-import com.kuye.chydan.service.order.dto.req.QueryMchDisReqDto;
-import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
+import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
@@ -43,29 +31,12 @@ import com.kuye.chydan.service.order.dto.req.deposit.MchBuybackReq;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.RepayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.CreateOrderReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.FirstPayResultQueryReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.FullPayQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.OrderLinkCustomerReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.PayingQueryOrderReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryByAppReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryOrderInfoReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryPagingOrderReq;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundManagerReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.QueryRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
-import com.kuye.chydan.service.order.dto.resp.CusumDashboardInfoResp;
-import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
-import com.kuye.chydan.service.order.dto.resp.FunderDashboardCusumInfoResp;
-import com.kuye.chydan.service.order.dto.resp.FunderDashboardInfoResp;
-import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
-import com.kuye.chydan.service.order.dto.resp.MchBuybackResp;
-import com.kuye.chydan.service.order.dto.resp.QueryCustWaitRepayMchInfoResp;
-import com.kuye.chydan.service.order.dto.resp.QueryMchDisRespDto;
-import com.kuye.chydan.service.order.dto.resp.RepayMsgSendRespDto;
-import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
+import com.kuye.chydan.service.order.dto.resp.*;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.DownloadContractRespDto;
@@ -595,11 +566,6 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/api/order/change/fullpay")
 	SingleResponse changeToFullPay(@RequestParam("orderId") String  orderId,@RequestParam("fullPayReason") String fullPayReason, @RequestHeader(SecurityConstants.FROM) String from);
-
-	@PostMapping("/api/order/query/mch/discount")
-	SingleResponse<List<QueryMchDisRespDto>> queryMchDiscount(@RequestBody QueryMchDisReqDto dto,@RequestHeader(SecurityConstants.FROM) String from);
-
-	}
 
 	/**
 	 *

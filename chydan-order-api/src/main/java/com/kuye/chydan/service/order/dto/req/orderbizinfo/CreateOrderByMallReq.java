@@ -17,6 +17,7 @@ public class CreateOrderByMallReq {
 	private OrderInfo orderInfo;
 	private CustomerInfo customerInfo;
 	private MerchantInfo merchantInfo;
+	private DevcInfo devcInfo;
 
 
 }
