@@ -573,4 +573,16 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/api/order/change/fullpay")
 	SingleResponse changeToFullPay(@RequestParam("orderId") String  orderId,@RequestParam("fullPayReason") String fullPayReason, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 *
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/order/mall/pay")
+	SingleResponse<JSONObject> createOrderByMall(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+
 }
