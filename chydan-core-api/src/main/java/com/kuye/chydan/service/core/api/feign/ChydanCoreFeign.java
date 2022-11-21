@@ -275,8 +275,8 @@ public interface ChydanCoreFeign {
 	SingleResponse<RelateInfoResp> getRelateMerchant(@RequestParam("uscc") String uscc);
 
 	//查询关联门店信息
-	@GetMapping(value = "/mall/relate/store/byUscc")
-	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("account") String account);
+	@GetMapping(value = "/mall/relate/store/byAcct")
+	SingleResponse<List<RelateInfoResp>> getChydanStore(@RequestParam("account") String account);
 
 	//新增四次付门店
 	@PostMapping(value = "/mall/relate/store/add")
