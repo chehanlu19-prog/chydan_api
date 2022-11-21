@@ -30,15 +30,7 @@ import com.kuye.chydan.service.order.dto.req.deposit.DepositNotifyReqDto;
 import com.kuye.chydan.service.order.dto.req.deposit.MchBuybackReq;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.RepayDiscountReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.BestSignReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.CreateOrderReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.FirstPayResultQueryReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.FullPayQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.OrderLinkCustomerReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.PayingQueryOrderReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryByAppReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryOrderInfoReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryPagingOrderReq;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundManagerReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.QueryRefundReqDto;
@@ -582,7 +574,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping("/api/order/mall/pay")
-	SingleResponse<JSONObject> createOrderByMall(@RequestBody CreateOrderReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<JSONObject> createOrderByMall(@RequestBody CreateOrderByMallReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 
