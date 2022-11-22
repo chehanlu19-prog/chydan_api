@@ -19,6 +19,9 @@ public class CustomerInfo {
 
 	private String unionId;
 
+	private String customerId;
+
+	private String customerName;
 	/**
 	 * 客户名称
 	 */
