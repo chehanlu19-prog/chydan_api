@@ -13,8 +13,12 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class FirstPayResultQueryReq {
+public class FirstPayResultQueryReq{
 
 	@ApiModelProperty("订单号")
 	private String orderId;
+
+	public static FirstPayResultQueryReq build(String orderId) {
+		return new FirstPayResultQueryReq(orderId);
+	}
 }

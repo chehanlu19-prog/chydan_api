@@ -1,7 +1,7 @@
 package com.kuye.chydan.service.order.dto.req.orderbizinfo;
 
 import com.alibaba.fastjson.JSONObject;
-import com.kuye.chydan.service.order.dto.common.GoodInfo;
+import com.kuye.chydan.service.order.dto.common.GoodInfoList;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,14 +19,19 @@ import java.util.List;
 @NoArgsConstructor
 public class OrderInfo  {
 
+	private String sourceType;
+	private String sourceId;
 	private String outOrderId;
 	private String productCode;
 	private String orderSource;
+	private String orderType;
 	private String subject;
-	private String orderSumAmt;
+	private String orderAmt;
 	private String overTime;
 	private String disableStg;
 	private JSONObject extendParams;
-	private List<GoodInfo> goodInfo;
+	private List<GoodInfoList> goodInfo;
+	private String mchMktAmt;
+	private String mchOrderAmt;
 
 }

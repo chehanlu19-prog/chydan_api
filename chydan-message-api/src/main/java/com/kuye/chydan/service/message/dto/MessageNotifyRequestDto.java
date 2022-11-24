@@ -1,10 +1,6 @@
 package com.kuye.chydan.service.message.dto;
 
-
-import com.kuye.chydan.common.core.dto.Validate;
-import com.kuye.chydan.common.core.util.StringUtils;
-import com.kuye.chydan.service.message.constant.enums.ParamExceptionEnum;
-import com.kuye.chydan.service.message.exception.MessageNotifyException;
+import com.kuye.chydan.common.core.dto.v2.Validate;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -31,6 +27,18 @@ public class MessageNotifyRequestDto implements Serializable, Validate {
 	private String eventId;
 
 	/**
+	 * 用户编号
+	 */
+	@ApiModelProperty(value = "用户编号")
+	private String userId;
+
+	/**
+	 * 用户类型
+	 */
+	@ApiModelProperty(value = "用户类型")
+	private String userType;
+
+	/**
 	 * 任务参数
 	 */
 	@ApiModelProperty(value = "任务参数")
@@ -44,8 +52,8 @@ public class MessageNotifyRequestDto implements Serializable, Validate {
 
 	@Override
 	public void validateParam() {
-		if (StringUtils.isEmpty(eventId)) {
-			throw new MessageNotifyException(ParamExceptionEnum.LACK_EVENT_ID);
-		}
+//		if (StringUtils.isEmpty(eventId)) {
+//			throw new MessageNotifyException(ParamExceptionEnum.LACK_EVENT_ID);
+//		}
 	}
 }

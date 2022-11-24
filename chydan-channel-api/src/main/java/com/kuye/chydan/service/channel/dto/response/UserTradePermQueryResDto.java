@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.channel.dto.response;
 
+import com.kuye.chydan.service.channel.dto.notify.AuthTypeItem;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;

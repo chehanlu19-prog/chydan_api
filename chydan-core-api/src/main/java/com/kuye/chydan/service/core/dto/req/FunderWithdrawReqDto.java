@@ -1,0 +1,85 @@
+package com.kuye.chydan.service.core.dto.req;
+
+import com.kuye.chydan.common.core.annotation.*;
+import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
+import com.kuye.chydan.common.core.util.ParamValidateUtils;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+/**
+ * Description:资方提现请求参数dto
+ * User: li.xiang
+ * Date:2022/7/27 11:28
+ */
+@Data
+@ApiModel
+public class FunderWithdrawReqDto implements ApiReqContentDto {
+	private String userId;
+
+	private String userType;
+
+	/**
+	 * 外部提现订单号
+	 */
+	@NotNull
+	@MaxLength(64)
+	@NotContainChinese
+	@NotContainSpecialChar
+	@ApiModelProperty(value = "外部提现订单号")
+	private String outOrderId;
+
+	/**
+	 * 账户编号
+	 */
+	@NotNull
+	@MaxLength(64)
+	@ApiModelProperty(value = "账户编号")
+	private String acctId;
+
+	/**
+	 * 提现金额
+	 */
+	@NotNull
+	@Amount
+	@ApiModelProperty(value = "提现金额")
+	private String amount;
+
+	/**
+	 * 银行收款账户编号
+	 */
+	@NotNull
+	@MaxLength(64)
+	@ApiModelProperty(value = "银行账户绑定编号")
+	private String bankAcctId;
+
+	/**
+	 * 提现方式
+	 */
+	@NotNull
+	@RangeValues({"0", "1"})
+	@ApiModelProperty(value = "提现方式:0-快速到账 1-普通到账")
+	private String withdrawType;
+
+	/**
+	 * 操作者编号
+	 */
+	@NotNull
+	@MaxLength(64)
+	@NotContainChinese
+	@ApiModelProperty(value = "操作者编号")
+	private String operatorId;
+
+	/**
+	 * 操作者名称
+	 */
+	@NotNull
+	@MaxLength(32)
+	@ApiModelProperty(value = "操作者名称")
+	private String operatorName;
+
+	@Override
+	public void validateParam() {
+		ParamValidateUtils.validate(this);
+	}
+}

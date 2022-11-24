@@ -17,13 +17,9 @@
 
 package com.kuye.chydan.service.order.dto;
 
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.activerecord.Model;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -35,17 +31,15 @@ import java.time.LocalDateTime;
  * @date 2021-12-16 17:33:04
  */
 @Data
-@TableName("order_log_fund")
-@EqualsAndHashCode(callSuper = true)
 @ApiModel(value = "资金操作订单流水表")
-public class OrderLogFundDto extends Model<OrderLogFundDto> {
+public class OrderLogFundDto {
 
     private static final long serialVersionUID = 1L;
 
     /**
      * 订单编号
      */
-    @TableId
+
     @ApiModelProperty(value = "订单编号")
     private String orderId;
 
@@ -251,4 +245,25 @@ public class OrderLogFundDto extends Model<OrderLogFundDto> {
      * 收款方
      */
     private String cashier;
+
+	@ApiModelProperty(value = "付款方编号")
+	private String payerId;
+
+	@ApiModelProperty(value = "付款方名称")
+	private String payerName;
+
+	@ApiModelProperty(value = "收款方编号")
+	private String cashierId;
+
+	@ApiModelProperty(value = "收款方名称")
+	private String cashierName;
+
+	@ApiModelProperty(value = "完成时间")
+	private LocalDateTime compTime;
+
+	@ApiModelProperty(value = "返回码")
+	private String respCode;
+
+	@ApiModelProperty(value = "返回描述")
+	private String respMsg;
 }

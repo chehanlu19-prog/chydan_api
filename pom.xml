@@ -34,7 +34,10 @@
 		<module>chydan-order-api</module>
 		<module>chydan-message-api</module>
 		<module>chydan-channel-api</module>
-	</modules>
+		<module>chydan-api-common</module>
+        <module>chydan-recon-api</module>
+		<module>chydan-mall-api</module>
+    </modules>
 
 	<properties>
 		<spring-boot.version>2.6.7</spring-boot.version>
@@ -104,34 +107,13 @@
 				<version>${jakarta.mail.version}</version>
 			</dependency>
 
-			<!--chydan 公共版本定义-->
-			<dependency>
-				<groupId>com.kuye</groupId>
-				<artifactId>chydan-common-core</artifactId>
-				<version>${chydan-common.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.kuye</groupId>
-				<artifactId>chydan-common-feign</artifactId>
-				<version>${chydan-common.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.kuye</groupId>
-				<artifactId>chydan-common-security</artifactId>
-				<version>${chydan-common.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.kuye</groupId>
-				<artifactId>chydan-common-data</artifactId>
-				<version>${chydan-common.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>com.kuye</groupId>
-				<artifactId>chydan-common-mq</artifactId>
-				<version>${chydan-common.version}</version>
-			</dependency>
 
 			<!-- api -->
+			<dependency>
+				<groupId>com.kuye</groupId>
+				<artifactId>chydan-api-common</artifactId>
+				<version>${project.version}</version>
+			</dependency>
 			<dependency>
 				<groupId>com.kuye</groupId>
 				<artifactId>chydan-channel-api</artifactId>

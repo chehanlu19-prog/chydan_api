@@ -17,7 +17,6 @@
 
 package com.kuye.chydan.service.core.dto.resp;
 
-import com.baomidou.mybatisplus.extension.activerecord.Model;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -30,7 +29,7 @@ import lombok.Data;
  */
 @Data
 @ApiModel(value = "门店信息dto")
-public class CoreStoreResultDto extends Model<CoreStoreResultDto> {
+public class CoreStoreResultDto  {
 
 
     /**

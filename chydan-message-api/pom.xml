@@ -14,34 +14,30 @@
 
 	<dependencies>
 
-		<dependency>
-			<groupId>com.kuye</groupId>
-			<artifactId>chydan-common-data</artifactId>
-		</dependency>
-		<!--core 工具类-->
-		<dependency>
-			<groupId>com.kuye</groupId>
-			<artifactId>chydan-common-core</artifactId>
-		</dependency>
-		<!--mybatis plus extension,包含了mybatis plus core-->
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-data</artifactId>-->
+<!--		</dependency>-->
+<!--		&lt;!&ndash;core 工具类&ndash;&gt;-->
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-core</artifactId>-->
+<!--		</dependency>-->
+<!--		&lt;!&ndash;mybatis plus extension,包含了mybatis plus core&ndash;&gt;-->
 
-		<!--feign 工具类-->
+<!--		&lt;!&ndash;feign 工具类&ndash;&gt;-->
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-feign</artifactId>-->
+<!--		</dependency>-->
+<!--		<dependency>-->
+<!--			<groupId>com.kuye</groupId>-->
+<!--			<artifactId>chydan-common-mq</artifactId>-->
+<!--		</dependency>-->
+		<!--feign 依赖-->
 		<dependency>
 			<groupId>com.kuye</groupId>
-			<artifactId>chydan-common-feign</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>com.kuye</groupId>
-			<artifactId>chydan-common-mq</artifactId>
-		</dependency>
-
-        <dependency>
-            <groupId>com.sun.mail</groupId>
-            <artifactId>jakarta.mail</artifactId>
-        </dependency>
-		<dependency>
-			<groupId>com.sun.mail</groupId>
-			<artifactId>jakarta.mail</artifactId>
+			<artifactId>chydan-api-common</artifactId>
 		</dependency>
 	</dependencies>
 </project>
