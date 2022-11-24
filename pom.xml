@@ -58,12 +58,14 @@
 		<docker.password>Harbor12345</docker.password>
 		<!--  默认忽略docker构建 -->
 		<docker.skip>false</docker.skip>
-		<chydan-common.version>1.0.3-SNAPSHOT</chydan-common.version>
 
 		<fastjson.version>1.2.7</fastjson.version>
 		<jasypt.version>3.0.4</jasypt.version>
 		<lombok.version>1.18.24</lombok.version>
 		<jakarta.mail.version>1.6.7</jakarta.mail.version>
+
+		<chydan-common.version>1.0.4-SNAPSHOT</chydan-common.version>
+
 	</properties>
 
 	<dependencies>
