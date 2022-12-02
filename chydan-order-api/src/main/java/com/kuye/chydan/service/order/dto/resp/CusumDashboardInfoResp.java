@@ -48,6 +48,12 @@ public class CusumDashboardInfoResp {
 	private BigDecimal feeAmt;
 
 	/**
+	 * 贷款总金额
+	 */
+	@ApiModelProperty(value="服务费收入")
+	private BigDecimal loanAmt;
+
+	/**
 	 * 累计全平台订单数
 	 */
 	@ApiModelProperty(value="累计全平台订单数")
