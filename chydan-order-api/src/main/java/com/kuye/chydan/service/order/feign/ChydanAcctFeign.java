@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.order.feign;
 
 import com.kuye.chydan.common.core.constant.Page;
+import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.account.CollectionPo;
@@ -186,4 +187,12 @@ public interface ChydanAcctFeign {
     @PostMapping("/api/account/pageAccts")
     SingleResponse<Page<AcctInfoMainDto>> pageAccts(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
+    /**
+     * 电子账簿创建
+     *
+     * @param elecBookCreateReqDto
+     * @return
+     */
+    @PostMapping("/api/account/book/create")
+    SingleResponse createElecBook(@RequestBody ElecBookCreateReqDto elecBookCreateReqDto,@RequestHeader(SecurityConstants.FROM) String from);
 }
