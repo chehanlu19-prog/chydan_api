@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.order.feign;
 
+import com.kuye.chydan.common.core.constant.Page;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.account.CollectionPo;
@@ -78,7 +79,7 @@ public interface ChydanAcctFeign {
      * @return
      */
     @PostMapping("/api/account/listAccts")
-    SingleResponse<List<AcctInfoMainDto>> listAccts(@RequestBody QueryAcctInfoReq req,@RequestHeader(SecurityConstants.FROM) String from);
+    SingleResponse<List<AcctInfoMainDto>> listAccts(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
     /**
      * 查询账簿列表
@@ -174,5 +175,15 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/trade/settle")
     SingleResponse tradeAcctSettle(@RequestBody SettleBalanceReqDto settleBalanceReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+    /**
+     * 查询账户列表分页
+     * @param req
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/pageAccts")
+    SingleResponse<Page<AcctInfoMainDto>> pageAccts(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
