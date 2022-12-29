@@ -282,4 +282,11 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/mall/relate/store/add")
 	SingleResponse<RelateInfoResp> addRelateStore(@RequestBody CoreStoreInfoReqDto coreStoreInfoReqDto);
 
+	//查询关联门店信息
+	@GetMapping(value = "/mall/relate/store/byAcct")
+	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("account") String account);
+
+
+
+
 }
