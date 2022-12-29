@@ -50,7 +50,6 @@ import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
 import com.kuye.chydan.service.order.dto.resp.CusumDashboardInfoResp;
 import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
-import com.kuye.chydan.service.order.dto.resp.FunderDashboardCusumInfoResp;
 import com.kuye.chydan.service.order.dto.resp.FunderDashboardInfoResp;
 import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
 import com.kuye.chydan.service.order.dto.resp.MchBuybackResp;
@@ -571,8 +570,6 @@ public interface ChydanOrderFeign {
 
 	@PostMapping("/api/funder/dashboard")
 	SingleResponse<FunderDashboardInfoResp> getFunderDashboardInfo(@RequestBody FunderDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
-	@PostMapping("/api/funder/cusum/dashboard")
-	SingleResponse<FunderDashboardCusumInfoResp> getFunderDashboardCusumInfo(@RequestBody FunderDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 	@PostMapping("/api/cust/clean/dashboard")
 	SingleResponse<Set<String>> getCustCleanOrder(@RequestBody CustCleanDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 	@PostMapping("/api/new/cust/pay")
