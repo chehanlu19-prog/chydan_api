@@ -2,6 +2,7 @@ package com.kuye.chydan.service.core.api.feign;
 
 
 import com.kuye.chydan.common.core.constant.R;
+import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.ApiRespContentDto;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
@@ -9,11 +10,7 @@ import com.kuye.chydan.service.core.dto.req.*;
 import com.kuye.chydan.service.core.dto.resp.*;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -282,4 +279,11 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/mall/relate/store/add")
 	SingleResponse<RelateInfoResp> addRelateStore(@RequestBody CoreStoreInfoReqDto coreStoreInfoReqDto);
 
+	//加签接口
+	@PostMapping(value = "/core/organ/key/conf/sign")
+	Rresult<SignRespDto> sign(@RequestBody SignReqDto signReqDto);
+
+	//验签接口
+	@PostMapping(value = "/core/organ/key/conf/validate/sign")
+	Rresult validateSign(@RequestBody ValidateSignReqDto validateSignReqDto);
 }
