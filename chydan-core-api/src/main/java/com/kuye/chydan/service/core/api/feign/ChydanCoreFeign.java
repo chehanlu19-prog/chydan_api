@@ -2,6 +2,7 @@ package com.kuye.chydan.service.core.api.feign;
 
 
 import com.kuye.chydan.common.core.constant.R;
+import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.ApiRespContentDto;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
@@ -282,4 +283,11 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/mall/relate/store/add")
 	SingleResponse<RelateInfoResp> addRelateStore(@RequestBody CoreStoreInfoReqDto coreStoreInfoReqDto);
 
+	//加签接口
+	@PostMapping(value = "/core/organ/key/conf/sign")
+	Rresult<SignRespDto> sign(@RequestBody SignReqDto signReqDto);
+
+	//验签接口
+	@PostMapping(value = "/core/organ/key/conf/validate/sign")
+	Rresult validateSign(@RequestBody ValidateSignReqDto validateSignReqDto);
 }
