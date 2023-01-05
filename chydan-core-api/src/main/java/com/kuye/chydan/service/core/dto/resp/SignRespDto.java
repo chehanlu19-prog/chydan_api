@@ -9,15 +9,8 @@ import lombok.Data;
  */
 @Data
 public class SignRespDto {
-
-	/**
-	 * 加签后的密钥
-	 */
-	private String key;
-
 	/**
 	 * 加签后的内容
 	 */
 	private String context;
-
 }
