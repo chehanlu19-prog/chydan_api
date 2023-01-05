@@ -1,9 +1,9 @@
 package com.kuye.chydan.service.message.api.feign;
 
-import com.kuye.chydan.common.core.constant.R;
+import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
-import com.kuye.chydan.service.message.dto.MessageNotifyReqDto;
+import com.kuye.chydan.service.message.dto.AsyncReqDto;
 import com.kuye.chydan.service.message.dto.MessageSendNotifyRequestDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,11 +29,11 @@ public interface ChydanMessageNotifyFeign {
 
 
 	/**
-	 * 短信平台通知结果
+	 * 短信平台通知结果-重构后
 	 * @param reqDto
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/message/status/notify/inner")
-	R getMessageStatus(@RequestBody MessageNotifyReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/message/async/notify/result")
+	Rresult asyncNotifyRes(@RequestBody AsyncReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
