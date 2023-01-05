@@ -25,7 +25,7 @@ public class SignReqDto {
 	/**
 	 * 加签内容
 	 */
-	private String context;
+	private String content;
 
 
 
