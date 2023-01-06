@@ -14,14 +14,6 @@ import lombok.Data;
 public class SignReqDto {
 
 	/**
-	 * 调用方，不送默认: ALL
-	 * ALL 不限
-	 * MESSAGE 消息中心
-	 */
-	@ApiModelProperty(value = "调用方:ALL 不限 MESSAGE 消息中心,不送默认: ALL")
-	private String caller;
-
-	/**
 	 * 机构号
 	 */
 	@ApiModelProperty(value = "机构号")

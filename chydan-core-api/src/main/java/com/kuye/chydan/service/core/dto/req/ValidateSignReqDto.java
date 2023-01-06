@@ -12,14 +12,6 @@ import lombok.Data;
 @Data
 @ApiModel(value = "验签接口请求参数")
 public class ValidateSignReqDto {
-
-	/**
-	 * 调用方，不送默认: ALL
-	 * ALL 不限
-	 * MESSAGE 消息中心
-	 */
-	@ApiModelProperty(value = "调用方:ALL 不限 MESSAGE 消息中心,不送默认: ALL")
-	private String caller;
 	/**
 	 * 机构号
 	 */
