@@ -21,15 +21,15 @@ public class MonitorReqDto {
 	private LocalDateTime endTime;
 
 	@ApiModelProperty("业务类型")
-	private int bizType;
+	private String bizType;
 
 	@ApiModelProperty("路由方式")
-	private int routeMeth;
+	private String routeMeth;
 
 	@ApiModelProperty("接收方类型")
-	private int receiverType;
+	private String receiverType;
 
 	@ApiModelProperty("发送状态")
-	private int result; //1-成功 2-失败
+	private String result; //1-成功 2-失败
 
 }
