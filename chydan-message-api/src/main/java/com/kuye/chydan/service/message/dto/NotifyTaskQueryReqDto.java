@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalDateTime;
+
 /**
  * @author li.xiang
  * @version 1.0
@@ -20,8 +22,8 @@ public class NotifyTaskQueryReqDto extends PageReq {
 	@ApiModelProperty(value = "业务编号")
 	private String bizNo;
 
-	@ApiModelProperty(value = "事件名称")
-	private String eventName;
+	@ApiModelProperty(value = "事件编号")
+	private Long eventId;
 
 	@ApiModelProperty(value = "业务类型")
 	private String bizType;
@@ -37,9 +39,9 @@ public class NotifyTaskQueryReqDto extends PageReq {
 
 	@ApiModelProperty(value = "开始时间")
 	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-	private String startTime;
+	private LocalDateTime startTime;
 
 	@ApiModelProperty(value = "结束时间")
 	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-	private String endTime;
+	private LocalDateTime endTime;
 }
