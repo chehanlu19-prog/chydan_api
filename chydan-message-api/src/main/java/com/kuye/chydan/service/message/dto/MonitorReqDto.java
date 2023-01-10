@@ -4,6 +4,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * @author ali.lv
@@ -21,7 +22,7 @@ public class MonitorReqDto {
 	private LocalDateTime endTime;
 
 	@ApiModelProperty("业务类型")
-	private String bizType;
+	private List<String> bizType;
 
 	@ApiModelProperty("路由方式")
 	private String routeMeth;

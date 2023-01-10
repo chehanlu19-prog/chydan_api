@@ -42,12 +42,6 @@ public class MessageSendNotifyRequestDto implements Serializable {
 	private String receiveType;
 
 	/**
-	 * 附加字段
-	 */
-	@ApiModelProperty(value = "附加字段")
-	private String extraField;
-
-	/**
 	 * 用户编号
 	 */
 	@ApiModelProperty(value = "用户编号")
