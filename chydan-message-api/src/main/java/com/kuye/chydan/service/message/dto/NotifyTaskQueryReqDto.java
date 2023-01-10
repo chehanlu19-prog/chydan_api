@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.message.dto;
 
+import com.kuye.chydan.common.core.constant.PageReq;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -11,7 +12,7 @@ import org.springframework.format.annotation.DateTimeFormat;
  * @date 2023/01/09 15:07
  */
 @Data
-public class NotifyTaskQueryReqDto {
+public class NotifyTaskQueryReqDto extends PageReq {
 
 	@ApiModelProperty(value = "任务编号")
 	private String taskId;
