@@ -42,10 +42,10 @@ public class MessageSendNotifyRequestDto implements Serializable {
 	private String receiveType;
 
 	/**
-	 * 用户编号
+	 * 接收方编号
 	 */
-	@ApiModelProperty(value = "用户编号")
-	private String userId;
+	@ApiModelProperty(value = "接收方编号")
+	private String receiverId;
 
 	/**
 	 * 业务订单号
