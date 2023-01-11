@@ -26,7 +26,8 @@ public interface ChydanCoreFeign {
 	R getPTDetail(@RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/core/organ/key/conf/getOne")
-	R<String> findOneKeyConf(@RequestParam("organType") String organType, @RequestParam("organId") String organId, @RequestParam("signType") String signType);
+	R<String> findOneKeyConf(@RequestParam("organType") String organType, @RequestParam("organId") String organId,
+							 @RequestParam("signType") String signType, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/queryCustNameById")
 	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto);
