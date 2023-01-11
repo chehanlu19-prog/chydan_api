@@ -203,4 +203,14 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/book/create")
     SingleResponse createElecBook(@RequestBody ElecBookCreateReqDto elecBookCreateReqDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 查询账户列表
+     * @param req
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/findOneAcct")
+    SingleResponse<AcctInfoMainDto> findOneAcct(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
