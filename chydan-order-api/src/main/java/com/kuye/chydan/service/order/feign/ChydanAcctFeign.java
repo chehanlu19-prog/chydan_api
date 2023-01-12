@@ -117,7 +117,15 @@ public interface ChydanAcctFeign {
     @PostMapping("/api/account/getByAcctNo")
     SingleResponse<AcctInfoMainDto> getByAcctNo(@RequestParam("acctNo") String acctNo,@RequestHeader(SecurityConstants.FROM) String from);
 
-    /**
+	/**
+	 * 新增账户信息
+	 * @param acctInfoMainDto
+	 * @return
+	 */
+	@PostMapping("/api/account/saveAcct")
+	SingleResponse saveAcct(@RequestBody AcctInfoMainDto acctInfoMainDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
      * 修改账户信息
      * @param acctInfoMainDto
      * @return
@@ -195,4 +203,14 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/book/create")
     SingleResponse createElecBook(@RequestBody ElecBookCreateReqDto elecBookCreateReqDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 查询账户列表
+     * @param req
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/findOneAcct")
+    SingleResponse<AcctInfoMainDto> findOneAcct(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
