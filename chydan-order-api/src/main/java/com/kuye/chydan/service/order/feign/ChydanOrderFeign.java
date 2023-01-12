@@ -599,4 +599,14 @@ public interface ChydanOrderFeign {
 	SingleResponse<JSONObject> createOrderByMall(@RequestBody CreateOrderByMallReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
+	/**
+	 * 商户查询支付结果
+	 * @param var1
+	 * @param var2
+	 * @return
+	 */
+	@PostMapping({"/api/order/pay/queryByMch"})
+	SingleResponse<QueryByAppRespDto> payQueryByMch(@RequestBody QueryByAppReq var1, @RequestHeader("from") String var2);
+
+
 }
