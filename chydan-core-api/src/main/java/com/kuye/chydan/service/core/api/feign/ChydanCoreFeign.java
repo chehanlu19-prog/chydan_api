@@ -33,7 +33,7 @@ public interface ChydanCoreFeign {
 							 @RequestParam("signType") String signType, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/queryCustNameById")
-	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto);
+	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/queryOrgNameById")
 	R queryOrgNameById(@RequestBody OrgNameQueryDto reqDto);
