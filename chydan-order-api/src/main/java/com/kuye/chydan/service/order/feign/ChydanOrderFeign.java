@@ -608,5 +608,9 @@ public interface ChydanOrderFeign {
 	@PostMapping({"/api/order/pay/queryByMch"})
 	SingleResponse<QueryByAppRespDto> payQueryByMch(@RequestBody QueryByAppReq var1, @RequestHeader("from") String var2);
 
-
+	/**
+	 * 获取Urllink
+	 */
+	@PostMapping({"/wechat/linkUrl"})
+	SingleResponse<String> getUrlLink(@RequestParam("path") String path, @RequestParam("query") String query,@RequestHeader(SecurityConstants.FROM) String from);
 }
