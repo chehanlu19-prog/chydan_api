@@ -283,4 +283,7 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/mall/relate/store/add")
 	SingleResponse<RelateInfoResp> addRelateStore(@RequestBody CoreStoreInfoReqDto coreStoreInfoReqDto);
 
+	//根据客户号查询客户身份证号归属地
+	@PostMapping(value = "/core/area/query")
+	SingleResponse<ProvinceResp> getArea(@RequestParam("customerId") String customerId);
 }
