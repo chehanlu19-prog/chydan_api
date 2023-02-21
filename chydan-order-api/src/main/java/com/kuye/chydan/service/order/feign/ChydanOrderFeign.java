@@ -398,4 +398,13 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/order/query/mch/discount")
 	SingleResponse<List<QueryMchDisRespDto>> queryMchDiscount(@RequestBody QueryMchDisReqDto dto,@RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 查询用户下单数
+	 * @param dto ：customer 必填
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/order/query/isChydanNewCust")
+	SingleResponse<Integer> isChydanNewCust(@RequestBody QueryMchDisReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
+
 	}
