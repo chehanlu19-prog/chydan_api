@@ -34,4 +34,9 @@ public class DiscountReqDto {
 	 */
 	@ApiModelProperty(value="营销类型 coupon-优惠券 vouche-折扣立减")
 	private String discountType;
+
+	 /**
+	  * 结果：SUCCESS；ORDER_MKT_USERD
+	  */
+	private String result;
 }
