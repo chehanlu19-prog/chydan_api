@@ -6,6 +6,7 @@ import com.kuye.chydan.service.market.dto.req.customer.AdjustResultReqDto;
 import com.kuye.chydan.service.market.dto.req.customer.DiscountReqDto;
 import com.kuye.chydan.service.market.dto.req.customer.QueryRedPacketReqDto;
 import com.kuye.chydan.service.market.dto.resp.customer.QueryRedPacketRespDto;
+import com.kuye.chydan.service.market.dto.resp.customer.RedPacketRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -39,7 +40,7 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/usedAdjust")
-	SingleResponse adjustResult(@RequestBody DiscountReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse usedAdjust(@RequestBody DiscountReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 核销
@@ -50,5 +51,15 @@ public interface ChydanMarketFeign {
 	 */
 	@PostMapping("/api/market/adjustResult")
 	SingleResponse adjustResult(@RequestBody AdjustResultReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 查询用户红包（我的钱包）
+	 *
+	 * @param req
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/market/findRedPacket")
+	SingleResponse<RedPacketRespDto> findRedPacket(@RequestBody QueryRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
