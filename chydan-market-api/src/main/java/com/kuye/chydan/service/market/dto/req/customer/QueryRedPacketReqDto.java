@@ -21,6 +21,7 @@ public class QueryRedPacketReqDto {
 	private Long userId;
 	@ApiModelProperty("商户ID")
 	private String merchantId;
+	private String status;
 
 
 }
