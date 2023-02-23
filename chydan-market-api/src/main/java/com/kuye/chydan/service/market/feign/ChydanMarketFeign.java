@@ -5,7 +5,9 @@ import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.market.dto.req.customer.AdjustResultReqDto;
 import com.kuye.chydan.service.market.dto.req.customer.DiscountReqDto;
 import com.kuye.chydan.service.market.dto.req.customer.QueryRedPacketReqDto;
+import com.kuye.chydan.service.market.dto.req.customer.ReceiveRedPacketReqDto;
 import com.kuye.chydan.service.market.dto.resp.customer.QueryRedPacketRespDto;
+import com.kuye.chydan.service.market.dto.resp.customer.ReceiveRedPacketResDto;
 import com.kuye.chydan.service.market.dto.resp.customer.RedPacketRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
@@ -22,6 +24,18 @@ import org.springframework.web.bind.annotation.RequestHeader;
 @Component
 @FeignClient(value = "chydan-market-biz", contextId = "ChydanMarket1")
 public interface ChydanMarketFeign {
+
+
+	/**
+	 * 领红包
+	 *
+	 * @param req
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/market/receiveRedPacket")
+	SingleResponse<ReceiveRedPacketResDto> receiveRedPacket(@RequestBody ReceiveRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
 	/**
 	 * 获取用户红包
 	 *
