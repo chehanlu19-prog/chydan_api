@@ -2,10 +2,7 @@ package com.kuye.chydan.service.market.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
-import com.kuye.chydan.service.market.dto.req.customer.AdjustResultReqDto;
-import com.kuye.chydan.service.market.dto.req.customer.DiscountReqDto;
-import com.kuye.chydan.service.market.dto.req.customer.QueryRedPacketReqDto;
-import com.kuye.chydan.service.market.dto.req.customer.ReceiveRedPacketReqDto;
+import com.kuye.chydan.service.market.dto.req.customer.*;
 import com.kuye.chydan.service.market.dto.resp.customer.QueryRedPacketRespDto;
 import com.kuye.chydan.service.market.dto.resp.customer.ReceiveRedPacketResDto;
 import com.kuye.chydan.service.market.dto.resp.customer.RedPacketRespDto;
@@ -75,5 +72,16 @@ public interface ChydanMarketFeign {
 	 */
 	@PostMapping("/api/market/findRedPacket")
 	SingleResponse<RedPacketRespDto> findRedPacket(@RequestBody QueryRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 核销
+	 *
+	 * @param req
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/market/writeOff")
+	SingleResponse findRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
