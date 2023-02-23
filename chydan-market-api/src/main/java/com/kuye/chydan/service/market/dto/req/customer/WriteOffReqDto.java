@@ -1,5 +1,7 @@
 package com.kuye.chydan.service.market.dto.req.customer;
 
+import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
+import com.kuye.chydan.common.core.util.ParamValidateUtils;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -10,7 +12,7 @@ import lombok.Data;
  * @Date 2023/02/23 10:23:23
  */
 @Data
-public class WriteOffReqDto {
+public class WriteOffReqDto implements ApiReqContentDto {
 
 
 	@ApiModelProperty("订单编号")
@@ -21,4 +23,9 @@ public class WriteOffReqDto {
 
 
 	private String type;
+
+	@Override
+	public void validateParam() {
+		ParamValidateUtils.validate(this);
+	}
 }
