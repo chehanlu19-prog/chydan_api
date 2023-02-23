@@ -4,6 +4,7 @@ import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.market.dto.req.customer.*;
+import com.kuye.chydan.service.market.dto.req.settle.SettlePayResultReqDto;
 import com.kuye.chydan.service.market.dto.resp.customer.FindRedPacketRespDto;
 import com.kuye.chydan.service.market.dto.resp.customer.GetBestRedPacketRespDto;
 import com.kuye.chydan.service.market.dto.resp.customer.ReceiveRedPacketResDto;
@@ -75,5 +76,14 @@ public interface ChydanMarketFeign {
 	@PostMapping("/api/market/redpacket/writeOff")
 	Rresult writeOffRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
+
+	/**
+	 * 结算结果通知
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/market/settle/pay/result")
+	Rresult settlePayResult(@RequestBody SettlePayResultReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
