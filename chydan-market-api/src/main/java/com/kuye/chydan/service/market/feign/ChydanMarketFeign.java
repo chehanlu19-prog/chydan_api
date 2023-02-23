@@ -82,6 +82,16 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/writeOff")
-	SingleResponse findRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse writeOffRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 退款
+	 *
+	 * @param req
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/market/refund")
+	SingleResponse refundRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
