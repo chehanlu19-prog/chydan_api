@@ -22,6 +22,7 @@ public class WriteOffReqDto implements ApiReqContentDto {
 	@ApiModelProperty("客户id")
 	private String customerId;
 
+	private String type;
 
 	@Override
 	public void validateParam() {
