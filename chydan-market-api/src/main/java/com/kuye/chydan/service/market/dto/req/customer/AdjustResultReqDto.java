@@ -28,6 +28,10 @@ public class AdjustResultReqDto implements ApiReqContentDto {
 	/**
 	 * 实际调整金额
 	 */
+	private String discountAmt;
+	/**
+	 * 实际调整金额
+	 */
 	@ApiModelProperty(value = "实际调整金额")
 	private String actualDiscountAmt;
 
