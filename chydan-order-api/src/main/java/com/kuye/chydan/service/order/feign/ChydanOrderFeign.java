@@ -417,4 +417,13 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping({"/wechat/linkUrl"})
 	SingleResponse<String> getUrlLink(@RequestParam("path") String path, @RequestParam("query") String query,@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 *
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping({"/api/order/merchant/close"})
+	SingleResponse merchantOrderClose(@RequestBody MerchantOrderCloseReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
