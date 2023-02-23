@@ -26,7 +26,7 @@ public class AdjustResultReqDto implements ApiReqContentDto {
 	private String status;
 
 	/**
-	 * 实际调整金额
+	 * 调整金额
 	 */
 	private String discountAmt;
 	/**
