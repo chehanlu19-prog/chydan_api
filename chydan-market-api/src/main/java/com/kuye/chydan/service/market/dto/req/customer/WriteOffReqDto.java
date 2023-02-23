@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.market.dto.req.customer;
 
+import com.kuye.chydan.common.core.annotation.NotNull;
 import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
 import com.kuye.chydan.common.core.util.ParamValidateUtils;
 import lombok.AllArgsConstructor;
@@ -17,8 +18,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class WriteOffReqDto implements ApiReqContentDto {
 
+	@NotNull
 	private String orderId;
 
+	@NotNull
 	private String status;
 
 	@Override

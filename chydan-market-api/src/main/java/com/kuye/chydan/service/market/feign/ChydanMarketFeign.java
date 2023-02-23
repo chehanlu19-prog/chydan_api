@@ -3,9 +3,9 @@ package com.kuye.chydan.service.market.feign;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.market.dto.req.customer.*;
-import com.kuye.chydan.service.market.dto.resp.customer.QueryRedPacketRespDto;
+import com.kuye.chydan.service.market.dto.resp.customer.FindRedPacketRespDto;
+import com.kuye.chydan.service.market.dto.resp.customer.GetBestRedPacketRespDto;
 import com.kuye.chydan.service.market.dto.resp.customer.ReceiveRedPacketResDto;
-import com.kuye.chydan.service.market.dto.resp.customer.RedPacketRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -41,7 +41,7 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/redpacket/getbest")
-	SingleResponse<QueryRedPacketRespDto> getBestRedPacket(@RequestBody QueryRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<GetBestRedPacketRespDto> getBestRedPacket(@RequestBody GetBestRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 调整结果
@@ -51,7 +51,7 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/redpacket/adjust/result")
-	SingleResponse adjustResult(@RequestBody DiscountReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse adjustResult(@RequestBody AdjustResultReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 查询用户红包（我的钱包）
@@ -60,8 +60,8 @@ public interface ChydanMarketFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/api/market/findRedPacket")
-	SingleResponse<RedPacketRespDto> findRedPacket(@RequestBody QueryRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/api/market/redpacket/find")
+	SingleResponse<FindRedPacketRespDto> findRedPacket(@RequestBody FindRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	/**
@@ -71,17 +71,8 @@ public interface ChydanMarketFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/api/market/writeOff")
+	@PostMapping("/api/market/redpacket/writeOff")
 	SingleResponse writeOffRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
-	 * 退款
-	 *
-	 * @param req
-	 * @param from
-	 * @return
-	 */
-	@PostMapping("/api/market/refund")
-	SingleResponse refundRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
