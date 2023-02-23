@@ -30,7 +30,7 @@ public interface ChydanMarketFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/api/market/receiveRedPacket")
+	@PostMapping("/api/market/redpacket/receive")
 	SingleResponse<ReceiveRedPacketResDto> receiveRedPacket(@RequestBody ReceiveRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
@@ -40,8 +40,8 @@ public interface ChydanMarketFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/api/market/queryRedPacket")
-	SingleResponse<QueryRedPacketRespDto> queryRedPacket(@RequestBody QueryRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/api/market/redpacket/getbest")
+	SingleResponse<QueryRedPacketRespDto> getBestRedPacket(@RequestBody QueryRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 调整结果
@@ -50,18 +50,8 @@ public interface ChydanMarketFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/api/market/usedAdjust")
-	SingleResponse usedAdjust(@RequestBody DiscountReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
-	 * 核销
-	 *
-	 * @param req
-	 * @param from
-	 * @return
-	 */
-	@PostMapping("/api/market/adjustResult")
-	SingleResponse adjustResult(@RequestBody AdjustResultReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/api/market/redpacket/adjust/result")
+	SingleResponse adjustResult(@RequestBody DiscountReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 查询用户红包（我的钱包）

@@ -17,8 +17,7 @@ import javax.validation.constraints.NotNull;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@ApiModel(value = "资金分账响应DTO")
-public class QueryRedPacketRespDto {
+public class GetBestRedPacketRespDto {
 	/**
 	 * 调整流水编号
 	 */
@@ -56,5 +55,4 @@ public class QueryRedPacketRespDto {
 	 */
 	private String discountType;
 
-	private String poolId;
 }
