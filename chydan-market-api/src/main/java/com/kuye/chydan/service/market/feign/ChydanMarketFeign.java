@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.market.feign;
 
+import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.market.dto.req.customer.*;
@@ -31,7 +32,7 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/redpacket/receive")
-	SingleResponse<ReceiveRedPacketResDto> receiveRedPacket(@RequestBody ReceiveRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<ReceiveRedPacketResDto> receiveRedPacket(@RequestBody ReceiveRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 获取用户红包
@@ -41,7 +42,7 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/redpacket/getbest")
-	SingleResponse<GetBestRedPacketRespDto> getBestRedPacket(@RequestBody GetBestRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<GetBestRedPacketRespDto> getBestRedPacket(@RequestBody GetBestRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 调整结果
@@ -51,7 +52,7 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/redpacket/adjust/result")
-	SingleResponse adjustResult(@RequestBody AdjustResultReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult adjustResult(@RequestBody AdjustResultReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 查询用户红包（我的钱包）
@@ -61,7 +62,7 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/redpacket/find")
-	SingleResponse<FindRedPacketRespDto> findRedPacket(@RequestBody FindRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<FindRedPacketRespDto> findRedPacket(@RequestBody FindRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	/**
@@ -72,7 +73,7 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/redpacket/writeOff")
-	SingleResponse writeOffRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult writeOffRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 }
