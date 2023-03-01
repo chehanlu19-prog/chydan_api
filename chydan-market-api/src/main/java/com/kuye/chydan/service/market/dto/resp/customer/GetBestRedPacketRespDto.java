@@ -55,4 +55,7 @@ public class GetBestRedPacketRespDto {
 	 */
 	private String discountType;
 
+	 private Long validTime;
+	 private Long createTime;
+
 }
