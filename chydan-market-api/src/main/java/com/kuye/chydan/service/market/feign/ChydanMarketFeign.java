@@ -9,6 +9,7 @@ import com.kuye.chydan.service.market.dto.req.customer.GetBestRedPacketReqDto;
 import com.kuye.chydan.service.market.dto.req.customer.ReceiveRedPacketReqDto;
 import com.kuye.chydan.service.market.dto.req.customer.WriteOffReqDto;
 import com.kuye.chydan.service.market.dto.req.settle.SettlePayResultReqDto;
+import com.kuye.chydan.service.market.dto.req.user.PageReq;
 import com.kuye.chydan.service.market.dto.req.user.UserAuthReq;
 import com.kuye.chydan.service.market.dto.req.user.UserBindRedReq;
 import com.kuye.chydan.service.market.dto.req.user.UserIncomeReq;
@@ -146,7 +147,7 @@ public interface ChydanMarketFeign {
 
 	@PostMapping("market/wxservercode/settle/list")
 	@ApiOperation("结算明细查询")
-	Rresult settleList(@RequestHeader(SecurityConstants.FROM) String from);
+	Rresult settleList(@RequestBody PageReq req , @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	@PostMapping("market/wxservercode/wxconfig")
