@@ -26,9 +26,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 /**
  * @version 1.0
  * @Description
@@ -114,8 +111,6 @@ public interface ChydanMarketFeign {
 	@PostMapping("market/wxservercode/login")
 	@ApiOperation("推广员静默")
 	Rresult<UserLoginResp> userLogin(@RequestBody WechatUserLoginReq wxLoginReq,
-									 HttpServletRequest request,
-									 HttpServletResponse response,
 									 @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping("market/wxservercode/query")
