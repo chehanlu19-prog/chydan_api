@@ -4,8 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
-
 /**
  * @author taoye
  * @description
@@ -28,5 +26,5 @@ public class UserRedPacket {
 
 	private String amount;
 
-	private List<UserRedPacketDetails> details;
+
 }
