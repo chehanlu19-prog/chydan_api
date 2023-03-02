@@ -5,7 +5,7 @@ import lombok.Data;
 import java.math.BigDecimal;
 
 /**
- * Description:
+ * Description:通知的明细数据
  * User: li.xiang
  * Date:2023/2/23 10:08
  */

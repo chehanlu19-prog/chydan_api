@@ -3,7 +3,7 @@ package com.kuye.chydan.service.market.dto.resp.settle;
 import lombok.Data;
 
 /**
- * Description:
+ * Description:自由薪响应公共接口
  * User: li.xiang
  * Date:2023/2/21 15:35
  */
