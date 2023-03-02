@@ -41,6 +41,7 @@ public class FeignConfig implements RequestInterceptor {
 						String headerName = headerNames.nextElement();
 						if (headerName.equals("chydanToken") || headerName.equals("chydanToken")) {
 							String headerValue = request.getHeader(headerName);
+							log.info("从请求头拿到的token为:{}",headerValue);
 							requestTemplate.header("chydanToken", headerValue);
 						}
 					}
