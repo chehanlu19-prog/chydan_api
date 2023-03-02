@@ -157,5 +157,5 @@ public interface ChydanMarketFeign {
 
 	@PostMapping("market/wxservercode/query/income/detail")
 	@ApiOperation("查看每天具体收益")
-	Rresult incomeDetail(@RequestBody UserIncomeDetailReq req);
+	Rresult incomeDetail(@RequestBody UserIncomeDetailReq req, @RequestHeader(SecurityConstants.FROM) String from);
 }
