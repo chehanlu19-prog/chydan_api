@@ -1,6 +1,5 @@
 package com.kuye.chydan.service.market.config;
 
-import com.alibaba.fastjson.JSON;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
 import feign.Retryer;
@@ -35,7 +34,6 @@ public class FeignConfig implements RequestInterceptor {
 			HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
 			if (request != null) {
 				Enumeration<String> headerNames = request.getHeaderNames();
-				log.info("从请求头拿到的数据为:{}", JSON.toJSON(headerNames));
 				if (headerNames != null) {
 					while (headerNames.hasMoreElements()) {
 						String headerName = headerNames.nextElement();
