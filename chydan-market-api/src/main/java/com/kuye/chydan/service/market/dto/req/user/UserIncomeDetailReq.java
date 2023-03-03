@@ -15,4 +15,7 @@ import lombok.NoArgsConstructor;
 public class UserIncomeDetailReq {
 
 	private String consumeDate;
+
+	private String type;
+
 }

@@ -1,6 +1,5 @@
 package com.kuye.chydan.service.market.dto.req.user;
 
-import com.kuye.chydan.common.core.annotation.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,8 +20,11 @@ public class UserIncomeReq   {
 	 * "USED", "已使用"
 	 * "USELESS", "作废"
 	 */
-	@NotNull
 	private String type;
+
+	private Integer current;
+
+	private Integer size;
 
 
 }
