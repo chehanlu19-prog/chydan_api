@@ -12,6 +12,7 @@ import com.kuye.chydan.service.market.dto.req.settle.SettlePayResultReqDto;
 import com.kuye.chydan.service.market.dto.req.user.PageReq;
 import com.kuye.chydan.service.market.dto.req.user.UserAuthReq;
 import com.kuye.chydan.service.market.dto.req.user.UserBindRedReq;
+import com.kuye.chydan.service.market.dto.req.user.UserIncomeDetailReq;
 import com.kuye.chydan.service.market.dto.req.user.UserIncomeReq;
 import com.kuye.chydan.service.market.dto.req.user.UserPhoneReq;
 import com.kuye.chydan.service.market.dto.req.user.UserScanReq;
@@ -144,4 +145,7 @@ public interface ChydanMarketFeign {
 	@ApiOperation("微信配置信息获取")
 	Rresult wxconfig(@RequestBody UserScanReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
+	@PostMapping("market/wxservercode/query/income/detail")
+	@ApiOperation("查看每天具体收益")
+	Rresult incomeDetail(@RequestBody UserIncomeDetailReq req, @RequestHeader(SecurityConstants.FROM) String from);
 }

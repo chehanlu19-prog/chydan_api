@@ -6,14 +6,13 @@ import lombok.NoArgsConstructor;
 
 /**
  * @author taoye
- * @description
- * @date 2023-02-22 16:09
+ * @description 根据日期查看收益明细
+ * @date 2023-03-02 11:11
  */
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserRedPacketDetails {
+public class UserIncomeDetailResp {
 
 	/**
 	 * 领取时间
