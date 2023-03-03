@@ -20,4 +20,6 @@ public class ReceiveRedPacketResDto {
 
 	private String isNew;
 
+	private String backImage;
+
 }
