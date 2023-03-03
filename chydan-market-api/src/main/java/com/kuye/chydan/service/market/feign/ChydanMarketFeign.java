@@ -99,16 +99,6 @@ public interface ChydanMarketFeign {
 	@PostMapping("/api/market/settle/pay/result")
 	Rresult settlePayResult(@RequestBody SettlePayResultReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
-	 * 结算退款结果通知
-	 * @param reqDto
-	 * @param from
-	 * @return
-	 */
-	@PostMapping("/api/market/settle/refund/result")
-	Rresult settleRefundResult(@RequestBody SettlePayResultReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-
 	@PostMapping("market/wxservercode/login")
 	@ApiOperation("推广员静默")
 	Rresult<UserLoginResp> userLogin(@RequestBody WechatUserLoginReq wxLoginReq,
