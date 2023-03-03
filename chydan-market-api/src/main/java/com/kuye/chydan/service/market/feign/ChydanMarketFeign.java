@@ -21,6 +21,7 @@ import com.kuye.chydan.service.market.dto.resp.customer.FindRedPacketRespDto;
 import com.kuye.chydan.service.market.dto.resp.customer.GetBestRedPacketRespDto;
 import com.kuye.chydan.service.market.dto.resp.customer.ReceiveRedPacketResDto;
 import com.kuye.chydan.service.market.dto.resp.user.UserLoginResp;
+import com.kuye.chydan.service.market.dto.resp.wechat.AccessTokenResp;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
@@ -93,6 +94,7 @@ public interface ChydanMarketFeign {
 
 	/**
 	 * 结算结果通知
+	 *
 	 * @param reqDto
 	 * @param from
 	 * @return
@@ -138,7 +140,7 @@ public interface ChydanMarketFeign {
 
 	@PostMapping("market/wxservercode/settle/list")
 	@ApiOperation("结算明细查询")
-	Rresult settleList(@RequestBody PageReq req , @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult settleList(@RequestBody PageReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	@PostMapping("market/wxservercode/wxconfig")
@@ -148,4 +150,8 @@ public interface ChydanMarketFeign {
 	@PostMapping("market/wxservercode/query/income/detail")
 	@ApiOperation("查看每天具体收益")
 	Rresult incomeDetail(@RequestBody UserIncomeDetailReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	@PostMapping("market/wechat/getToken")
+	Rresult<AccessTokenResp> getToken(@RequestHeader(SecurityConstants.FROM) String from);
 }
