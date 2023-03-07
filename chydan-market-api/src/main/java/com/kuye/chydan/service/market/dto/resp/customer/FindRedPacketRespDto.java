@@ -21,4 +21,6 @@ public class FindRedPacketRespDto {
 	private String receiveTime;
 	private String expireTime;
 	private String useDesc;
+	private String useThreshold;
+
 }
