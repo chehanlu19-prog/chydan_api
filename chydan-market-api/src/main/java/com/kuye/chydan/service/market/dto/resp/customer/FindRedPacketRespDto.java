@@ -22,5 +22,9 @@ public class FindRedPacketRespDto {
 	private String expireTime;
 	private String useDesc;
 	private String useThreshold;
+	private String useRangeOption;
+	private String useRangeValues;
+	private String useOverlayOption;
+	private String useOverlayValues;
 
 }
