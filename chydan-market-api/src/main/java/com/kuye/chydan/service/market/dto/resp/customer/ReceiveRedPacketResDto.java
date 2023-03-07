@@ -22,4 +22,6 @@ public class ReceiveRedPacketResDto {
 
 	private String backImage;
 
+	private String useThreshold;
+
 }
