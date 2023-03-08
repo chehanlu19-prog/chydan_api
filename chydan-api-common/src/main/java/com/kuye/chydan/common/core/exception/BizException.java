@@ -1,4 +1,4 @@
-package com.kuye.chydan.api.common.exception;
+package com.kuye.chydan.common.core.exception;
 
 
 import org.slf4j.Logger;
