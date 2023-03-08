@@ -1,5 +1,7 @@
 package com.kuye.chydan.common.core.constant;
 
+import com.kuye.chydan.api.common.constant.EnumAware;
+
 /**
  * @Description 未知异常
  * @Author zhangxin
