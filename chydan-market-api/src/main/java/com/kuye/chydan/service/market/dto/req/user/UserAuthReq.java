@@ -29,7 +29,7 @@ public class UserAuthReq  {
 
 	private String verifyCode;
 
-	private List<String> id;
+	private List<String> ids;
 
 
 }
