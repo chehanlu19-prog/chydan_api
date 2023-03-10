@@ -19,6 +19,7 @@ public class FindRedPacketRespDto {
 	private BigDecimal discountAmt;
 
 	private String receiveTime;
+	private String effectTime;
 	private String expireTime;
 	private String useDesc;
 	private String useThreshold;
