@@ -40,6 +40,9 @@
     </modules>
 
 	<properties>
+
+		<project.build.version>1.0.5-SNAPSHOT</project.build.version>
+
 		<spring-boot.version>2.6.7</spring-boot.version>
 		<spring-cloud.version>2021.0.2</spring-cloud.version>
 		<spring-cloud-alibaba.version>2021.0.1.0</spring-cloud-alibaba.version>
@@ -63,8 +66,6 @@
 		<jasypt.version>3.0.4</jasypt.version>
 		<lombok.version>1.18.24</lombok.version>
 		<jakarta.mail.version>1.6.7</jakarta.mail.version>
-
-		<project.build.version>1.0.5-SNAPSHOT</project.build.version>
 
 	</properties>
 
