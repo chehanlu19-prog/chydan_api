@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.order.feign;
 
 
+import com.alibaba.fastjson.JSONObject;
 import com.kuye.chydan.common.core.constant.Page;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
@@ -41,14 +42,7 @@ import com.kuye.chydan.service.order.dto.req.deposit.DepositNotifyReqDto;
 import com.kuye.chydan.service.order.dto.req.deposit.MchBuybackReq;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.RepayDiscountReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.CreateOrderReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.FirstPayResultQueryReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.FullPayQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.OrderLinkCustomerReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.PayingQueryOrderReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryByAppReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryOrderInfoReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryPagingOrderReq;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundManagerReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.QueryRefundReqDto;
@@ -177,62 +171,6 @@ public interface ChydanOrderFeign {
 	SingleResponse<QueryByAppRespDto> payQueryByApp(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
-	 * 记录充值提现流水
-	 *
-	 * @param orderLogFund
-	 * @return
-	 */
-	// TODO: 2022/8/22  这个controller 在order里面没有写，实现
-	@PostMapping(value = "/orderlogfund/recharge/save")
-	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFundDto orderLogFund);
-
-	//TODO
-	@PostMapping(value = "/trans/acctinfoelecbook/pageInfoBook")
-	R<List<AcctInfoMainBookDto>> pageInfoBook(@RequestParam("acctNo") String acctNo);
-
-	/**
-	 * 申请/追加营销池资金
-	 *
-	 * @param mktPoolReqDto
-	 * @return
-	 */
-	//TODO
-	@PostMapping("/elec/book/applyAndAppendElecBook")
-	R applyAndAppendElecBook(@RequestBody MktPoolReqDto mktPoolReqDto);
-
-	/**
-	 * 释放营销资金
-	 *
-	 * @param mktPoolReqDto
-	 * @return
-	 */
-	//TODO
-	@PostMapping("/elec/book/releaseElecBook")
-	R releaseElecBook(@RequestBody MktPoolReqDto mktPoolReqDto);
-
-	/**
-	 * 账簿内资金划转
-	 *
-	 * @param transElecDto
-	 * @return
-	 */
-	//TODO
-	@PostMapping("/elec/book/transElecBook")
-	R transElecBook(@RequestBody TransElecDto transElecDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
-	 * 电子账簿查询
-	 *
-	 * @param acctNo
-	 * @param bookType
-	 * @return
-	 */
-	//TODO
-	@PostMapping("/elec/book/findOneBook")
-	R<ElecBookPo> findOneBook(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType, @RequestHeader(SecurityConstants.FROM) String from);
-
-
-	/**
 	 * 电子账簿查询
 	 *
 	 * @param bookNo
@@ -244,105 +182,15 @@ public interface ChydanOrderFeign {
 
 
 	/**
-	 * 电子账簿创建
-	 *
-	 * @param elecBookCreateReqDto
-	 * @return
-	 */
-	//TODO
-	@PostMapping("/elec/book/create")
-	R createElecBook(@RequestBody ElecBookCreateReqDto elecBookCreateReqDto);
-
-	/**
-	 * 电子账户查询
-	 */
-	//TODO
-	@PostMapping("/elec/acct/query")
-	R queryElecAcct(@RequestBody ElecAcctQueryReqDto elecAcctQueryReqDto);
-
-	/**
 	 * 电子账簿查询
 	 *
 	 * @param bookQueryReqDto
 	 * @return
 	 */
-	//TODO
+	//TODO  小程序未調用
 	@PostMapping("/elec/book/findElecBook")
 	R<BookQueryRespDto> findElecBook(@RequestBody BookQueryReqDto bookQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
-	 * 通过acctNo查询
-	 *
-	 * @param acctNo
-	 * @return
-	 */
-	//TODO
-	@PostMapping("/trans/acctinfomain/getByAcctNo")
-	R<AcctInfoMainDto> getByAcctNo(@RequestParam("acctNo") String acctNo);
-
-
-	/**
-	 * 账户分页查询
-	 */
-	//TODO  return的page 需要转换一下，mybatis自带的page没有
-	@PostMapping("/trans/acctinfomain/pageInfo")
-	R<Page<AcctInfoMainBookDto>> pageAcctInfo(@RequestParam("size") long size,
-											  @RequestParam("total") long total,
-											  @RequestParam("current") long current,
-											  @RequestBody AcctInfoMainBookDto acctInfoMain);
-
-
-	/**
-	 * 电子账户查询
-	 */
-	//TODO
-	@RequestMapping("/trans/acctinfomain/findOneAcct")
-	R<AcctInfoMainDto> findOneAcct(@RequestParam("blngSrcId") String blngSrcId, @RequestParam("blngSrcTp") String blngSrcTp, @RequestParam("galleryId") String galleryId, @RequestParam("outUserId") String outUserId);
-
-	/**
-	 * 电子账户新增
-	 */
-	//TODO
-	@PostMapping("/trans/acctinfomain/saveAcct")
-	R<AcctInfoMainDto> saveAcct(@RequestBody AcctInfoMainDto acctInfoMain);
-
-	/**
-	 * 电子账户修改
-	 */
-	//TODO
-	@PostMapping("/trans/acctinfomain/updateAcct")
-	R updateAcct(@RequestBody AcctInfoMainDto acctInfoMain);
-
-	/**
-	 * 电子账户删除
-	 *
-	 * @param acctNo
-	 * @return
-	 */
-	//TODO
-	@PostMapping("/trans/acctinfomain/removeAcct")
-	R removeAcct(@RequestParam("acctNo") String acctNo);
-
-
-	/**
-	 * 电子账簿查询(list)
-	 *
-	 * @param acctNo
-	 * @return
-	 */
-	//TODO
-	@PostMapping("/trans/acctinfoelecbook/listBooks")
-	R<List<AcctInfoBookDto>> listBooks(@RequestParam("acctNo") String acctNo, @RequestParam("bookType") String bookType);
-
-	/**
-	 * 电子账户删除
-	 *
-	 * @param bookNo
-	 * @return
-	 */
-	//TODO
-	@DeleteMapping("/trans/acctinfoelecbook/{bookNo}")
-	R removeAcctBook(@PathVariable(value = "bookNo") String bookNo);
 
 	/**
 	 * 创建订单支付通道流水表
@@ -365,26 +213,6 @@ public interface ChydanOrderFeign {
 	@PostMapping("/bankacctbindinfo/queryById")
 	R<BankAcctBindInfoDto> queryById(@RequestParam("bindLogId") String bindLogId, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
-	 * 分账交易
-	 *
-	 * @param amtSplitAcctReqDto
-	 * @return
-	 */
-	//TODO 临时使用，后期删除
-	@PostMapping("/acct/trade/split")
-	R<AmtSplitAcctRespDto> tradeAcctSplit(@RequestBody AmtSplitAcctReqDto amtSplitAcctReqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-
-	/**
-	 * 根据外部订单号查询充值订单
-	 *
-	 * @param outOrderId
-	 * @return
-	 */
-	//TODO 临时使用，后期删除
-	@RequestMapping(value = "/orderlogfund/recharge/query")
-	R<OrderLogFundDto> queryRecharge(@RequestParam("outOrderId") String outOrderId);
 
 	/**
 	 * 新增客户操作流水日志
@@ -525,36 +353,6 @@ public interface ChydanOrderFeign {
 	@PostMapping("api/order/msgCount/send")
 	SingleResponse<RepayMsgSendRespDto> repayMsgSend(@RequestHeader(SecurityConstants.FROM) String from);
 
-	// TODO: 2022/9/7 解决exchange报错加的,没有实现
-	@PostMapping(value = "/orderlogfund/recharge/save")
-	R<Boolean> saveOrderLogFund(@RequestBody OrderLogFund orderLogFund);
-
-	// TODO: 2022/9/7 解决exchange报错加的,没有实现
-	@PostMapping(value = "/orderlogfund/recharge/update")
-	R<Boolean> updateOrderLogFund(@RequestBody OrderLogFund orderLogFund);
-
-	// TODO: 2022/9/7 解决exchange报错加的,没有实现
-	@PostMapping(value = "/orderlogfund/withdraw/save")
-	R<Boolean> saveWithdraw(@RequestBody OrderLogFund orderLogFund);
-
-	// TODO: 2022/9/7 解决exchange报错加的,没有实现
-	@PostMapping(value = "/orderlogfund/withdraw/update")
-	R<Boolean> updateWithdraw(@RequestBody OrderLogFund orderLogFund);
-
-	/**
-	 * 电子账簿批量查询接口
-	 *
-	 * @param bookBatchQueryReqDto
-	 * @return
-	 */
-	// TODO: 2022/9/7 解决exchange报错加的,没有实现
-	@PostMapping("/elec/book/query/batch")
-	R batchQueryElecBook(@RequestBody BookBatchQueryReqDto bookBatchQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-	@RequestMapping(value = "/orderlogfund/withdraw/query")
-	// TODO: 2022/9/7 解决exchange报错加的,没有实现
-	R<OrderLogFund> queryWithdraw(@RequestParam("outOrderId") String outOrderId);
-
 	/**
 	 * 获取待还款总金额，最近一次待还款金额
 	 */
@@ -594,4 +392,38 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/order/query/mch/discount")
 	SingleResponse<List<QueryMchDisRespDto>> queryMchDiscount(@RequestBody QueryMchDisReqDto dto,@RequestHeader(SecurityConstants.FROM) String from);
 
-	}
+
+	/**
+	 *
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/order/mall/pay")
+	SingleResponse<JSONObject> createOrderByMall(@RequestBody CreateOrderByMallReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 商户查询支付结果
+	 * @param var1
+	 * @param var2
+	 * @return
+	 */
+	@PostMapping({"/api/order/pay/queryByMch"})
+	SingleResponse<QueryByAppRespDto> payQueryByMch(@RequestBody QueryByAppReq var1, @RequestHeader("from") String var2);
+
+	/**
+	 * 获取Urllink
+	 */
+	@PostMapping({"/wechat/linkUrl"})
+	SingleResponse<String> getUrlLink(@RequestParam("path") String path, @RequestParam("query") String query,@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 *
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping({"/api/order/merchant/close"})
+	SingleResponse merchantOrderClose(@RequestBody MerchantOrderCloseReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+}

@@ -15,11 +15,12 @@ public class CustomerInfo {
 	/**
 	 * 客户ID
 	 */
+	private String openId;
+
+	private String unionId;
+
 	private String customerId;
 
-	/**
-	 * 客户名称
-	 */
 	private String customerName;
 	/**
 	 * 客户名称

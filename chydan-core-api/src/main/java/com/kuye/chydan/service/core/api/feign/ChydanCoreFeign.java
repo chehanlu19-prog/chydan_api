@@ -2,7 +2,6 @@ package com.kuye.chydan.service.core.api.feign;
 
 
 import com.kuye.chydan.common.core.constant.R;
-import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.ApiRespContentDto;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
@@ -34,7 +33,7 @@ public interface ChydanCoreFeign {
 							 @RequestParam("signType") String signType, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/queryCustNameById")
-	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto);
+	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/queryOrgNameById")
 	R queryOrgNameById(@RequestBody OrgNameQueryDto reqDto);
@@ -284,11 +283,4 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/mall/relate/store/add")
 	SingleResponse<RelateInfoResp> addRelateStore(@RequestBody CoreStoreInfoReqDto coreStoreInfoReqDto);
 
-	//加签接口
-	@PostMapping(value = "/core/organ/key/conf/sign")
-	Rresult<String> apiSign(@RequestBody SignReqDto signReqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-	//验签接口
-	@PostMapping(value = "/core/organ/key/conf/validate/sign")
-	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
