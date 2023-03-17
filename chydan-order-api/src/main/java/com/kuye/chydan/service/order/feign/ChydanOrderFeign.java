@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.order.feign;
 
 
+import com.alibaba.fastjson.JSONObject;
 import com.kuye.chydan.common.core.constant.Page;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
@@ -41,14 +42,7 @@ import com.kuye.chydan.service.order.dto.req.deposit.DepositNotifyReqDto;
 import com.kuye.chydan.service.order.dto.req.deposit.MchBuybackReq;
 import com.kuye.chydan.service.order.dto.req.discount.PayDiscountReqDto;
 import com.kuye.chydan.service.order.dto.req.discount.RepayDiscountReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.CreateOrderReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.FirstPayResultQueryReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.FullPayQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.OrderLinkCustomerReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.PayingQueryOrderReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryByAppReq;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryOrderInfoReqDto;
-import com.kuye.chydan.service.order.dto.req.orderbizinfo.QueryPagingOrderReq;
+import com.kuye.chydan.service.order.dto.req.orderbizinfo.*;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundManagerReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.QueryRefundReqDto;
@@ -398,4 +392,38 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/order/query/mch/discount")
 	SingleResponse<List<QueryMchDisRespDto>> queryMchDiscount(@RequestBody QueryMchDisReqDto dto,@RequestHeader(SecurityConstants.FROM) String from);
 
-	}
+
+	/**
+	 *
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/order/mall/pay")
+	SingleResponse<JSONObject> createOrderByMall(@RequestBody CreateOrderByMallReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 商户查询支付结果
+	 * @param var1
+	 * @param var2
+	 * @return
+	 */
+	@PostMapping({"/api/order/pay/queryByMch"})
+	SingleResponse<QueryByAppRespDto> payQueryByMch(@RequestBody QueryByAppReq var1, @RequestHeader("from") String var2);
+
+	/**
+	 * 获取Urllink
+	 */
+	@PostMapping({"/wechat/linkUrl"})
+	SingleResponse<String> getUrlLink(@RequestParam("path") String path, @RequestParam("query") String query,@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 *
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping({"/api/order/merchant/close"})
+	SingleResponse merchantOrderClose(@RequestBody MerchantOrderCloseReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+}
