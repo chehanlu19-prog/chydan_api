@@ -7,7 +7,7 @@
 	<parent>
 		<groupId>com.kuye</groupId>
 		<artifactId>chydan-api</artifactId>
-		<version>1.0.5-SNAPSHOT</version>
+		<version>${project.build.version}</version>
 	</parent>
 
 	<artifactId>chydan-market-api</artifactId>
