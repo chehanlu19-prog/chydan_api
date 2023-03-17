@@ -33,7 +33,7 @@ public interface ChydanCoreFeign {
 							 @RequestParam("signType") String signType, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/queryCustNameById")
-	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto);
+	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/queryOrgNameById")
 	R queryOrgNameById(@RequestBody OrgNameQueryDto reqDto);
@@ -286,4 +286,11 @@ public interface ChydanCoreFeign {
 	//根据客户号查询客户身份证号归属地
 	@PostMapping(value = "/core/area/query")
 	SingleResponse<ProvinceResp> getArea(@RequestParam("customerId") String customerId);
+	//查询关联门店信息
+	@GetMapping(value = "/mall/relate/store/byAcct")
+	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("account") String account);
+
+
+
+
 }
