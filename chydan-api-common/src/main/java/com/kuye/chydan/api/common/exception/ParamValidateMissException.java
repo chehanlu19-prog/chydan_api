@@ -1,7 +1,7 @@
-package com.kuye.chydan.common.core.exception;
+package com.kuye.chydan.api.common.exception;
 
 
-import com.kuye.chydan.common.core.constant.EnumAware;
+import com.kuye.chydan.api.common.constant.EnumAware;
 
 /**
  * @author xin.zh

@@ -1,6 +1,6 @@
 package com.kuye.chydan.service.order.exception;
 
-import com.kuye.chydan.common.core.exception.BizException;
+import com.kuye.chydan.api.common.exception.BizException;
 import com.kuye.chydan.common.core.util.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

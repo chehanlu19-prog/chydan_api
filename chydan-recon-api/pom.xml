@@ -7,34 +7,12 @@
 	<parent>
 		<groupId>com.kuye</groupId>
 		<artifactId>chydan-api</artifactId>
-		<version>1.0.4-SNAPSHOT</version>
+		<version>${project.build.version}</version>
 	</parent>
 
 	<artifactId>chydan-recon-api</artifactId>
 
 	<dependencies>
-
-<!--		<dependency>-->
-<!--			<groupId>com.kuye</groupId>-->
-<!--			<artifactId>chydan-common-data</artifactId>-->
-<!--		</dependency>-->
-<!--		&lt;!&ndash;core 工具类&ndash;&gt;-->
-<!--		<dependency>-->
-<!--			<groupId>com.kuye</groupId>-->
-<!--			<artifactId>chydan-common-core</artifactId>-->
-<!--		</dependency>-->
-<!--		&lt;!&ndash;mybatis plus extension,包含了mybatis plus core&ndash;&gt;-->
-
-<!--		&lt;!&ndash;feign 工具类&ndash;&gt;-->
-<!--		<dependency>-->
-<!--			<groupId>com.kuye</groupId>-->
-<!--			<artifactId>chydan-common-feign</artifactId>-->
-<!--		</dependency>-->
-<!--		<dependency>-->
-<!--			<groupId>com.kuye</groupId>-->
-<!--			<artifactId>chydan-common-mq</artifactId>-->
-<!--		</dependency>-->
-		<!--feign 依赖-->
 		<dependency>
 			<groupId>com.kuye</groupId>
 			<artifactId>chydan-api-common</artifactId>
