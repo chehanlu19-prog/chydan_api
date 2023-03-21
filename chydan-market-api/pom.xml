@@ -7,15 +7,26 @@
 	<parent>
 		<groupId>com.kuye</groupId>
 		<artifactId>chydan-api</artifactId>
-		<version>1.0.4-SNAPSHOT</version>
+		<version>${project.build.version}</version>
 	</parent>
 
-	<artifactId>chydan-mall-api</artifactId>
+	<artifactId>chydan-market-api</artifactId>
 
 	<dependencies>
+		<!--feign 依赖-->
+        <dependency>
+            <groupId>com.kuye</groupId>
+            <artifactId>chydan-api-common</artifactId>
+        </dependency>
 		<dependency>
 			<groupId>com.kuye</groupId>
 			<artifactId>chydan-api-common</artifactId>
 		</dependency>
-	</dependencies>
+
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+		</dependency>
+
+    </dependencies>
 </project>

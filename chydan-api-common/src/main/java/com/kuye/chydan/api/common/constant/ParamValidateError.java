@@ -1,4 +1,5 @@
-package com.kuye.chydan.common.core.constant;
+package com.kuye.chydan.api.common.constant;
+
 
 /**
  * @Description api校验异常

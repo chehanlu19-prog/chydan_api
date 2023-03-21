@@ -27,7 +27,7 @@
 	<name>${project.artifactId}</name>
 	<packaging>pom</packaging>
 
-	<version>1.0.4-SNAPSHOT</version>
+	<version>${project.build.version}</version>
 
 	<modules>
 		<module>chydan-core-api</module>
@@ -36,9 +36,13 @@
 		<module>chydan-channel-api</module>
 		<module>chydan-api-common</module>
         <module>chydan-recon-api</module>
+		<module>chydan-market-api</module>
     </modules>
 
 	<properties>
+
+		<project.build.version>1.0.5-SNAPSHOT</project.build.version>
+
 		<spring-boot.version>2.6.7</spring-boot.version>
 		<spring-cloud.version>2021.0.2</spring-cloud.version>
 		<spring-cloud-alibaba.version>2021.0.1.0</spring-cloud-alibaba.version>
@@ -62,8 +66,6 @@
 		<jasypt.version>3.0.4</jasypt.version>
 		<lombok.version>1.18.24</lombok.version>
 		<jakarta.mail.version>1.6.7</jakarta.mail.version>
-
-		<chydan-common.version>1.0.4-SNAPSHOT</chydan-common.version>
 
 	</properties>
 
@@ -279,6 +281,33 @@
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>versions-maven-plugin</artifactId>
 				<version>2.11.0</version>
+			</plugin>
+
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>flatten-maven-plugin</artifactId>
+				<version>1.3.0</version>
+				<configuration>
+					<!--true：更新pom文件，不然无法更新module里的pom版本号，此处还有更高级的用法，具体参靠官方文档-->
+					<updatePomFile>true</updatePomFile>
+					<flattenMode>resolveCiFriendliesOnly</flattenMode>
+				</configuration>
+				<executions>
+					<execution>
+						<id>flatten</id>
+						<phase>process-resources</phase>
+						<goals>
+							<goal>flatten</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>flatten.clean</id>
+						<phase>clean</phase>
+						<goals>
+							<goal>clean</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>
