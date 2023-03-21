@@ -23,6 +23,6 @@ public class ValidateSignReqDto {
 	/**
 	 * 验签内容
 	 */
-	private String context;
+	private String content;
 
 }
