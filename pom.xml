@@ -355,12 +355,12 @@
 		<repository>
 			<id>releases</id>
 			<name>Releases</name>
-			<url>http://47.102.106.105:8081/repository/maven-releases/</url>
+			<url>http://139.224.205.167:8081/repository/maven-releases/</url>
 		</repository>
 		<snapshotRepository>
 			<id>snapshots</id>
 			<name>Snapshot</name>
-			<url>http://47.102.106.105:8081/repository/maven-snapshots/</url>
+			<url>http://139.224.205.167:8081/repository/maven-snapshots/</url>
 		</snapshotRepository>
 	</distributionManagement>
 
