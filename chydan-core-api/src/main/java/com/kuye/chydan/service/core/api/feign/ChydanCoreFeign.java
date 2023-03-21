@@ -282,9 +282,10 @@ public interface ChydanCoreFeign {
 
 	//加签接口
 	@PostMapping(value = "/core/organ/key/conf/sign")
-	Rresult<SignRespDto> sign(@RequestBody SignReqDto signReqDto);
+	Rresult<String> apiSign(@RequestBody SignReqDto signReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	//验签接口
 	@PostMapping(value = "/core/organ/key/conf/validate/sign")
-	Rresult validateSign(@RequestBody ValidateSignReqDto validateSignReqDto);
+	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
