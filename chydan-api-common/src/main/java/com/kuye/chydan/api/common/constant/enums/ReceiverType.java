@@ -16,6 +16,7 @@ public enum ReceiverType implements EnumAware {
 	M("M", "商户"),
 	C("C", "用户"),
 	D("D", "营销"),
+	P("P", "平台"),
 	;
 
 	private String code;
