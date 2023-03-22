@@ -17,6 +17,8 @@ public enum MessageTransType implements EnumAware {
 	BIZ_REFUND_RESULT("BIZ_REFUND_RESULT", "交易-退款结果通知"),
 	BIZ_REFUND_REPAY_RESULT("BIZ_REFUND_REPAY_RESULT", "交易-退款结果通知（资方退用户）"),
 	MALL_PAY_RESULT("MALL_PAY_RESULT", "商城-支付成功通知"),
+	MALL_EXPRESS("MALL_EXPRESS", "商城-门店取货"),
+	MALL_PICKUP("MALL_PICKUP", "商城-快递"),
 	MALL_PAY_TIME_OUT("MALL_PAY_TIME_OUT", "商城-支付超时通知"),
 	WAIT_PAY_REMIND_ONE("WAIT_PAY_REMIND_ONE", "待付款提醒-单笔"),
 	WAIT_PAY_REMIND_MORE("WAIT_PAY_REMIND_MORE", "待付款提醒-多笔"),
