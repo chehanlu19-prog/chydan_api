@@ -1,5 +1,7 @@
-package com.kuye.chydan.api.common.constant;
+package com.kuye.chydan.api.common.constant.enums;
 
+
+import com.kuye.chydan.api.common.constant.EnumAware;
 
 /**
  * 发送渠道类型枚举
