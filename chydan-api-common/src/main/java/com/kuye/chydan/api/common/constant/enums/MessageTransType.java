@@ -9,7 +9,7 @@ import com.kuye.chydan.api.common.constant.EnumAware;
  * @Author li.xiang
  * @Date 2023/01/04 17:03:07
  */
-public enum BizType implements EnumAware {
+public enum MessageTransType implements EnumAware {
 
 	BIZ_PAY_RESULT("BIZ_PAY_RESULT", "交易-支付结果通知"),
 	BIZ_REPAY_RESULT("BIZ_REPAY_RESULT", "交易-还款结果通知"),
@@ -46,7 +46,7 @@ public enum BizType implements EnumAware {
 	private String name;
 
 
-	BizType(String code, String name) {
+	MessageTransType(String code, String name) {
 		this.code = code;
 		this.name = name;
 	}
