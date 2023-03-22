@@ -1,5 +1,7 @@
-package com.kuye.chydan.api.common.constant;
+package com.kuye.chydan.api.common.constant.enums;
 
+
+import com.kuye.chydan.api.common.constant.EnumAware;
 
 /**
  * @version 1.0
