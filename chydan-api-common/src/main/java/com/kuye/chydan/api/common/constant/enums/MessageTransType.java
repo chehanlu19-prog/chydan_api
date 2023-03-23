@@ -35,8 +35,7 @@ public enum MessageTransType implements EnumAware {
 	WITHDRAW_LIMIT_AMT_CHANGE("WITHDRAW_LIMIT_AMT_CHANGE", "不可提现余额更改预警"),
 	FUNDER_AMT_DEFECT("FUNDER_AMT_DEFECT", "资方资金余额不足预警"),
 	BIZ_ORDER_EXCE("BIZ_ORDER_EXCE", "交易异常通知"),
-	CONTRACT_EXCE("CONTRACT_EXCE", "合同异常通知"),
-	DEPOSIT_EXCE("DEPOSIT_EXCE", "保证金异常通知"),
+
 	REPAY_REMIND_EXCE("REPAY_REMIND_EXCE", "还款提醒发消息中心异常通知"),
 	REPAY_MONITOR("REPAY_MONITOR", "还款通知监控"),
 	EXCE_EMAIL_REMIND("EXCE_EMAIL_REMIND", "失败邮件提醒"),
