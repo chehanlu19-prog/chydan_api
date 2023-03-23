@@ -62,6 +62,7 @@ public enum MessageTransType implements EnumAware {
 	MONTH_RECON_EXCE("MONTH_RECON_EXCE", "月对账异常通知"),
 
 	WITHDRAW_TRANS_SMS_CODE("WITHDRAW_TRANS_SMS_CODE","提现/划转短信验证码"),
+	BIZ_SYS_ERROR("BIZ_SYS_ERROR", "系统处理异常"),
 	;
 	private String code;
 	private String name;
