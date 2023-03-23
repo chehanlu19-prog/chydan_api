@@ -57,6 +57,9 @@ public enum MessageTransType implements EnumAware {
 	MARKET_SETTLE_BIZ_FAIL("MARKET_SETTLE_BIZ_FAIL", "红包码佣金结算失败"),
 	MARKET_SETTLE_FAIL("MARKET_SETTLE_FAIL", "红包码佣金结算失败（技术）"),
 	MARKET_SETTLE_SUCC("MARKET_SETTLE_SUCC", "打款成功通知"),
+	MONTH_RECON_EXCE("MONTH_RECON_EXCE", "月对账异常通知"),
+
+	WITHDRAW_TRANS_SMS_CODE("WITHDRAW_TRANS_SMS_CODE","提现/划转短信验证码"),
 	;
 	private String code;
 	private String name;
