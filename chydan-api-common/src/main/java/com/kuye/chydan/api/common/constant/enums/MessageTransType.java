@@ -46,8 +46,8 @@ public enum MessageTransType implements EnumAware {
 
 
 	MALL_PAY_RESULT("MALL_PAY_RESULT", "商城-支付成功通知"),
-	MALL_EXPRESS("MALL_EXPRESS", "商城-门店取货"),
-	MALL_PICKUP("MALL_PICKUP", "商城-快递"),
+	MALL_EXPRESS("MALL_EXPRESS", "商城-快递"),
+	MALL_PICKUP("MALL_PICKUP", "商城-门店取货"),
 	MALL_PAY_TIME_OUT("MALL_PAY_TIME_OUT", "商城-支付超时通知"),
 	MALL_ORDER_EXPORT("MALL_ORDER_EXPORT", "商城-订单导出"),
 	MALL_CUST_FEEDBACK("MALL_CUST_FEEDBACK", "商城客户反馈"),
@@ -62,6 +62,8 @@ public enum MessageTransType implements EnumAware {
 
 	WITHDRAW_TRANS_SMS_CODE("WITHDRAW_TRANS_SMS_CODE","提现/划转短信验证码"),
 	BIZ_SYS_ERROR("BIZ_SYS_ERROR", "系统处理异常"),
+
+	BIZ_REFUND_EXCE("BIZ_REFUND_EXCE","退款处理异常通知")
 	;
 	private String code;
 	private String name;
