@@ -46,6 +46,6 @@ public interface ChydanMessageNotifyFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/message/async/notify/result")
+	@PostMapping("/new/message/async/notify/result")
 	Rresult asyncNotifyRes(@RequestBody AsyncReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
