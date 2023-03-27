@@ -1,11 +1,9 @@
 package com.kuye.chydan.service.message.api.feign;
 
-import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.message.dto.AsyncReqDto;
-import com.kuye.chydan.service.message.dto.MessageNotifyRequestDto;
 import com.kuye.chydan.service.message.dto.MessageSendNotifyRequestDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,15 +26,17 @@ public interface ChydanMessageNotifyFeign {
 	 * @param messageNotifyRequest
 	 * @return
 	 */
+/*
 	@PostMapping("/message/notify/sendNotify")
 	R sendNotify(@RequestBody MessageNotifyRequestDto messageNotifyRequest, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 
 	/**
 	 * 发送消息通知
 	 * @return
 	 */
-	@PostMapping("new/message/notify/sendNotify")
+	@PostMapping("/message/notify/sendNotify")
 	SingleResponse sendMessage(@RequestBody MessageSendNotifyRequestDto messageSendNotifyRequestDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
@@ -46,6 +46,6 @@ public interface ChydanMessageNotifyFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/new/message/async/notify/result")
+	@PostMapping("/message/async/notify/result")
 	Rresult asyncNotifyRes(@RequestBody AsyncReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
