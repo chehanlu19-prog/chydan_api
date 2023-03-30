@@ -109,7 +109,7 @@ public class OrderInfoListRespDto {
 	/**
 	 * 下次还款时间
 	 */
-	@ApiModelProperty(value="下次还款时间")
-	private LocalDate waitRepayDate;
+//	@ApiModelProperty(value="下次还款时间")
+//	private LocalDate waitRepayDate;
 
 }
