@@ -290,6 +290,9 @@ public interface ChydanCoreFeign {
 	@GetMapping(value = "/mall/relate/store/byAcct")
 	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("account") String account);
 
+	//还款提醒弹窗
+	@PostMapping(value = "/coreusereventlog/repay/remind/popup")
+	SingleResponse repayRemindPopup(@RequestBody RepayRemindPopupDto repayRemindPopupDto);
 
 
 
