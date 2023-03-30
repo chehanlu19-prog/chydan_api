@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -104,5 +105,11 @@ public class OrderInfoListRespDto {
 
 	@ApiModelProperty(value = "门店名称")
 	private String storeName;
+
+	/**
+	 * 下次还款时间
+	 */
+	@ApiModelProperty(value="下次还款时间")
+	private LocalDate waitRepayDate;
 
 }
