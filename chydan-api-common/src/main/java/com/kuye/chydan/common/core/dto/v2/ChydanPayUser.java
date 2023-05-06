@@ -32,32 +32,31 @@ public class ChydanPayUser extends User {
     private String mobile;
 
     /**
-     * 租户ID
+     * 昵称
      */
     @Getter
     private String nickname;
 
-    @ApiModelProperty(value="第三方账号唯一id")
+    /**
+     * 头像
+     */
+    @Getter
+    private String avatar;
+
+    @Getter
     private String socialAppId;
+
+    @Getter
+    private String socialOpenId;
 
     /**
      * 状态;0黑名单 1名单 ｜默认为1
      */
-    @ApiModelProperty(value="第三方openId")
-    private String socialOpenId;
-
-    /**
-     * 机构类型
-     */
+    //第三
     @Getter
     private String status;
 
 
-    /**
-     * 机构类型
-     */
-    @Getter
-    private String password;
 
     @JsonCreator
     public ChydanPayUser(@JsonProperty("customerId") String customerId, @JsonProperty("customerName") String customerName,
@@ -68,7 +67,8 @@ public class ChydanPayUser extends User {
                       @JsonProperty("credentialsNonExpired") boolean credentialsNonExpired,
                       @JsonProperty("accountNonLocked") boolean accountNonLocked,
                       @JsonProperty("authorities") Collection<? extends GrantedAuthority> authorities,
-                      @JsonProperty("password") String password, @JsonProperty("nickname") String nickname) {
+                      @JsonProperty("password") String password, @JsonProperty("nickname") String nickname,
+                         @JsonProperty("avatar") String avatar) {
         super(customerId, password, enabled, accountNonExpired, credentialsNonExpired, accountNonLocked, authorities);
         this.customerId = customerId;
         this.customerName = customerName;
@@ -76,7 +76,7 @@ public class ChydanPayUser extends User {
         this.socialOpenId = socialOpenId;
         this.socialAppId = socialAppId;
         this.status = status;
-        this.password = password;
+        this.avatar = avatar;
         this.nickname=nickname;
     }
 }

@@ -1,6 +1,7 @@
 package com.kuye.chydan.common.core.dto.v2;
 
 import lombok.Data;
+import lombok.Getter;
 
 @Data
 public class ChydanUserInfo {
@@ -11,7 +12,7 @@ public class ChydanUserInfo {
     private String customerId;
 
     /**
-     * 部门ID
+     * 客户名称
      */
     private String customerName;
 
@@ -30,24 +31,15 @@ public class ChydanUserInfo {
      */
     private String nickname;
 
-    /**
-     * 机构编号
-     */
-    private String openid;
+
+    private String socialAppId;
+
+
+    private String socialOpenId;
 
     /**
-     * 机构名称
-     */
-    private String unionid;
-
-    /**
-     * 机构类型
+     * 状态
      */
     private String status;
 
-
-    /**
-     * 机构类型
-     */
-    private String password;
 }

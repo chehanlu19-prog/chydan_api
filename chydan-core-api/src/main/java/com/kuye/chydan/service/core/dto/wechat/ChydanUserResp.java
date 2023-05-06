@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.core.dto.wechat;
 
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 @Data
@@ -30,15 +31,14 @@ public class ChydanUserResp {
      */
     private String nickname;
 
-    /**
-     * openid
-     */
-    private String openid;
+    @ApiModelProperty(value="第三方账号唯一id")
+    private String socialAppId;
 
     /**
-     * unionid
+     * 状态;0黑名单 1名单 ｜默认为1
      */
-    private String unionid;
+    @ApiModelProperty(value="第三方openId")
+    private String socialOpenId;
 
     /**
      * 状态
