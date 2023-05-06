@@ -2,6 +2,7 @@ package com.kuye.chydan.common.core.dto.v2;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.SpringSecurityCoreVersion;
@@ -31,28 +32,19 @@ public class ChydanPayUser extends User {
     private String mobile;
 
     /**
-     * 头像
-     */
-    @Getter
-    private String avatar;
-
-    /**
      * 租户ID
      */
     @Getter
     private String nickname;
 
-    /**
-     * 机构编号
-     */
-    @Getter
-    private String openid;
+    @ApiModelProperty(value="第三方账号唯一id")
+    private String socialAppId;
 
     /**
-     * 机构名称
+     * 状态;0黑名单 1名单 ｜默认为1
      */
-    @Getter
-    private String unionid;
+    @ApiModelProperty(value="第三方openId")
+    private String socialOpenId;
 
     /**
      * 机构类型
@@ -69,21 +61,20 @@ public class ChydanPayUser extends User {
 
     @JsonCreator
     public ChydanPayUser(@JsonProperty("customerId") String customerId, @JsonProperty("customerName") String customerName,
-                      @JsonProperty("mobile") String mobile, @JsonProperty("avatar") String avatar,
-                      @JsonProperty("openid") String openid, @JsonProperty("unionid") String unionid,
+                      @JsonProperty("mobile") String mobile,
+                      @JsonProperty("socialOpenId") String socialOpenId, @JsonProperty("socialAppId") String socialAppId,
                       @JsonProperty("status") String status, @JsonProperty("enabled") boolean enabled,
                       @JsonProperty("accountNonExpired") boolean accountNonExpired,
                       @JsonProperty("credentialsNonExpired") boolean credentialsNonExpired,
                       @JsonProperty("accountNonLocked") boolean accountNonLocked,
                       @JsonProperty("authorities") Collection<? extends GrantedAuthority> authorities,
                       @JsonProperty("password") String password, @JsonProperty("nickname") String nickname) {
-        super(customerName, password, enabled, accountNonExpired, credentialsNonExpired, accountNonLocked, authorities);
+        super(customerId, password, enabled, accountNonExpired, credentialsNonExpired, accountNonLocked, authorities);
         this.customerId = customerId;
         this.customerName = customerName;
         this.mobile = mobile;
-        this.avatar = avatar;
-        this.openid = openid;
-        this.unionid = unionid;
+        this.socialOpenId = socialOpenId;
+        this.socialAppId = socialAppId;
         this.status = status;
         this.password = password;
         this.nickname=nickname;
