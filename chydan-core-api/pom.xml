@@ -33,6 +33,10 @@
 			<groupId>com.kuye</groupId>
 			<artifactId>chydan-api-common</artifactId>
 		</dependency>
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+        </dependency>
 
     </dependencies>
 
