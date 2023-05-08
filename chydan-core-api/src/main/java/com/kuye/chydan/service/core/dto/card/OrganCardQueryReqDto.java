@@ -18,7 +18,7 @@ public class OrganCardQueryReqDto implements ApiReqContentDto {
 
 	private String storeId;
 
-	private String cardId;
+	private Long cardId;
 
 	private String contentLibraryId;
 
@@ -26,7 +26,7 @@ public class OrganCardQueryReqDto implements ApiReqContentDto {
 	public void validateParam() {
 		ParamValidateUtils.validate(this);
 		if(StringUtils.isEmpty(this.organId) && StringUtils.isEmpty(this.storeId)
-				&& StringUtils.isEmpty(this.cardId) && StringUtils.isEmpty(this.contentLibraryId)){
+				&& this.cardId ==null && StringUtils.isEmpty(this.contentLibraryId)){
 			throw new ParamValidateMissException("ALL_IS_NULL","请求参数不能全部为空！");
 		}
 		if(StringUtils.isNotEmpty(this.storeId) && StringUtils.isEmpty(this.organId)){

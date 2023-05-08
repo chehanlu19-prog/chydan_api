@@ -16,7 +16,7 @@ public class StoreCardDto {
 
 	private String storeName;
 
-	private String cardId;
+	private Long cardId;
 
 	private String contentLibraryId;
 }

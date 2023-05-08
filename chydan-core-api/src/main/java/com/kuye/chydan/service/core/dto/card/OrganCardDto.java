@@ -14,7 +14,7 @@ public class OrganCardDto {
 
 	private String organName;
 
-	private String cardId;
+	private Long cardId;
 
 	private String contentLibraryId;
 }
