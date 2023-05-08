@@ -16,7 +16,7 @@ import java.util.List;
 public class OrganCardBatchQueryReqDto implements ApiReqContentDto {
 
 	@NotNull
-	private List<OrganCardBatchDto> list;
+	private List<OrganCardBatchDto> organList;
 
 	@Override
 	public void validateParam() {
