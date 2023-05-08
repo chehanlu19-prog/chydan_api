@@ -18,5 +18,5 @@ public class StoreCardDto {
 
 	private Long cardId;
 
-	private String contentLibraryId;
+	private Long contentLibraryId;
 }
