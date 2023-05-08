@@ -12,7 +12,7 @@ public class OrganCardDto {
 
 	private String organId;
 
-	private String name;
+	private String organName;
 
 	private String cardId;
 
