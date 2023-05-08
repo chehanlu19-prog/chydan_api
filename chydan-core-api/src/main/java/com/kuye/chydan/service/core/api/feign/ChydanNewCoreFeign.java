@@ -2,6 +2,7 @@ package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.service.core.dto.CustLoginLogDto;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
 import com.kuye.chydan.service.core.dto.wechat.WechatRegisterDto;
@@ -20,7 +21,11 @@ public interface ChydanNewCoreFeign {
     @PostMapping(value = "/newcore/customer/wxmini/login")
     Rresult<ChydanUserResp> wxLogin(@RequestBody WechatLoginDto wechatLoginDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-    @PostMapping(value = "/newcore/customer/wxmini/register")
-    Rresult<ChydanUserResp> wxRegister(@RequestBody WechatRegisterDto wechatRegisterDto);
+//    @PostMapping(value = "/newcore/customer/wxmini/register")
+//    Rresult<ChydanUserResp> wxRegister(@RequestBody WechatRegisterDto wechatRegisterDto);
+
+    @PostMapping(value = "/newcore/customer/wxmini/saveLoginLog")
+    Rresult saveCustLoginLog(@RequestBody CustLoginLogDto custLoginLogDto,@RequestHeader(SecurityConstants.FROM) String from);
+
 
 }
