@@ -9,6 +9,7 @@ import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.core.dto.card.OrganCardBatchQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryRespDto;
+import com.kuye.chydan.service.core.dto.card.StoreIdDto;
 import com.kuye.chydan.service.core.dto.req.*;
 import com.kuye.chydan.service.core.dto.resp.*;
 import io.swagger.annotations.ApiOperation;
@@ -308,4 +309,6 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/coreorganinfo/get/card/info")
 	Rresult<OrganCardQueryRespDto> getOrganCard(@RequestBody OrganCardQueryReqDto reqDto);
 
+	@PostMapping(value = "/corestoreinfo/remove/store/contentLibrary")
+	Rresult removeStoreContentLibrary(@RequestBody StoreIdDto reqDto);
 }
