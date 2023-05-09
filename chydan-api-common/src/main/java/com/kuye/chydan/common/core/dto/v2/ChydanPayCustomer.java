@@ -64,6 +64,10 @@ public class ChydanPayCustomer extends User {
     @Setter
     private String status;
 
+    @Getter
+    @Setter
+    private String socialType;
+
 
 
     @JsonCreator
@@ -76,7 +80,7 @@ public class ChydanPayCustomer extends User {
                              @JsonProperty("accountNonLocked") boolean accountNonLocked,
                              @JsonProperty("authorities") Collection<? extends GrantedAuthority> authorities,
                              @JsonProperty("password") String password, @JsonProperty("nickname") String nickname,
-                             @JsonProperty("avatar") String avatar) {
+                             @JsonProperty("avatar") String avatar, @JsonProperty("socialType") String socialType) {
         super(customerId, password, enabled, accountNonExpired, credentialsNonExpired, accountNonLocked, authorities);
         this.customerId = customerId;
         this.customerName = customerName;
@@ -86,5 +90,6 @@ public class ChydanPayCustomer extends User {
         this.status = status;
         this.avatar = avatar;
         this.nickname=nickname;
+        this.socialType=socialType;
     }
 }

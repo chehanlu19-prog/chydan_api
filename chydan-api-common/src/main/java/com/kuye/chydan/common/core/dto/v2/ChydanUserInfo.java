@@ -42,4 +42,6 @@ public class ChydanUserInfo {
      */
     private String status;
 
+    private String socialType;
+
 }
