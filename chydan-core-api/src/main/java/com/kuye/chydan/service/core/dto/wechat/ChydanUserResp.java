@@ -50,4 +50,6 @@ public class ChydanUserResp {
      * 密码
      */
     private String password;
+
+    private String socialType;
 }
