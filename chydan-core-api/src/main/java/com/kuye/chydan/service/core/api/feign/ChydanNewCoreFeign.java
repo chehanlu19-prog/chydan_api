@@ -25,7 +25,7 @@ public interface ChydanNewCoreFeign {
 //    @PostMapping(value = "/newcore/customer/wxmini/register")
 //    Rresult<ChydanUserResp> wxRegister(@RequestBody WechatRegisterDto wechatRegisterDto);
 
-    @PostMapping(value = "/newcore/customer/wxmini/saveLoginLog")
+    @PostMapping(value = "/newcore/customer/saveLoginLog")
     Rresult saveCustLoginLog(@RequestBody CustLoginLogDto custLoginLogDto,@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
