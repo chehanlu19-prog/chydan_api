@@ -68,12 +68,11 @@ public interface ChydanCoreFeign {
 
 	/**
 	 * 根据静态码查询门店信息
-	 *
 	 * @param reqDto
 	 * @return
 	 */
 	@PostMapping(value = "/coreInnerInvoke/queryStoreByCode")
-	R<CoreStoreResultDto> queryStoreByCode(@RequestBody CodeStoreDto reqDto);
+	Rresult<CoreStoreResultDto> queryStoreByCode(@RequestBody CodeStoreDto reqDto);
 
 	@PostMapping(value = "/coreInnerInvoke/pay/meth/inner")
 	R<PayMethResultDto> queryPayMethodsInner(@RequestBody PayMethQueryDto apiReqDto);
