@@ -51,6 +51,12 @@ public class CoreStoreResultDto  {
     private String storeName;
 
 	/**
+	 * 内容库编号
+	 */
+	@ApiModelProperty(value="内容库编号")
+	private Long contentLibraryId;
+
+	/**
 	 * 卡片信息
 	 */
 	@ApiModelProperty(value="卡片信息")
