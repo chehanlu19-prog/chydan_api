@@ -14,6 +14,7 @@ public enum ChannelTypeEnum implements EnumAware {
 	IM("IM", "IM(站内信)"),
 	MESSAGE("MESSAGE", "message(通知栏)"),
 	SMS("SMS", "sms(短信)"),
+	SMS_ALI("SMS_ALI", "sms(阿里云短信)"),
 	EMAIL("EMAIL", "email(邮件)"),
 	OFFICIAL_ACCOUNT("OFFICIAL_ACCOUNT", "officialAccounts(服务号)"),
 	MINI_PROGRAM("MINI_PROGRAM", "miniProgram(小程序)"),
