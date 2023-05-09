@@ -433,15 +433,8 @@ public interface ChydanOrderFeign {
 	 * @param from
 	 * @return
 	 */
+	@ApiOperation("只要存在支付成功的订单，就是老户。（包括全款付，以及额度不足走全款付的订单）")
 	@PostMapping("/api/order/query/isChydanNewCust")
 	SingleResponse<Integer> isChydanNewCust(@RequestBody QueryMchDisReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
-	 * 查询用户是否为四次付新用户-新
-	 * 只要存在支付成功的订单，就是老户。（包括全款付，以及额度不足走全款付的订单）
-	 * @return
-	 */
-	@ApiOperation("只要存在支付成功的订单，就是老户。（包括全款付，以及额度不足走全款付的订单）")
-	@PostMapping("/api/order/query/isNewCust")
-	SingleResponse<Integer> isNewCust(@RequestBody QueryMchDisReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 	}
