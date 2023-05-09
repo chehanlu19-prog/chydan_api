@@ -5,6 +5,8 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
 import com.kuye.chydan.service.core.dto.card.CardQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.CardQueryRespDto;
+import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
+import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -35,4 +37,12 @@ public interface ChydanNewCoreFeign {
 	@PostMapping(value = "/newcore/card/get/info")
 	Rresult<CardQueryRespDto> getCardInfo(@RequestBody Long cardId, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 获取客户信息
+	 * @param custQueryReqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/customer/getCust")
+	Rresult<CustQueryRespDto> wxLogin(@RequestBody CustQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
