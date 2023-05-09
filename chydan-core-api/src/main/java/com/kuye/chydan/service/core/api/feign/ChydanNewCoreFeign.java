@@ -28,11 +28,11 @@ public interface ChydanNewCoreFeign {
 
 	/**
 	 * 卡片信息查询
-	 * @param cardQueryReqDto
+	 * @param cardId
 	 * @param from
 	 * @return
 	 */
 	@PostMapping(value = "/newcore/card/get/info")
-	Rresult<CardQueryRespDto> getCardInfo(@RequestBody CardQueryReqDto cardQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<CardQueryRespDto> getCardInfo(@RequestBody Long cardId, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
