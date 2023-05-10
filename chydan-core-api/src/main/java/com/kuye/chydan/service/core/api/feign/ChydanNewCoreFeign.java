@@ -44,5 +44,5 @@ public interface ChydanNewCoreFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/newcore/customer/getCust")
-	Rresult<CustQueryRespDto> wxLogin(@RequestBody CustQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<CustQueryRespDto> getCust(@RequestBody CustQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
