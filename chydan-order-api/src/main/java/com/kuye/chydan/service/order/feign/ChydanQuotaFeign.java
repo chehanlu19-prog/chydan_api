@@ -7,6 +7,7 @@ import com.kuye.chydan.common.core.dto.v2.Response;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.quota.CustQuotaCmd;
 import com.kuye.chydan.service.order.dto.quota.MchQuotaCmd;
+import com.kuye.chydan.service.order.dto.quota.QuotaQueryListReq;
 import com.kuye.chydan.service.order.dto.req.QuotaQueryReq;
 import com.kuye.chydan.service.order.dto.resp.UserQuotaResp;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -80,5 +81,5 @@ public interface ChydanQuotaFeign {
 	 * @return
 	 */
 	@PostMapping("/api/quota/listQuota")
-	SingleResponse<List<UserQuotaResp>> listQuota(@RequestBody QuotaQueryReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<List<UserQuotaResp>> listQuota(@RequestBody QuotaQueryListReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
