@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 
+import java.util.List;
+
 /**
  * @author hwx
  * @program: woopay
@@ -70,4 +72,13 @@ public interface ChydanQuotaFeign {
 	 */
 	@PostMapping("/api/quota/mch/updateQuota")
 	Response updateMchQuota(@RequestBody MchQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 查询用户所有额度信息(平台额度，专属额度)
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/quota/listQuota")
+	SingleResponse<List<UserQuotaResp>> listQuota(@RequestBody QuotaQueryReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
