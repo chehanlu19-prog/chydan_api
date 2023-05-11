@@ -1,11 +1,13 @@
 package com.kuye.chydan.service.market.dto.req.customer;
 
+import com.kuye.chydan.api.common.util.ParamValidateUtils;
 import com.kuye.chydan.common.core.annotation.NotNull;
 import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
-import com.kuye.chydan.api.common.util.ParamValidateUtils;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
 
 /**
  * @version 1.0
@@ -16,13 +18,15 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class WriteOffReqDto implements ApiReqContentDto {
+public class OrderRefundReqDto implements ApiReqContentDto {
 
 	@NotNull
-	private String orderId;
+	private String bizOrderId;
 
 	@NotNull
-	private String status;
+	private String type;
+
+	private BigDecimal amount;
 
 	@Override
 	public void validateParam() {

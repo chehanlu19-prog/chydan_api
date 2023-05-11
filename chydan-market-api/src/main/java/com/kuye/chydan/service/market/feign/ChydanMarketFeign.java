@@ -3,20 +3,9 @@ package com.kuye.chydan.service.market.feign;
 import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.service.market.config.FeignConfig;
-import com.kuye.chydan.service.market.dto.req.customer.AdjustResultReqDto;
-import com.kuye.chydan.service.market.dto.req.customer.FindRedPacketReqDto;
-import com.kuye.chydan.service.market.dto.req.customer.GetBestRedPacketReqDto;
-import com.kuye.chydan.service.market.dto.req.customer.ReceiveRedPacketReqDto;
-import com.kuye.chydan.service.market.dto.req.customer.WriteOffReqDto;
+import com.kuye.chydan.service.market.dto.req.customer.*;
 import com.kuye.chydan.service.market.dto.req.settle.SettlePayResultReqDto;
-import com.kuye.chydan.service.market.dto.req.user.PageReq;
-import com.kuye.chydan.service.market.dto.req.user.UserAuthReq;
-import com.kuye.chydan.service.market.dto.req.user.UserBindRedReq;
-import com.kuye.chydan.service.market.dto.req.user.UserIncomeDetailReq;
-import com.kuye.chydan.service.market.dto.req.user.UserIncomeReq;
-import com.kuye.chydan.service.market.dto.req.user.UserPhoneReq;
-import com.kuye.chydan.service.market.dto.req.user.UserScanReq;
-import com.kuye.chydan.service.market.dto.req.user.WechatUserLoginReq;
+import com.kuye.chydan.service.market.dto.req.user.*;
 import com.kuye.chydan.service.market.dto.resp.customer.FindRedPacketRespDto;
 import com.kuye.chydan.service.market.dto.resp.customer.GetBestRedPacketRespDto;
 import com.kuye.chydan.service.market.dto.resp.customer.ReceiveRedPacketResDto;
@@ -80,16 +69,25 @@ public interface ChydanMarketFeign {
 	@PostMapping("/api/market/redpacket/find")
 	Rresult<FindRedPacketRespDto> findRedPacket(@RequestBody FindRedPacketReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
-
 	/**
-	 * 核销
+	 * 支付
 	 *
 	 * @param req
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("/api/market/redpacket/writeOff")
-	Rresult writeOffRedPacket(@RequestBody WriteOffReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/api/market/order/discount/pay/notify")
+	Rresult writeOffRedPacket(@RequestBody OrderPayReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 退款
+	 *
+	 * @param req
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/market/order/discount/refund/notify")
+	Rresult writeOffRedPacket(@RequestBody OrderRefundReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	/**
