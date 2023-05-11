@@ -82,4 +82,14 @@ public interface ChydanQuotaFeign {
 	 */
 	@PostMapping("/api/quota/listQuota")
 	SingleResponse<List<UserQuotaResp>> listQuota(@RequestBody QuotaQueryListReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 修改客户额度信息
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/quota/cust/deleteQuota")
+	Response deleteCustQuota(@RequestBody CustQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
