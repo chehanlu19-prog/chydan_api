@@ -254,15 +254,15 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/coreInnerInvoke/get/storeList")
 	R<List<QueryStoreByMerchantRespDto>> storeList(@RequestBody QueryStoreListDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
-	 * 查询客户是否为新客
-	 * @param req
-	 * @param from
-	 * @return
-	 */
-	@ApiOperation(value = "查询客户是否为新客")
-	@PostMapping(value = "/coreInnerInvoke/custFirstOrder")
-	SingleResponse<CustFirstOrderResp> custFirstOrder(@RequestBody CustFirstOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
+//	/**
+//	 * 查询客户是否为新客
+//	 * @param req
+//	 * @param from
+//	 * @return
+//	 */
+//	@ApiOperation(value = "查询客户是否为新客")
+//	@PostMapping(value = "/coreInnerInvoke/custFirstOrder")
+//	SingleResponse<CustFirstOrderResp> custFirstOrder(@RequestBody CustFirstOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/query/queryStoreById")
 	R<CoreStoreInfoRespDto> queryStoreById(@RequestBody CoreStoreInfoReqDto coreStoreInfo,@RequestHeader(SecurityConstants.FROM) String from);

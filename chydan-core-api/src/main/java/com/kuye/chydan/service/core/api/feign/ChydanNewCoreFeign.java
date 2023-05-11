@@ -2,13 +2,17 @@ package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
 import com.kuye.chydan.service.core.dto.card.CardQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.CardQueryRespDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
+import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
+import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -45,4 +49,14 @@ public interface ChydanNewCoreFeign {
 	 */
 	@PostMapping(value = "/newcore/customer/getCust")
 	Rresult<CustQueryRespDto> getCust(@RequestBody CustQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 查询客户是否为新客
+	 * @param req
+	 * @param from
+	 * @return
+	 */
+	@ApiOperation(value = "查询客户是否为新客")
+	@PostMapping(value = "/newcore/customer/custFirstOrder")
+	Rresult<CustFirstOrderResp> custFirstOrder(@RequestBody CustFirstOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
 }
