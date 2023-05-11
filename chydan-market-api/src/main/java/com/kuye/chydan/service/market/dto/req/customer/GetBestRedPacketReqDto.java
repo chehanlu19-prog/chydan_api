@@ -34,6 +34,8 @@ public class GetBestRedPacketReqDto implements ApiReqContentDto {
 
 	private String repayOrderId;
 
+	private String lockId;
+
 	@Override
 	public void validateParam() {
 		ParamValidateUtils.validate(this);
