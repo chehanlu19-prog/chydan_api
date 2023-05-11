@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 /**
  * @version 1.0
  * @Description
@@ -22,7 +24,7 @@ public class OrderPayReqDto implements ApiReqContentDto {
 	private String bizOrderId;
 
 	@NotNull
-	private String type;
+	private List<String> type;
 
 	@Override
 	public void validateParam() {

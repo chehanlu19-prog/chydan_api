@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * @version 1.0
@@ -24,7 +25,7 @@ public class OrderRefundReqDto implements ApiReqContentDto {
 	private String bizOrderId;
 
 	@NotNull
-	private String type;
+	private List<String> type;
 
 	private BigDecimal amount;
 
