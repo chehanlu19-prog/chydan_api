@@ -90,6 +90,6 @@ public interface ChydanQuotaFeign {
 	 * @return
 	 */
 	@PostMapping("/api/quota/cust/deleteQuota")
-	Response deleteCustQuota(@RequestBody CustQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse deleteCustQuota(@RequestBody CustQuotaCmd reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
