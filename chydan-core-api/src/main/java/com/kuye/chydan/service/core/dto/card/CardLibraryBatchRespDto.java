@@ -12,5 +12,7 @@ import java.util.List;
 @Data
 public class CardLibraryBatchRespDto {
 
-	private List<CardLibraryDto> cardLibraryList;
+	private List<CardQueryRespDto> cardList;
+
+	private List<ContentLibraryDto> libraryList;
 }

@@ -9,31 +9,7 @@ import lombok.Data;
  * Date:2023/5/12 13:46
  */
 @Data
-public class CardLibraryDto {
-	/**
-	 * 卡片编号
-	 */
-	@ApiModelProperty(value="卡片编号")
-	private Long cardId;
-
-	/**
-	 * 卡片名称
-	 */
-	@ApiModelProperty(value="卡片名称")
-	private String cardName;
-
-	/**
-	 * logo路径
-	 */
-	@ApiModelProperty(value="logo路径")
-	private String logoUrl;
-
-	/**
-	 * 卡片信息
-	 */
-	@ApiModelProperty(value="卡片信息")
-	private Object cardInfo;
-
+public class ContentLibraryDto {
 	/**
 	 * 内容库编号
 	 */

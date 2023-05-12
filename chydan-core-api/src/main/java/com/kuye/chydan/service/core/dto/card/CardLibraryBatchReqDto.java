@@ -1,6 +1,5 @@
 package com.kuye.chydan.service.core.dto.card;
 
-import com.kuye.chydan.common.core.annotation.NotNull;
 import lombok.Data;
 
 import java.util.List;
@@ -13,7 +12,8 @@ import java.util.List;
 @Data
 public class CardLibraryBatchReqDto {
 
-	@NotNull
-	private List<CardLibraryReqDto> cardLibraryList;
+	private List<String> cardIds;
+
+	private List<String> libraryIds;
 
 }

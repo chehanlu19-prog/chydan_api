@@ -60,6 +60,6 @@ public interface ChydanNewCoreFeign {
 	Rresult<CustFirstOrderResp> custFirstOrder(@RequestBody CustFirstOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	//批量查询卡片商品库名称
-	@PostMapping(value = "/newcore/get/cardLibrary/batch")
+	@PostMapping(value = "/newcore/card/cardLibrary/batch")
 	Rresult<CardLibraryBatchRespDto> getCardLibraryBatch(@RequestBody CardLibraryBatchReqDto reqDto);
 }
