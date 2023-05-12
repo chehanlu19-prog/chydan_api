@@ -12,8 +12,8 @@ import java.util.List;
 @Data
 public class CardLibraryBatchReqDto {
 
-	private List<String> cardIds;
+	private List<Long> cardIds;
 
-	private List<String> libraryIds;
+	private List<Long> libraryIds;
 
 }
