@@ -87,7 +87,18 @@ public interface ChydanMarketFeign {
 	 * @return
 	 */
 	@PostMapping("/api/market/order/discount/refund/notify")
-	Rresult writeOffRedPacket(@RequestBody OrderRefundReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult refundOrder(@RequestBody OrderRefundReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 营销关单
+	 *
+	 * @param req
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/market/order/discount/close/notify")
+	Rresult closeOrder(@RequestBody OrderPayReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
 
 
 	/**
