@@ -302,9 +302,11 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/core/organ/key/conf/validate/sign")
 	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+	//批量获取机构卡片信息
 	@PostMapping(value = "/coreorganinfo/get/card/batch")
 	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto);
 
+	//查询机构卡片信息
 	@PostMapping(value = "/coreorganinfo/get/card/info")
 	Rresult<OrganCardQueryRespDto> getOrganCard(@RequestBody OrganCardQueryReqDto reqDto);
 

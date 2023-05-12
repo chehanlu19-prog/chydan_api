@@ -4,8 +4,7 @@ import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
-import com.kuye.chydan.service.core.dto.card.CardQueryReqDto;
-import com.kuye.chydan.service.core.dto.card.CardQueryRespDto;
+import com.kuye.chydan.service.core.dto.card.*;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
@@ -59,4 +58,8 @@ public interface ChydanNewCoreFeign {
 	@ApiOperation(value = "查询客户是否为新客")
 	@PostMapping(value = "/newcore/customer/custFirstOrder")
 	Rresult<CustFirstOrderResp> custFirstOrder(@RequestBody CustFirstOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	//批量查询卡片商品库名称
+	@PostMapping(value = "/newcore/get/cardLibrary/batch")
+	Rresult<CardLibraryBatchRespDto> getCardLibraryBatch(@RequestBody CardLibraryBatchReqDto reqDto);
 }
