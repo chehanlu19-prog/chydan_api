@@ -8,7 +8,9 @@ import com.kuye.chydan.service.core.dto.card.*;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
+import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
+import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
 import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
@@ -77,5 +79,13 @@ public interface ChydanNewCoreFeign {
 	 */
 	@PostMapping(value = "/newcore/card/queryList")
 	Rresult<List<CardQueryRespDto>> getCardList(@RequestBody List<Long> cardId, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 生成个人签章
+	 *
+	 * @return
+	 */
+	@PostMapping("/newcore/eseal/query")
+	Rresult<CustEsealQueryRespDto> custEsealQuery(@RequestBody CustEsealQueryReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
