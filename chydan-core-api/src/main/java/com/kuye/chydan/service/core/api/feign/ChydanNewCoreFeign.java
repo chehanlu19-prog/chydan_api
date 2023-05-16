@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 
+import java.util.List;
+
 @FeignClient(name = "chydan-core-biz", contextId = "chydan-core")
 @Component
 public interface ChydanNewCoreFeign {
@@ -66,5 +68,14 @@ public interface ChydanNewCoreFeign {
 
 	@PostMapping(value = "/newcore/customer/saveOperationLog")
 	Rresult saveCustOperationLog(@RequestBody CustOperationLogDto custOperationLogDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 卡片信息查询
+	 * @param cardId
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/card/queryList")
+	Rresult<CardQueryRespDto> getCardList(@RequestBody List<Long> cardId, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
