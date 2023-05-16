@@ -76,6 +76,6 @@ public interface ChydanNewCoreFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/newcore/card/queryList")
-	Rresult<CardQueryRespDto> getCardList(@RequestBody List<Long> cardId, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<List<CardQueryRespDto>> getCardList(@RequestBody List<Long> cardId, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
