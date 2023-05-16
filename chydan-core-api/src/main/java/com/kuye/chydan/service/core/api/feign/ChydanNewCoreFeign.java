@@ -12,6 +12,7 @@ import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
 import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
 import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
+import com.kuye.chydan.service.core.dto.resp.ProvinceResp;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
 import io.swagger.annotations.ApiOperation;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -88,4 +90,7 @@ public interface ChydanNewCoreFeign {
 	@PostMapping("/newcore/eseal/query")
 	Rresult<CustEsealQueryRespDto> custEsealQuery(@RequestBody CustEsealQueryReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
+	//根据客户号查询客户身份证号归属地
+	@PostMapping(value = "/newcore/area/query")
+	Rresult<ProvinceResp> getArea(@RequestParam("customerId") String customerId);
 }
