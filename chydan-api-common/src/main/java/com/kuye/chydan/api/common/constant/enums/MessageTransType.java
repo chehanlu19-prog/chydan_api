@@ -63,7 +63,13 @@ public enum MessageTransType implements EnumAware {
 	WITHDRAW_TRANS_SMS_CODE("WITHDRAW_TRANS_SMS_CODE","提现/划转短信验证码"),
 	BIZ_SYS_ERROR("BIZ_SYS_ERROR", "系统处理异常"),
 
-	BIZ_REFUND_EXCE("BIZ_REFUND_EXCE","退款处理异常通知")
+	BIZ_REFUND_EXCE("BIZ_REFUND_EXCE","退款处理异常通知"),
+
+	BIZ_DISCOUNT_AMT_NOTICE("BIZ_DISCOUNT_AMT_NOTICE","活动金额预警通知"),
+
+	BIZ_DISCOUNT_END_NOTICE("BIZ_DISCOUNT_END_NOTICE","活动结束预警通知"),
+
+
 	;
 	private String code;
 	private String name;
