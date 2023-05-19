@@ -66,7 +66,13 @@ public enum MessageTransType implements EnumAware {
 	CUST_CHG_MOBILE("CUST_CHG_MOBILE","四次付用户修改手机号短信验证"),
 
 
-	BIZ_REFUND_EXCE("BIZ_REFUND_EXCE","退款处理异常通知")
+	BIZ_REFUND_EXCE("BIZ_REFUND_EXCE","退款处理异常通知"),
+
+	BIZ_DISCOUNT_AMT_NOTICE("BIZ_DISCOUNT_AMT_NOTICE","活动金额预警通知"),
+
+	BIZ_DISCOUNT_END_NOTICE("BIZ_DISCOUNT_END_NOTICE","活动结束预警通知"),
+
+
 	;
 	private String code;
 	private String name;
