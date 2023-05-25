@@ -61,4 +61,10 @@ public class UserInfoResp {
 	 */
 	@ApiModelProperty(value = "状态")
 	private String status;
+
+	/**
+	 * 员工号
+	 */
+	@ApiModelProperty(value="员工号")
+	private String employeeId;
 }
