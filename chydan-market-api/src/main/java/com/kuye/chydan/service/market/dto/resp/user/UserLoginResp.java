@@ -68,4 +68,10 @@ public class UserLoginResp implements Serializable {
 	@ApiModelProperty(value="token")
 	private String token;
 
+	/**
+	 * 员工号
+	 */
+	@ApiModelProperty(value="员工号")
+	private String employeeId;
+
 }
