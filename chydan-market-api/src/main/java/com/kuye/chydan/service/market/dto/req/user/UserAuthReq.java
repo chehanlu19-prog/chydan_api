@@ -31,5 +31,10 @@ public class UserAuthReq  {
 
 	private List<String> ids;
 
+	/**
+	 * 员工号
+	 */
+	private String employeeId;
+
 
 }

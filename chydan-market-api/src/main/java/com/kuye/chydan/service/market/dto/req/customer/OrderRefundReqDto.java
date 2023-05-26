@@ -26,7 +26,8 @@ public class OrderRefundReqDto implements ApiReqContentDto {
 
 	@NotNull
 	private List<String> type;
-
+	
+	@NotNull
 	private BigDecimal amount;
 
 	@Override
