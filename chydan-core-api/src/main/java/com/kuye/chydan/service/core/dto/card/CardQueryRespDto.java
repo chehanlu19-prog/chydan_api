@@ -32,6 +32,12 @@ public class CardQueryRespDto {
 	private String logoUrl;
 
 	/**
+	 * 渐变色
+	 */
+	@ApiModelProperty(value="渐变色")
+	private String gradient;
+
+	/**
 	 * 卡片信息
 	 */
 	@ApiModelProperty(value="卡片信息")
