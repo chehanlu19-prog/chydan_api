@@ -10,7 +10,7 @@ import java.math.BigDecimal;
  */
 
 @Data
-public class FunderInfo {
+public class FunderAllDto {
 
 	private String funderId;
 

@@ -10,7 +10,7 @@ import com.kuye.chydan.service.core.dto.card.OrganCardBatchQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryRespDto;
 import com.kuye.chydan.service.core.dto.card.StoreIdDto;
-import com.kuye.chydan.service.core.dto.funder.FunderInfo;
+import com.kuye.chydan.service.core.dto.funder.FunderAllDto;
 import com.kuye.chydan.service.core.dto.req.*;
 import com.kuye.chydan.service.core.dto.resp.*;
 import io.swagger.annotations.ApiOperation;
@@ -320,7 +320,7 @@ public interface ChydanCoreFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping(value = "/core/organ/query/funder/list")
-	Rresult<List<FunderInfo>> queryFunderList( @RequestHeader(SecurityConstants.FROM) String from );
+	@GetMapping(value = "/core/funder/query/list")
+	Rresult<List<FunderAllDto>> queryFunderList(@RequestHeader(SecurityConstants.FROM) String from );
 
 }
