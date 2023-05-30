@@ -315,7 +315,7 @@
 	<repositories>
 		<repository>
 			<id>maven-public</id>
-			<url>http://47.102.106.105:8081/repository/maven-public/</url>
+			<url>http://139.224.205.167:8081/repository/maven-public/</url>
 			<releases>
 				<enabled>true</enabled>
 			</releases>
@@ -325,7 +325,7 @@
 	<pluginRepositories>
 		<pluginRepository>
 			<id>maven-public</id>
-			<url>http://47.102.106.105:8081/repository/maven-public/</url>
+			<url>http://139.224.205.167:8081/repository/maven-public/</url>
 			<releases>
 				<enabled>true</enabled>
 			</releases>

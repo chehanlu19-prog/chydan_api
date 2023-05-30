@@ -10,6 +10,7 @@ import com.kuye.chydan.service.core.dto.card.OrganCardBatchQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryRespDto;
 import com.kuye.chydan.service.core.dto.card.StoreIdDto;
+import com.kuye.chydan.service.core.dto.funder.FunderInfo;
 import com.kuye.chydan.service.core.dto.req.*;
 import com.kuye.chydan.service.core.dto.resp.*;
 import io.swagger.annotations.ApiOperation;
@@ -312,4 +313,14 @@ public interface ChydanCoreFeign {
 
 	@PostMapping(value = "/corestoreinfo/remove/store/contentLibrary")
 	Rresult removeStoreContentLibrary(@RequestBody StoreIdDto reqDto);
+
+
+	/**
+	 * 查询资方list
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/core/organ/query/funder/list")
+	Rresult<List<FunderInfo>> queryFunderList( @RequestHeader(SecurityConstants.FROM) String from );
+
 }
