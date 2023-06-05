@@ -299,4 +299,8 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/core/organ/key/conf/validate/sign")
 	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+	//批量查询门店信息
+	@PostMapping(value = "/coreInnerInvoke/get/storeList/batch")
+	Rresult<List<CoreStoreInfoRespDto>> getStoreList(@RequestBody List<String> ids, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
