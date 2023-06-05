@@ -301,6 +301,6 @@ public interface ChydanCoreFeign {
 
 	//批量查询门店信息
 	@PostMapping(value = "/coreInnerInvoke/get/storeList/batch")
-	Rresult<List<CoreStoreInfoRespDto>> getStoreList(@RequestBody List<String> ids, @RequestHeader(SecurityConstants.FROM) String from);
+	R<List<CoreStoreInfoRespDto>> getStoreList(@RequestBody List<String> ids, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
