@@ -15,6 +15,7 @@ import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
 import com.kuye.chydan.service.core.dto.resp.ProvinceResp;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
+import com.kuye.chydan.service.core.dto.wechat.WechatRegisterDto;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
@@ -32,8 +33,8 @@ public interface ChydanNewCoreFeign {
     @PostMapping(value = "/newcore/customer/wxmini/login")
     Rresult<ChydanUserResp> wxLogin(@RequestBody WechatLoginDto wechatLoginDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-//    @PostMapping(value = "/newcore/customer/wxmini/register")
-//    Rresult<ChydanUserResp> wxRegister(@RequestBody WechatRegisterDto wechatRegisterDto);
+    @PostMapping(value = "/newcore/customer/wxmini/register")
+    Rresult<ChydanUserResp> wxRegister(@RequestBody WechatRegisterDto wechatRegisterDto);
 
     @PostMapping(value = "/newcore/customer/saveLoginLog")
     Rresult saveCustLoginLog(@RequestBody CustLoginLogDto custLoginLogDto,@RequestHeader(SecurityConstants.FROM) String from);

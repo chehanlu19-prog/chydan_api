@@ -38,10 +38,13 @@ public class WechatAuthenticationToken extends AbstractAuthenticationToken {
 
 	private String type;
 
-	public WechatAuthenticationToken(String mobile, String type) {
+	private String socialAppId;
+
+	public WechatAuthenticationToken(String mobile, String type,String socialAppId) {
 		super(null);
 		this.principal = mobile;
 		this.type=type;
+		this.socialAppId=socialAppId;
 		setAuthenticated(false);
 	}
 
@@ -82,6 +85,10 @@ public class WechatAuthenticationToken extends AbstractAuthenticationToken {
 
 	public String  getType() {
 		return this.type;
+	}
+
+	public String getSocialAppId(){
+		return this.socialAppId;
 	}
 
 
