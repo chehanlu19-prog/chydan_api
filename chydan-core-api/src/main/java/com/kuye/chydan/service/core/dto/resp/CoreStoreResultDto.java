@@ -38,7 +38,6 @@ public class CoreStoreResultDto  {
     @ApiModelProperty(value="机构编号")
     private String organId;
 
-
     /**
      * 门店编号
      */
@@ -50,6 +49,18 @@ public class CoreStoreResultDto  {
      */
     @ApiModelProperty(value="门店名称")
     private String storeName;
+
+	/**
+	 * 内容库编号
+	 */
+	@ApiModelProperty(value="内容库编号")
+	private Long contentLibraryId;
+
+	/**
+	 * 卡片信息
+	 */
+	@ApiModelProperty(value="卡片信息")
+	private CardDto CardDto;
 
 
 

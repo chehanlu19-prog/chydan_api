@@ -1,0 +1,97 @@
+package com.kuye.chydan.service.core.api.feign;
+
+import com.kuye.chydan.common.core.constant.Rresult;
+import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.service.core.dto.CustLoginLogDto;
+import com.kuye.chydan.service.core.dto.card.*;
+import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
+import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
+import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
+import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
+import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
+import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
+import com.kuye.chydan.service.core.dto.resp.ProvinceResp;
+import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
+import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
+import com.kuye.chydan.service.core.dto.wechat.WechatRegisterDto;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
+
+@FeignClient(name = "chydan-core-biz", contextId = "chydan-core")
+@Component
+public interface ChydanNewCoreFeign {
+
+    @PostMapping(value = "/newcore/customer/wxmini/login")
+    Rresult<ChydanUserResp> wxLogin(@RequestBody WechatLoginDto wechatLoginDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+    @PostMapping(value = "/newcore/customer/wxmini/register")
+    Rresult<ChydanUserResp> wxRegister(@RequestBody WechatRegisterDto wechatRegisterDto);
+
+    @PostMapping(value = "/newcore/customer/saveLoginLog")
+    Rresult saveCustLoginLog(@RequestBody CustLoginLogDto custLoginLogDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 卡片信息查询
+	 * @param cardId
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/card/get/info")
+	Rresult<CardQueryRespDto> getCardInfo(@RequestBody Long cardId, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 获取客户信息
+	 * @param custQueryReqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/customer/getCust")
+	Rresult<CustQueryRespDto> getCust(@RequestBody CustQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 查询客户是否为新客
+	 * @param req
+	 * @param from
+	 * @return
+	 */
+	@ApiOperation(value = "查询客户是否为新客")
+	@PostMapping(value = "/newcore/customer/custFirstOrder")
+	Rresult<CustFirstOrderResp> custFirstOrder(@RequestBody CustFirstOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	//批量查询卡片商品库名称
+	@PostMapping(value = "/newcore/card/cardLibrary/batch")
+	Rresult<CardLibraryBatchRespDto> getCardLibraryBatch(@RequestBody CardLibraryBatchReqDto reqDto);
+
+	@PostMapping(value = "/newcore/customer/saveOperationLog")
+	Rresult saveCustOperationLog(@RequestBody CustOperationLogDto custOperationLogDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 卡片信息查询
+	 * @param cardId
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/card/queryList")
+	Rresult<List<CardQueryRespDto>> getCardList(@RequestBody List<Long> cardId, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 生成个人签章
+	 *
+	 * @return
+	 */
+	@PostMapping("/newcore/eseal/query")
+	Rresult<CustEsealQueryRespDto> custEsealQuery(@RequestBody CustEsealQueryReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	//根据客户号查询客户身份证号归属地
+	@PostMapping(value = "/newcore/area/query")
+	Rresult<ProvinceResp> getArea(@RequestParam("customerId") String customerId);
+}
