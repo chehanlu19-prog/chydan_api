@@ -2,7 +2,6 @@ package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
-import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
 import com.kuye.chydan.service.core.dto.card.*;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
@@ -10,6 +9,7 @@ import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
 import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
+import com.kuye.chydan.service.core.dto.resp.CoreCustomerInfoResp;
 import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
 import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
 import com.kuye.chydan.service.core.dto.resp.ProvinceResp;
@@ -94,4 +94,8 @@ public interface ChydanNewCoreFeign {
 	//根据客户号查询客户身份证号归属地
 	@PostMapping(value = "/newcore/area/query")
 	Rresult<ProvinceResp> getArea(@RequestParam("customerId") String customerId);
+
+	//批量查询客户信息
+	@PostMapping(value = "/newcore/customer/info/batch")
+	Rresult<List<CoreCustomerInfoResp>> getCustomerInfoBatch(@RequestBody List<String> customerIds,@RequestHeader(SecurityConstants.FROM) String from);
 }
