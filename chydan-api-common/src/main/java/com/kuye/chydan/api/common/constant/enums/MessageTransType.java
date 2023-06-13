@@ -71,6 +71,8 @@ public enum MessageTransType implements EnumAware {
 	BIZ_DISCOUNT_AMT_NOTICE("BIZ_DISCOUNT_AMT_NOTICE","活动金额预警通知"),
 
 	BIZ_DISCOUNT_END_NOTICE("BIZ_DISCOUNT_END_NOTICE","活动结束预警通知"),
+	LOAN_MONITOR_B_NOTICE("LOAN_MONITOR_B_NOTICE","贷中监控B预警通知"),
+	LOAN_MONITOR_C_NOTICE("LOAN_MONITOR_C_NOTICE","贷中监控C预警通知"),
 
 
 	;
