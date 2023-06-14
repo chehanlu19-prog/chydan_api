@@ -38,6 +38,12 @@ public class CoreStoreResultDto  {
     @ApiModelProperty(value="机构编号")
     private String organId;
 
+	/**
+	 * 机构名称
+	 */
+	@ApiModelProperty(value="机构名称")
+	private String organName;
+
     /**
      * 门店编号
      */
