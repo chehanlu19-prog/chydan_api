@@ -333,4 +333,8 @@ public interface ChydanCoreFeign {
 	@GetMapping(value = "/core/funder/query/list")
 	Rresult<List<FunderAllDto>> queryFunderList(@RequestHeader(SecurityConstants.FROM) String from );
 
+	//批量查询门店信息
+	@PostMapping(value = "/coreInnerInvoke/get/storeList/batch")
+	R<List<CoreStoreInfoRespDto>> getStoreList(@RequestBody List<String> ids, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
