@@ -193,6 +193,16 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/corecalculate/calcfee")
 	R calclateFee(@RequestBody CalcuFeeReqDto calcuFeeReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 计费计算接口(批量)
+	 *
+	 * @param reqDtos
+	 * @return
+	 */
+	//GalleryOrderManager
+	@PostMapping(value = "/corecalculate/calcfeeBatch")
+	Rresult<List<CalcuFeeRespDto>> calclateFeeBatch(@RequestBody List<CalcuFeeReqDto> reqDtos, @RequestHeader(SecurityConstants.FROM) String from);
+
 
 	/**
 	 * 通过系统编号和用户编号查询黑名单信息
