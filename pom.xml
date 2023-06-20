@@ -315,7 +315,7 @@
 	<repositories>
 		<repository>
 			<id>maven-public</id>
-			<url>http://139.224.205.167:8081/repository/maven-public/</url>
+			<url>https://nexus.chydan.com/repository/maven-public/</url>
 			<releases>
 				<enabled>true</enabled>
 			</releases>
@@ -325,7 +325,7 @@
 	<pluginRepositories>
 		<pluginRepository>
 			<id>maven-public</id>
-			<url>http://139.224.205.167:8081/repository/maven-public/</url>
+			<url>https://nexus.chydan.com/repository/maven-public/</url>
 			<releases>
 				<enabled>true</enabled>
 			</releases>
@@ -355,12 +355,12 @@
 		<repository>
 			<id>releases</id>
 			<name>Releases</name>
-			<url>http://139.224.205.167:8081/repository/maven-releases/</url>
+			<url>https://nexus.chydan.com/repository/maven-releases/</url>
 		</repository>
 		<snapshotRepository>
 			<id>snapshots</id>
 			<name>Snapshot</name>
-			<url>http://139.224.205.167:8081/repository/maven-snapshots/</url>
+			<url>https://nexus.chydan.com/repository/maven-snapshots/</url>
 		</snapshotRepository>
 	</distributionManagement>
 
