@@ -73,7 +73,7 @@ public class CustOperationLogDto {
      * 响应码描述
      */
     @ApiModelProperty(value="响应码描述")
-    private String respMsq;
+    private String respMsg;
 
     /**
      * 处理时间
