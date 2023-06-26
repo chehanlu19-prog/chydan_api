@@ -69,7 +69,7 @@ public enum MessageTransType implements EnumAware {
 
 	BIZ_DISCOUNT_END_NOTICE("BIZ_DISCOUNT_END_NOTICE","活动结束预警通知"),
 
-
+	AUTO_WITHDRAW_SMS("AUTO_WITHDRAW_SMS","自动提现开关短信验证码"),
 	;
 	private String code;
 	private String name;

@@ -130,4 +130,16 @@ public class AcctInfoMainDto {
 	private Object authTypeItem;
 
 	private List<AcctInfoBookDto> books;
+
+	/**
+	 * 是否自动提现 T-是 F-否, default F
+	 */
+	@ApiModelProperty(value="是否自动提现 T-是 F-否, default F")
+	private String autoWithdraw;
+
+	/**
+	 * 自动提现绑定银行卡id
+	 */
+	@ApiModelProperty(value="自动提现绑定银行卡id")
+	private String autoBankCard;
 }
