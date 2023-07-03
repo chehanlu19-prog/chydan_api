@@ -98,4 +98,15 @@ public interface ChydanNewCoreFeign {
 	//批量查询客户信息
 	@PostMapping(value = "/newcore/customer/info/batch")
 	Rresult<List<CoreCustomerInfoResp>> getCustomerInfoBatch(@RequestBody List<String> customerIds,@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 获取客户信息:新用户的时候。
+	 * @param custQueryReqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/customer/getNewCust")
+	Rresult<CustQueryRespDto> getNewCust(@RequestBody CustQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
 }
