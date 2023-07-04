@@ -163,4 +163,13 @@ public interface ChydanMarketFeign {
 
 	@PostMapping("market/wechat/getToken")
 	Rresult<AccessTokenResp> getToken(@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 用户同步
+	 * @param synCustomerDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("market/customer/syn")
+	Rresult<AccessTokenResp> synCustomer(@RequestBody SynCustomerDto synCustomerDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
