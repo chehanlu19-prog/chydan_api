@@ -170,6 +170,6 @@ public interface ChydanMarketFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping("market/customer/syn")
+	@PostMapping("/api/market/customer/syn")
 	Rresult<AccessTokenResp> synCustomer(@RequestBody SynCustomerDto synCustomerDto, @RequestHeader(SecurityConstants.FROM) String from);
 }
