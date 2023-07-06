@@ -315,7 +315,7 @@ public interface ChydanCoreFeign {
 
 	//批量获取机构卡片信息
 	@PostMapping(value = "/coreorganinfo/get/card/batch")
-	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto);
+	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
 
 	//查询机构卡片信息
 	@PostMapping(value = "/coreorganinfo/get/card/info")
