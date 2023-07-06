@@ -6,10 +6,7 @@ import com.kuye.chydan.common.core.constant.Page;
 import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
-import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
-import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
-import com.kuye.chydan.service.order.dto.OrderLogFundDto;
-import com.kuye.chydan.service.order.dto.WaitPayAmountDto;
+import com.kuye.chydan.service.order.dto.*;
 import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.common.ResultRespDto;
 import com.kuye.chydan.service.order.dto.req.BookBatchQueryReqDto;
@@ -436,4 +433,14 @@ public interface ChydanOrderFeign {
 	@PostMapping("/api/order/query/isChydanNewCust")
 	SingleResponse<Integer> isChydanNewCust(@RequestBody QueryMchDisReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	}
+
+	/**
+	 * 交易退款累计
+	 * @param merchantId
+	 * @param from
+	 * @return
+	 */
+	@RequestMapping("/api/order/queryPendFund")
+	SingleResponse<QueryPendFundDto> queryPendFund(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
+
+}

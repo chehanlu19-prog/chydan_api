@@ -18,12 +18,25 @@ public class QueryPendFundDto {
     @ApiModelProperty(value = "交易金额")
     private BigDecimal tradAmount;
 
+	@ApiModelProperty(value = "平台手续费金额")
+	private BigDecimal platFeeAmount;
+
+	@ApiModelProperty(value = "通道手续费金额")
+	private BigDecimal galleryFeeAmount;
+
     @ApiModelProperty(value = "交易笔数")
     private String tradNum;
 
     @ApiModelProperty(value = "退款金额")
     private BigDecimal refundAmount;
 
+	@ApiModelProperty(value = "退通道手续费金额")
+	private BigDecimal refundGalleryFeeAmount;
+
     @ApiModelProperty(value = "退款笔数")
     private String refundNum;
+
+	@ApiModelProperty(value = "净值")
+	private BigDecimal cleanAmount;
+
 }

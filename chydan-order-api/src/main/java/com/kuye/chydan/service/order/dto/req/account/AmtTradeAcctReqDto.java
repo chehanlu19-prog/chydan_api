@@ -50,6 +50,9 @@ public class AmtTradeAcctReqDto implements Serializable, Validate {
     @ApiModelProperty(value="记账描述")
     private String description;
 
+    @ApiModelProperty(value="备注")
+    private String remark;
+
     @Override
     public void validateParam() {
         ParamValidateUtils.validate(this);

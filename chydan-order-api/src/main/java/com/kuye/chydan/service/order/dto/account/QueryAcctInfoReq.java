@@ -54,4 +54,6 @@ public class QueryAcctInfoReq {
     private String bookType;
 
     private Page page;
+
+    private String autoWithdraw;
 }

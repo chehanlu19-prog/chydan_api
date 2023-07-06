@@ -50,6 +50,9 @@ public class TransElecDto implements Serializable, Validate {
      */
     private String tradeNo;
 
+    @ApiModelProperty(value="备注")
+    private String remark;
+
     @Override
     public void validateParam() {
         ParamValidateUtils.validate(this);
