@@ -74,7 +74,9 @@ public enum MessageTransType implements EnumAware {
 	LOAN_MONITOR_B_NOTICE("LOAN_MONITOR_B_NOTICE","贷中监控B预警通知"),
 	LOAN_MONITOR_C_NOTICE("LOAN_MONITOR_C_NOTICE","贷中监控C预警通知"),
 
+	AUTO_WITHDRAW_SMS("AUTO_WITHDRAW_SMS","自动提现开关短信验证码"),
 
+	RECHARGE_WITHDRAW_EXEC("RECHARGE_WITHDRAW_EXEC","充值提现处理异常预警"),
 	;
 	private String code;
 	private String name;
