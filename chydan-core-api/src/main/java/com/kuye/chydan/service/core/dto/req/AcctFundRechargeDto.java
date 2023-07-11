@@ -33,6 +33,13 @@ public class AcctFundRechargeDto implements ApiReqContentDto {
     @ApiModelProperty(value = "账户id(账户号)")
     private String acctId;
 
+    /**
+     * 账簿类型
+     */
+    @NotNull
+    @MaxLength(32)
+    @ApiModelProperty(value = "账簿类型")
+    private String bookType;
 
     /**
      * 充值金额
