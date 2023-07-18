@@ -56,4 +56,10 @@ public class InvokeRefundManagerReqDto {
 	 */
 	private LocalDateTime reqTime;
 
+	/**
+	 * 商户号
+	 */
+	@ApiModelProperty(value="商户号")
+	private String merchantId;
+
 }
