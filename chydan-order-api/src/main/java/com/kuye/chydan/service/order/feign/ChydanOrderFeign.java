@@ -9,19 +9,7 @@ import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.service.order.dto.*;
 import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.common.ResultRespDto;
-import com.kuye.chydan.service.order.dto.req.BookBatchQueryReqDto;
-import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
-import com.kuye.chydan.service.order.dto.req.CustCleanDashboardInfoReq;
-import com.kuye.chydan.service.order.dto.req.CustOperateLogReqDto;
-import com.kuye.chydan.service.order.dto.req.CusumDashboardInfoReq;
-import com.kuye.chydan.service.order.dto.req.FunderDashboardInfoReq;
-import com.kuye.chydan.service.order.dto.req.GalleryCreateReqDto;
-import com.kuye.chydan.service.order.dto.req.GalleryLogUpdateReqDto;
-import com.kuye.chydan.service.order.dto.req.OrderLogFund;
-import com.kuye.chydan.service.order.dto.req.OrderLogSettleDto;
-import com.kuye.chydan.service.order.dto.req.QueryCustWaitRepayMchInfoReq;
-import com.kuye.chydan.service.order.dto.req.QueryMchDisReqDto;
-import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
+import com.kuye.chydan.service.order.dto.req.*;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainBookDto;
 import com.kuye.chydan.service.order.dto.req.account.AcctInfoMainDto;
@@ -45,15 +33,7 @@ import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.QueryRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
-import com.kuye.chydan.service.order.dto.resp.CusumDashboardInfoResp;
-import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
-import com.kuye.chydan.service.order.dto.resp.FunderDashboardInfoResp;
-import com.kuye.chydan.service.order.dto.resp.GalleryCreateRespDto;
-import com.kuye.chydan.service.order.dto.resp.MchBuybackResp;
-import com.kuye.chydan.service.order.dto.resp.QueryCustWaitRepayMchInfoResp;
-import com.kuye.chydan.service.order.dto.resp.QueryMchDisRespDto;
-import com.kuye.chydan.service.order.dto.resp.RepayMsgSendRespDto;
-import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
+import com.kuye.chydan.service.order.dto.resp.*;
 import com.kuye.chydan.service.order.dto.resp.account.AmtSplitAcctRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.DownloadContractRespDto;
@@ -373,10 +353,14 @@ public interface ChydanOrderFeign {
 	SingleResponse<FunderDashboardInfoResp> getFunderDashboardInfo(@RequestBody FunderDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
 	@PostMapping("/api/cust/clean/dashboard")
 	SingleResponse<Set<String>> getCustCleanOrder(@RequestBody CustCleanDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/api/cust/cancel/dashboard")
+	SingleResponse<List<CustCancelDashboardInfoResp>> getCustCancelOrder(@RequestBody CustCancelDashboardInfoReq dto, @RequestHeader(SecurityConstants.FROM) String from);
+
 	@PostMapping("/api/new/cust/pay")
 	SingleResponse<Integer> getNewCustPay(@RequestParam("queryDate") String queryDate, @RequestHeader(SecurityConstants.FROM) String from);
 	@PostMapping("/api/cusum/trx")
 	SingleResponse<CusumDashboardInfoResp> cusumTrxDetail(@RequestBody CusumDashboardInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
 	/**
 	 * 订单转全额付
 	 * @param orderId
@@ -430,6 +414,7 @@ public interface ChydanOrderFeign {
 	 * @param from
 	 * @return
 	 */
+	@ApiOperation("只要存在支付成功的订单，就是老户。（包括全款付，以及额度不足走全款付的订单）")
 	@PostMapping("/api/order/query/isChydanNewCust")
 	SingleResponse<Integer> isChydanNewCust(@RequestBody QueryMchDisReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 

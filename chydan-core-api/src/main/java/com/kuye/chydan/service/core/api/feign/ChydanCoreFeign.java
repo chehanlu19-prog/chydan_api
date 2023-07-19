@@ -6,6 +6,11 @@ import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.ApiRespContentDto;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.service.core.dto.card.OrganCardBatchQueryReqDto;
+import com.kuye.chydan.service.core.dto.card.OrganCardQueryReqDto;
+import com.kuye.chydan.service.core.dto.card.OrganCardQueryRespDto;
+import com.kuye.chydan.service.core.dto.card.StoreIdDto;
+import com.kuye.chydan.service.core.dto.funder.FunderAllDto;
 import com.kuye.chydan.service.core.dto.req.*;
 import com.kuye.chydan.service.core.dto.resp.*;
 import io.swagger.annotations.ApiOperation;
@@ -64,12 +69,11 @@ public interface ChydanCoreFeign {
 
 	/**
 	 * 根据静态码查询门店信息
-	 *
 	 * @param reqDto
 	 * @return
 	 */
 	@PostMapping(value = "/coreInnerInvoke/queryStoreByCode")
-	R<CoreStoreResultDto> queryStoreByCode(@RequestBody CodeStoreDto reqDto);
+	Rresult<CoreStoreResultDto> queryStoreByCode(@RequestBody CodeStoreDto reqDto);
 
 	@PostMapping(value = "/coreInnerInvoke/pay/meth/inner")
 	R<PayMethResultDto> queryPayMethodsInner(@RequestBody PayMethQueryDto apiReqDto);
@@ -189,6 +193,16 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/corecalculate/calcfee")
 	R calclateFee(@RequestBody CalcuFeeReqDto calcuFeeReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 计费计算接口(批量)
+	 *
+	 * @param reqDtos
+	 * @return
+	 */
+	//GalleryOrderManager
+	@PostMapping(value = "/corecalculate/calcfeeBatch")
+	Rresult<List<CalcuFeeRespDto>> calclateFeeBatch(@RequestBody List<CalcuFeeReqDto> reqDtos, @RequestHeader(SecurityConstants.FROM) String from);
+
 
 	/**
 	 * 通过系统编号和用户编号查询黑名单信息
@@ -251,15 +265,15 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/coreInnerInvoke/get/storeList")
 	R<List<QueryStoreByMerchantRespDto>> storeList(@RequestBody QueryStoreListDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
-	 * 查询客户是否为新客
-	 * @param req
-	 * @param from
-	 * @return
-	 */
-	@ApiOperation(value = "查询客户是否为新客")
-	@PostMapping(value = "/coreInnerInvoke/custFirstOrder")
-	SingleResponse<CustFirstOrderResp> custFirstOrder(@RequestBody CustFirstOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
+//	/**
+//	 * 查询客户是否为新客
+//	 * @param req
+//	 * @param from
+//	 * @return
+//	 */
+//	@ApiOperation(value = "查询客户是否为新客")
+//	@PostMapping(value = "/coreInnerInvoke/custFirstOrder")
+//	SingleResponse<CustFirstOrderResp> custFirstOrder(@RequestBody CustFirstOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/query/queryStoreById")
 	R<CoreStoreInfoRespDto> queryStoreById(@RequestBody CoreStoreInfoReqDto coreStoreInfo,@RequestHeader(SecurityConstants.FROM) String from);
@@ -298,6 +312,26 @@ public interface ChydanCoreFeign {
 	//验签接口
 	@PostMapping(value = "/core/organ/key/conf/validate/sign")
 	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	//批量获取机构卡片信息
+	@PostMapping(value = "/coreorganinfo/get/card/batch")
+	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
+
+	//查询机构卡片信息
+	@PostMapping(value = "/coreorganinfo/get/card/info")
+	Rresult<OrganCardQueryRespDto> getOrganCard(@RequestBody OrganCardQueryReqDto reqDto);
+
+	@PostMapping(value = "/corestoreinfo/remove/store/contentLibrary")
+	Rresult removeStoreContentLibrary(@RequestBody StoreIdDto reqDto);
+
+
+	/**
+	 * 查询资方list
+	 * @param from
+	 * @return
+	 */
+	@GetMapping(value = "/core/funder/query/list")
+	Rresult<List<FunderAllDto>> queryFunderList(@RequestHeader(SecurityConstants.FROM) String from );
 
 	//批量查询门店信息
 	@PostMapping(value = "/coreInnerInvoke/get/storeList/batch")

@@ -32,16 +32,22 @@ public class AcctInfoDto {
 	private String totalAmt;
 
 	/**
-	 * 可用余额
+	 * 放款余额
 	 */
-	@ApiModelProperty(value = "可用余额")
-	private String usableAmt;
+	@ApiModelProperty(value = "放款余额")
+	private String loanAmt;
+
+	/**
+	 * 服务费余额
+	 */
+	@ApiModelProperty(value = "服务费余额")
+	private String feeAmt;
 
 	/**
 	 * 在途余额
 	 */
-	@ApiModelProperty(value = "在途余额")
-	private String pendAmt;
+//	@ApiModelProperty(value = "在途余额")
+//	private String pendAmt;
 
 	/**
 	 * 账户状态

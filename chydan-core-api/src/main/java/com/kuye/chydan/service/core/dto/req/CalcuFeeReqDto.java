@@ -23,7 +23,7 @@ public class CalcuFeeReqDto {
 	@ApiModelProperty(value = "所属源编号",required = true)
 	private String blingSrcId;
 
-	@ApiModelProperty(value = "计费类型 01-平台服务费 02-退款备付金 03-通道手续费 04-提现手续费",required = true)
+	@ApiModelProperty(value = "计费类型 01-平台服务费 02-退款备付金 03-通道手续费 04-提现手续费 05-资方分润费用",required = true)
 	private String type;
 
 	@ApiModelProperty(value = "支付方式编号")

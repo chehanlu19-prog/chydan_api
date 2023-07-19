@@ -78,6 +78,14 @@ public class FunderWithdrawReqDto implements ApiReqContentDto {
 	@ApiModelProperty(value = "操作者名称")
 	private String operatorName;
 
+	/**
+	 * 账簿类型
+	 */
+	@NotNull
+	@MaxLength(32)
+	@ApiModelProperty(value = "账簿类型")
+	private String bookType;
+
 	@Override
 	public void validateParam() {
 		ParamValidateUtils.validate(this);

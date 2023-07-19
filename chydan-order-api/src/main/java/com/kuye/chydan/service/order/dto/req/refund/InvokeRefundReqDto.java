@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.order.dto.req.refund;
 
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -61,5 +62,11 @@ public class InvokeRefundReqDto{
 	 * 退款来源
 	 */
 	private String source;
+
+	/**
+	 * 商户号
+	 */
+	@ApiModelProperty(value="商户号")
+	private String merchantId;
 
 }
