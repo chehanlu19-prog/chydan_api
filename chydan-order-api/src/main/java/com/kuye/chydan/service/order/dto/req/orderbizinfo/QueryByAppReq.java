@@ -26,6 +26,5 @@ public class QueryByAppReq {
 	@ApiModelProperty("外部订单号")
 	private String outOrderId;
 
-	@ApiModelProperty("用户号")
-	private String customerId;
+
 }
