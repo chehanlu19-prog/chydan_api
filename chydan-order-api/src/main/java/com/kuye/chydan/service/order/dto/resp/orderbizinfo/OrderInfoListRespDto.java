@@ -112,4 +112,10 @@ public class OrderInfoListRespDto {
 //	@ApiModelProperty(value="下次还款时间")
 //	private LocalDate waitRepayDate;
 
+	/**
+	 * 下次还款金额
+	 */
+	@ApiModelProperty(value="下次还款金额")
+	private BigDecimal waitRepayAmt;
+
 }
