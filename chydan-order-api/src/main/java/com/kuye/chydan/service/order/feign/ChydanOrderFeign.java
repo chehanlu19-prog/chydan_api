@@ -436,6 +436,6 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping({"/api/order/callOff"})
-	SingleResponse OrderCallOff(@RequestBody MerchantOrderCloseReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse OrderCallOff(@RequestBody OrderPayCancelReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
