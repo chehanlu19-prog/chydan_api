@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -117,5 +116,8 @@ public class OrderInfoListRespDto {
 	 */
 	@ApiModelProperty(value="下次还款金额")
 	private BigDecimal waitRepayAmt;
+
+	@ApiModelProperty(value = "已还期数")
+	private Integer paidPeriod;
 
 }
