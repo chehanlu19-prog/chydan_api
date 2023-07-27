@@ -34,14 +34,13 @@
 		<module>chydan-order-api</module>
 		<module>chydan-message-api</module>
 		<module>chydan-channel-api</module>
-		<module>chydan-api-common</module>
-        <module>chydan-recon-api</module>
+		<module>chydan-recon-api</module>
 		<module>chydan-market-api</module>
-    </modules>
+	</modules>
 
 	<properties>
 
-		<project.build.version>1.1.1-SNAPSHOT</project.build.version>
+		<project.build.version>1.2.1-SNAPSHOT</project.build.version>
 
 		<spring-boot.version>2.6.7</spring-boot.version>
 		<spring-cloud.version>2021.0.2</spring-cloud.version>
@@ -66,6 +65,9 @@
 		<jasypt.version>3.0.4</jasypt.version>
 		<lombok.version>1.18.24</lombok.version>
 		<jakarta.mail.version>1.6.7</jakarta.mail.version>
+
+		<chydan-common.version>1.1.1-SNAPSHOT</chydan-common.version>
+
 
 	</properties>
 
@@ -99,7 +101,6 @@
 	</dependencies>
 
 
-
 	<dependencyManagement>
 
 		<dependencies>
@@ -110,13 +111,19 @@
 				<version>${jakarta.mail.version}</version>
 			</dependency>
 
-
-			<!-- api -->
+			<!-- common -->
 			<dependency>
 				<groupId>com.kuye</groupId>
-				<artifactId>chydan-api-common</artifactId>
-				<version>${project.version}</version>
+				<artifactId>chydan-common-core</artifactId>
+				<version>${chydan-common.version}</version>
 			</dependency>
+			<dependency>
+				<groupId>com.kuye</groupId>
+				<artifactId>chydan-common-feign</artifactId>
+				<version>${chydan-common.version}</version>
+			</dependency>
+
+			<!-- api -->
 			<dependency>
 				<groupId>com.kuye</groupId>
 				<artifactId>chydan-channel-api</artifactId>
@@ -367,7 +374,6 @@
 			</activation>
 		</profile>
 	</profiles>
-
 
 
 	<distributionManagement>

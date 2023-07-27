@@ -1,7 +1,7 @@
 package com.kuye.chydan.service.recon.api.feign;
 
-import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.service.recon.dto.DownloadBillReqDto;
 import com.kuye.chydan.service.recon.dto.DownloadBillRespDto;
 import org.springframework.cloud.openfeign.FeignClient;

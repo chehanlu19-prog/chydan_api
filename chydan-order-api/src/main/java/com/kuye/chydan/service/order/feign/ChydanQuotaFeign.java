@@ -1,7 +1,6 @@
 package com.kuye.chydan.service.order.feign;
 
 
-import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.Response;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;

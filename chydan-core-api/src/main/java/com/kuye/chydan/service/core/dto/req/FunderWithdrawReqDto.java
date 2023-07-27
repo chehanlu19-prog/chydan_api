@@ -2,7 +2,7 @@ package com.kuye.chydan.service.core.dto.req;
 
 import com.kuye.chydan.common.core.annotation.*;
 import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
-import com.kuye.chydan.api.common.util.ParamValidateUtils;
+import com.kuye.chydan.common.core.util.ParamValidateUtils;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

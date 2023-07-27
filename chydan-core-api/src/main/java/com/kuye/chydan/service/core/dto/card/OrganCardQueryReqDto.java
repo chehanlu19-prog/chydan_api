@@ -1,7 +1,7 @@
 package com.kuye.chydan.service.core.dto.card;
 
-import com.kuye.chydan.api.common.exception.ParamValidateMissException;
-import com.kuye.chydan.api.common.util.ParamValidateUtils;
+import com.kuye.chydan.common.core.exception.ParamValidateMissException;
+import com.kuye.chydan.common.core.util.ParamValidateUtils;
 import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
 import com.kuye.chydan.common.core.util.StringUtils;
 import lombok.Data;

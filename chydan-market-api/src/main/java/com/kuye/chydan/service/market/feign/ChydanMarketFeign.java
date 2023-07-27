@@ -1,7 +1,7 @@
 package com.kuye.chydan.service.market.feign;
 
-import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.market.config.FeignConfig;
 import com.kuye.chydan.service.market.dto.req.customer.*;
 import com.kuye.chydan.service.market.dto.req.settle.SettlePayResultReqDto;
