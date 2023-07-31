@@ -1,5 +1,6 @@
 package com.kuye.chydan.service.order.dto.req.orderbizinfo;
 
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -16,10 +17,14 @@ public class QueryByAppReq {
 	/**
 	 * 内部订单号
 	 */
+	@ApiModelProperty("内部订单号")
 	private String orderId;
 
 	/**
 	 * 外部订单号
 	 */
+	@ApiModelProperty("外部订单号")
 	private String outOrderId;
+
+
 }

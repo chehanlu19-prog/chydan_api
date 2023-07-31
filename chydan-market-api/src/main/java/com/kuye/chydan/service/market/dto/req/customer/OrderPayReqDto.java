@@ -1,8 +1,8 @@
 package com.kuye.chydan.service.market.dto.req.customer;
 
+import com.kuye.chydan.api.common.util.ParamValidateUtils;
 import com.kuye.chydan.common.core.annotation.NotNull;
 import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
-import com.kuye.chydan.api.common.util.ParamValidateUtils;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,10 +21,7 @@ import java.util.List;
 public class OrderPayReqDto implements ApiReqContentDto {
 
 	@NotNull
-	private String bizOrderId;
-
-	@NotNull
-	private List<String> type;
+	private List<DiscountCloseDto> discountCloseDtos;
 
 	@Override
 	public void validateParam() {

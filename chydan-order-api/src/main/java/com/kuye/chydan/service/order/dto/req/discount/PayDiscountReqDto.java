@@ -22,6 +22,11 @@ public class PayDiscountReqDto {
 	private String orderId;
 
 	/**
+	 * 客户编号
+	 */
+	private String customerId;
+
+	/**
 	 * 调整列表
 	 */
 	private List<DiscountListDto> discountList;

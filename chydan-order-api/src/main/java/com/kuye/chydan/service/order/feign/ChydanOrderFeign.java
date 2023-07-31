@@ -428,4 +428,14 @@ public interface ChydanOrderFeign {
 	@RequestMapping("/api/order/queryPendFund")
 	SingleResponse<QueryPendFundDto> queryPendFund(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
 
+
+	/**
+	 * 订单取消支付
+	 * @param reqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping({"/api/order/callOff"})
+	SingleResponse orderCallOff(@RequestBody OrderPayCancelReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
