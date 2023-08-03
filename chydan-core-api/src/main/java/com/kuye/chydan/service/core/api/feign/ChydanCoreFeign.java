@@ -319,7 +319,7 @@ public interface ChydanCoreFeign {
 
 	//查询机构卡片信息
 	@PostMapping(value = "/coreorganinfo/get/card/info")
-	Rresult<OrganCardQueryRespDto> getOrganCard(@RequestBody OrganCardQueryReqDto reqDto);
+	Rresult<OrganCardQueryRespDto> getOrganCard(@RequestBody OrganCardQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/corestoreinfo/remove/store/contentLibrary")
 	Rresult removeStoreContentLibrary(@RequestBody StoreIdDto reqDto);
