@@ -108,5 +108,12 @@ public interface ChydanNewCoreFeign {
 	@PostMapping(value = "/newcore/customer/getNewCust")
 	Rresult<CustQueryRespDto> getNewCust(@RequestBody CustQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 更新用户签章信息
+	 *
+	 * @return
+	 */
+	@PostMapping("/core/seal/customerSeal/update")
+	Rresult updateCustomerEseal(@RequestBody CustEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
