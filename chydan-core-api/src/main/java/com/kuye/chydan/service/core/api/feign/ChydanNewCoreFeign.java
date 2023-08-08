@@ -113,7 +113,7 @@ public interface ChydanNewCoreFeign {
 	 *
 	 * @return
 	 */
-	@PostMapping("/core/seal/customerSeal/update")
+	@PostMapping("/newcore/customerSeal/update")
 	Rresult updateCustomerEseal(@RequestBody CustEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
