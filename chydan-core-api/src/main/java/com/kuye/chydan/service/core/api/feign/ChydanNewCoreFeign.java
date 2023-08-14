@@ -4,6 +4,7 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
 import com.kuye.chydan.service.core.dto.card.*;
+import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
@@ -115,5 +116,16 @@ public interface ChydanNewCoreFeign {
 	 */
 	@PostMapping("/newcore/customerSeal/update")
 	Rresult updateCustomerEseal(@RequestBody CustEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 获取客户信息:根据客户手机号，客户名称，客户编号查询
+	 * @param custQueryReqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/customer/getCust/custInfo")
+	Rresult<CustQueryRespDto> getCustInfo(@RequestBody CustInfoQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+
 
 }
