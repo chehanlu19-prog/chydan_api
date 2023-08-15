@@ -167,7 +167,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/api/order/pay/queryByApp/inner")
-	Rresult<QueryByAppRespDto> payQueryByApp(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<QueryByAppRespDto> payQueryByAppInner(@RequestBody QueryByAppReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 电子账簿查询
