@@ -138,6 +138,7 @@ public interface ChydanNewCoreFeign {
 
 	/**
 	 * 根据合作方编号或者授权码编号获取合作方信息
+	 * 两个参数不能同时为空
 	 * @param partnerId
 	 * @return
 	 */
