@@ -1,4 +1,4 @@
-package com.kuye.chydan.service.core.dto.account;
+package com.kuye.chydan.service.order.dto.resp.account;
 
 import com.alibaba.fastjson.JSONArray;
 import io.swagger.annotations.ApiModel;

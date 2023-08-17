@@ -10,7 +10,7 @@ import com.kuye.chydan.service.core.dto.card.OrganCardBatchQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryRespDto;
 import com.kuye.chydan.service.core.dto.card.StoreIdDto;
-import com.kuye.chydan.service.core.dto.funder.FunderAllDto;
+//import com.kuye.chydan.service.core.dto.funder.FunderAllDto;
 import com.kuye.chydan.service.core.dto.req.*;
 import com.kuye.chydan.service.core.dto.resp.*;
 import io.swagger.annotations.ApiOperation;
@@ -242,13 +242,13 @@ public interface ChydanCoreFeign {
 	@PostMapping("/core/seal/customerSeal/update")
 	R updateCustomerEseal(@RequestBody CustEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
-	 * 更新用户签章信息
-	 *
-	 * @return
-	 */
-	@PostMapping("/core/funder/acct/query")
-	AcctInfoRespDto queryFunderAcct(@RequestBody QueryFunderReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+//	/**
+//	 * 更新用户签章信息
+//	 *
+//	 * @return
+//	 */
+//	@PostMapping("/core/funder/acct/query")
+//	AcctInfoRespDto queryFunderAcct(@RequestBody QueryFunderReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	/**
@@ -325,13 +325,13 @@ public interface ChydanCoreFeign {
 	Rresult removeStoreContentLibrary(@RequestBody StoreIdDto reqDto);
 
 
-	/**
-	 * 查询资方list
-	 * @param from
-	 * @return
-	 */
-	@GetMapping(value = "/core/funder/query/list")
-	Rresult<List<FunderAllDto>> queryFunderList(@RequestHeader(SecurityConstants.FROM) String from );
+//	/**
+//	 * 查询资方list
+//	 * @param from
+//	 * @return
+//	 */
+//	@GetMapping(value = "/core/funder/query/list")
+//	Rresult<List<FunderAllDto>> queryFunderList(@RequestHeader(SecurityConstants.FROM) String from );
 
 	//批量查询门店信息
 	@PostMapping(value = "/coreInnerInvoke/get/storeList/batch")

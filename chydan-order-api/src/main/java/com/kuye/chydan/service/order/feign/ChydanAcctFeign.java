@@ -191,8 +191,8 @@ public interface ChydanAcctFeign {
      * @param from
      * @return
      */
-    @PostMapping("/api/account/pageAccts")
-    SingleResponse<Page<AcctInfoMainDto>> pageAccts(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
+//    @PostMapping("/api/account/pageAccts")
+//    SingleResponse<Page<AcctInfoMainDto>> pageAccts(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
     /**
      * 电子账簿创建
