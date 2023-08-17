@@ -8,6 +8,8 @@ import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
+import com.kuye.chydan.service.core.dto.partner.PartnerQueryReq;
+import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
 import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
 import com.kuye.chydan.service.core.dto.resp.CoreCustomerInfoResp;
@@ -126,6 +128,20 @@ public interface ChydanNewCoreFeign {
 	@PostMapping(value = "/newcore/customer/getCust/custInfo")
 	Rresult<CustQueryRespDto> getCustInfo(@RequestBody CustInfoQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 获取合作方信息
+	 * @param partnerQueryReq
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/partner/getList")
+	Rresult<List<PartnerQueryResp>> getPartnerList(@RequestBody PartnerQueryReq partnerQueryReq, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 根据合作方编号或者授权码编号获取合作方信息
+	 * @param partnerId
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/partner/getInfo")
+	Rresult<PartnerQueryResp> getPartnerInfo(@RequestParam("partnerId")String partnerId , @RequestParam("authCode")String authCode, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
