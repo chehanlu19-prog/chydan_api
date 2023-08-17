@@ -1,11 +1,11 @@
 package com.kuye.chydan.service.core.api.feign;
 
 
-import com.kuye.chydan.common.core.constant.R;
-import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.ApiRespContentDto;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.common.core.util.R;
+import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.card.OrganCardBatchQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryReqDto;
 import com.kuye.chydan.service.core.dto.card.OrganCardQueryRespDto;
@@ -319,7 +319,7 @@ public interface ChydanCoreFeign {
 
 	//查询机构卡片信息
 	@PostMapping(value = "/coreorganinfo/get/card/info")
-	Rresult<OrganCardQueryRespDto> getOrganCard(@RequestBody OrganCardQueryReqDto reqDto);
+	Rresult<OrganCardQueryRespDto> getOrganCard(@RequestBody OrganCardQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/corestoreinfo/remove/store/contentLibrary")
 	Rresult removeStoreContentLibrary(@RequestBody StoreIdDto reqDto);

@@ -14,18 +14,15 @@
 
 	<dependencies>
 		<!--feign 依赖-->
-        <dependency>
-            <groupId>com.kuye</groupId>
-            <artifactId>chydan-api-common</artifactId>
-        </dependency>
 		<dependency>
 			<groupId>com.kuye</groupId>
-			<artifactId>chydan-api-common</artifactId>
+			<artifactId>chydan-common-core</artifactId>
 		</dependency>
-
+		<!--mybatis plus extension,包含了mybatis plus core-->
+		<!--feign 工具类-->
 		<dependency>
-			<groupId>javax.servlet</groupId>
-			<artifactId>javax.servlet-api</artifactId>
+			<groupId>com.kuye</groupId>
+			<artifactId>chydan-common-feign</artifactId>
 		</dependency>
 
     </dependencies>

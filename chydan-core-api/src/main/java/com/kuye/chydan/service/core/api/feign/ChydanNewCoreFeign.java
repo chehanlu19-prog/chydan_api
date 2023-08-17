@@ -1,9 +1,10 @@
 package com.kuye.chydan.service.core.api.feign;
 
-import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
 import com.kuye.chydan.service.core.dto.card.*;
+import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
@@ -31,7 +32,7 @@ import java.util.List;
 public interface ChydanNewCoreFeign {
 
     @PostMapping(value = "/newcore/customer/wxmini/login")
-    Rresult<ChydanUserResp> wxLogin(@RequestBody WechatLoginDto wechatLoginDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<ChydanUserResp> wxLogin(@RequestBody WechatLoginDto wechatLoginDto, @RequestHeader(SecurityConstants.FROM) String from);
 
     @PostMapping(value = "/newcore/customer/wxmini/register")
     Rresult<ChydanUserResp> wxRegister(@RequestBody WechatRegisterDto wechatRegisterDto);
@@ -107,6 +108,24 @@ public interface ChydanNewCoreFeign {
 	 */
 	@PostMapping(value = "/newcore/customer/getNewCust")
 	Rresult<CustQueryRespDto> getNewCust(@RequestBody CustQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 更新用户签章信息
+	 *
+	 * @return
+	 */
+	@PostMapping("/newcore/customerSeal/update")
+	Rresult updateCustomerEseal(@RequestBody CustEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 获取客户信息:根据客户手机号，客户名称，客户编号查询
+	 * @param custQueryReqDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/customer/getCust/custInfo")
+	Rresult<CustQueryRespDto> getCustInfo(@RequestBody CustInfoQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
 
 
 }

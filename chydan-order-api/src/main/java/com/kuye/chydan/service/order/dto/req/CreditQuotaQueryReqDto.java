@@ -2,7 +2,7 @@ package com.kuye.chydan.service.order.dto.req;
 
 import com.kuye.chydan.common.core.annotation.NotNull;
 import com.kuye.chydan.common.core.dto.v2.Validate;
-import com.kuye.chydan.api.common.util.ParamValidateUtils;
+import com.kuye.chydan.common.core.util.ParamValidateUtils;
 import com.kuye.chydan.service.order.dto.req.orderbizinfo.DevcInfo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;

@@ -1,6 +1,6 @@
 package com.kuye.chydan.service.order.dto.account;
 
-import com.kuye.chydan.common.core.constant.Page;
+import com.kuye.chydan.common.core.dto.Page;
 import lombok.Data;
 
 /**

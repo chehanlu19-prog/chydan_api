@@ -15,7 +15,13 @@
 	<dependencies>
 		<dependency>
 			<groupId>com.kuye</groupId>
-			<artifactId>chydan-api-common</artifactId>
+			<artifactId>chydan-common-core</artifactId>
+		</dependency>
+		<!--mybatis plus extension,包含了mybatis plus core-->
+		<!--feign 工具类-->
+		<dependency>
+			<groupId>com.kuye</groupId>
+			<artifactId>chydan-common-feign</artifactId>
 		</dependency>
 	</dependencies>
 </project>

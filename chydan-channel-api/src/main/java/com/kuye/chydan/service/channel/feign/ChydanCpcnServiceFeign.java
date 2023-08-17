@@ -1,8 +1,8 @@
 package com.kuye.chydan.service.channel.feign;
 
 
-import com.kuye.chydan.common.core.constant.R;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.service.channel.dto.request.*;
 import com.kuye.chydan.service.channel.dto.response.*;
 import org.springframework.cloud.openfeign.FeignClient;

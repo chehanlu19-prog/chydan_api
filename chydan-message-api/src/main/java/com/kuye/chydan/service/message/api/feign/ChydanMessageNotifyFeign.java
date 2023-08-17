@@ -1,8 +1,8 @@
 package com.kuye.chydan.service.message.api.feign;
 
-import com.kuye.chydan.common.core.constant.Rresult;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.message.dto.AsyncReqDto;
 import com.kuye.chydan.service.message.dto.MessageSendNotifyRequestDto;
 import org.springframework.cloud.openfeign.FeignClient;

@@ -2,7 +2,7 @@ package com.kuye.chydan.service.market.dto.req.customer;
 
 import com.kuye.chydan.common.core.annotation.NotNull;
 import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
-import com.kuye.chydan.api.common.util.ParamValidateUtils;
+import com.kuye.chydan.common.core.util.ParamValidateUtils;
 import lombok.Data;
 
 /**
