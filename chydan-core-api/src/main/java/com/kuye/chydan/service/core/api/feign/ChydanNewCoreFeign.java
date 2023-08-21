@@ -146,8 +146,8 @@ public interface ChydanNewCoreFeign {
 	 * @param partnerId
 	 * @return
 	 */
-	@PostMapping(value = "/newcore/partner/get")
-	Rresult<PartnerQueryResp> queryPartnerById(@RequestParam("partnerId")String partnerId , @RequestParam("authCode")String authCode, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping(value = "/newcore/partner/getInfo")
+	Rresult<PartnerQueryResp> queryPartnerInfo(@RequestParam("partnerId")String partnerId , @RequestParam("authCode")String authCode, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 获取平台信息
