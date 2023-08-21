@@ -18,15 +18,17 @@ import lombok.NoArgsConstructor;
 @ApiModel(value = "机构名称查询")
 public class OrganInfoQueryDto {
 
-    /**
-     * 机构类型
-     */
+	/**
+	 * 机构类型
+	 */
 
-    private String type;
+	private String type;
 
-    private String organId;
+	private String organId;
 
-    public static OrganInfoQueryDto build(String type, String organId) {
-		return new OrganInfoQueryDto(type, organId);
-    }
+	private String partnerId;
+
+	public static OrganInfoQueryDto build(String type, String organId, String partnerId) {
+		return new OrganInfoQueryDto(type, organId, partnerId);
+	}
 }

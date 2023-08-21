@@ -3,15 +3,19 @@ package com.kuye.chydan.service.core.api.feign;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
-import com.kuye.chydan.service.core.dto.card.*;
+import com.kuye.chydan.service.core.dto.card.CardLibraryBatchReqDto;
+import com.kuye.chydan.service.core.dto.card.CardLibraryBatchRespDto;
+import com.kuye.chydan.service.core.dto.card.CardQueryRespDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
+import com.kuye.chydan.service.core.dto.organ.OrganQueryRespDto;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryReq;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
 import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
+import com.kuye.chydan.service.core.dto.req.OrganInfoQueryDto;
 import com.kuye.chydan.service.core.dto.resp.CoreCustomerInfoResp;
 import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
 import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
@@ -134,7 +138,7 @@ public interface ChydanNewCoreFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/newcore/partner/getList")
-	Rresult<List<PartnerQueryResp>> getPartnerList(@RequestBody PartnerQueryReq partnerQueryReq, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<List<PartnerQueryResp>> queryPartnerList(@RequestBody PartnerQueryReq partnerQueryReq, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 根据合作方编号或者授权码编号获取合作方信息
@@ -142,7 +146,30 @@ public interface ChydanNewCoreFeign {
 	 * @param partnerId
 	 * @return
 	 */
-	@PostMapping(value = "/newcore/partner/getInfo")
-	Rresult<PartnerQueryResp> getPartnerInfo(@RequestParam("partnerId")String partnerId , @RequestParam("authCode")String authCode, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping(value = "/newcore/partner/get")
+	Rresult<PartnerQueryResp> queryPartnerById(@RequestParam("partnerId")String partnerId , @RequestParam("authCode")String authCode, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 获取平台信息
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/organ/plat/get")
+	Rresult<OrganQueryRespDto> getPTDetail(@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 根据机构id查询机构信息
+	 * @param organId
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/organ/queryById")
+	Rresult<OrganQueryRespDto> queryOrganInfoById(@RequestParam("organId") String organId,@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 根据条件查询机构信息
+	 * @param reqDto
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/organ/queryByCondition")
+	Rresult<List<OrganQueryRespDto>> queryOrgansByCondition(@RequestBody OrganInfoQueryDto reqDto);
 }
