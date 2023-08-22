@@ -172,4 +172,14 @@ public interface ChydanNewCoreFeign {
 	 */
 	@PostMapping(value = "/newcore/organ/queryByCondition")
 	Rresult<List<OrganQueryRespDto>> queryOrgansByCondition(@RequestBody OrganInfoQueryDto reqDto);
+
+	/**
+	 * 使用授权码
+	 * @param partnerId
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/partner/useAuthCode")
+	Rresult useAuthCode(@RequestParam("partnerId")String partnerId, @RequestHeader(SecurityConstants.FROM) String from);
+
 }
