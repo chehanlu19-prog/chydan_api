@@ -10,12 +10,13 @@ import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
-import com.kuye.chydan.service.core.dto.organ.OrganQueryRespDto;
+import com.kuye.chydan.service.core.dto.organ.FunderDetailsRespDto;
+import com.kuye.chydan.service.core.dto.organ.MerchantDetailsRespDto;
+import com.kuye.chydan.service.core.dto.organ.PlatDetailsRespDto;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryReq;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
 import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
-import com.kuye.chydan.service.core.dto.req.OrganInfoQueryDto;
 import com.kuye.chydan.service.core.dto.resp.CoreCustomerInfoResp;
 import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
 import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
@@ -154,24 +155,49 @@ public interface ChydanNewCoreFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping(value = "/newcore/organ/plat/get")
-	Rresult<OrganQueryRespDto> getPTDetail(@RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping(value = "/newcore/plat/get")
+	Rresult<PlatDetailsRespDto> getPTDetail(@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
-	 * 根据机构id查询机构信息
-	 * @param organId
+	 * 根据商户id查询商户信息
+	 * @param merchantId
 	 * @return
 	 */
-	@PostMapping(value = "/newcore/organ/queryById")
-	Rresult<OrganQueryRespDto> queryOrganInfoById(@RequestParam("organId") String organId,@RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping(value = "/newcore/merchant/get")
+	Rresult<MerchantDetailsRespDto> getMerchantDetail(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
-	 * 根据条件查询机构信息
-	 * @param reqDto
+	 * 根据合作方编号查询商户信息
+	 * @param partnerId
 	 * @return
 	 */
-	@PostMapping(value = "/newcore/organ/queryByCondition")
-	Rresult<List<OrganQueryRespDto>> queryOrgansByCondition(@RequestBody OrganInfoQueryDto reqDto);
+	@PostMapping(value = "/newcore/merchant/queryByPartnerId")
+	Rresult<List<MerchantDetailsRespDto>> getMerchantList(@RequestParam("partnerId") String partnerId, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 获取商户列表
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/merchant/list")
+	Rresult<List<MerchantDetailsRespDto>> getMerchantList(@RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
+	 * 根据资方id查询资方基本信息
+	 * @param funderId
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/funder/get")
+	Rresult<FunderDetailsRespDto> getFunderDetail(@RequestParam("funderId") String funderId, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 获取资方基本信息列表
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/funder/list")
+	Rresult<List<FunderDetailsRespDto>> getFunderList(@RequestHeader(SecurityConstants.FROM) String from);
+
+
 
 	/**
 	 * 使用授权码

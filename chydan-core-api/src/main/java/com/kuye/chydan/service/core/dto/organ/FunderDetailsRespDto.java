@@ -3,6 +3,7 @@ package com.kuye.chydan.service.core.dto.organ;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -11,36 +12,24 @@ import java.time.LocalDateTime;
  * Date:2023/8/21 9:17
  */
 @Data
-public class OrganQueryRespDto {
+public class FunderDetailsRespDto {
 	/**
-	 * 机构编号
+	 * 资方编号
 	 */
-	@ApiModelProperty(value="机构编号")
-	private String organId;
+	@ApiModelProperty(value="资方编号")
+	private String funderId;
 
 	/**
-	 * 合作方编号
+	 * 资方名称
 	 */
-	@ApiModelProperty(value="合作方编号")
-	private String partnerId;
-
-	/**
-	 * 机构类型
-	 */
-	@ApiModelProperty(value="机构类型")
-	private String organType;
+	@ApiModelProperty(value="资方名称")
+	private String funderName;
 
 	/**
 	 * 企业类型
 	 */
 	@ApiModelProperty(value="企业类型")
 	private String entType;
-
-	/**
-	 * 机构名称
-	 */
-	@ApiModelProperty(value="机构名称")
-	private String organName;
 
 	/**
 	 * 统一社会信用代码
@@ -73,10 +62,28 @@ public class OrganQueryRespDto {
 	private String acctStatus;
 
 	/**
-	 * 微信商户号
+	 * 保证金比例
 	 */
-	@ApiModelProperty(value="微信商户号")
-	private String wxMerchantId;
+	@ApiModelProperty(value="保证金比例")
+	private BigDecimal depositRatio;
+
+	/**
+	 * 可用金额预警
+	 */
+	@ApiModelProperty(value="可用金额预警")
+	private BigDecimal minUsableAmt;
+
+	/**
+	 * 资金充足率
+	 */
+	@ApiModelProperty(value="资金充足率")
+	private BigDecimal fundAdequateRatio;
+
+	/**
+	 * 拓展信息
+	 */
+	@ApiModelProperty(value="拓展信息")
+	private Object expandInfo;
 
 	/**
 	 * 删除标记
