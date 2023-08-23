@@ -17,13 +17,13 @@ public class PlatDetailsRespDto {
 	 * 资方编号
 	 */
 	@ApiModelProperty(value="资方编号")
-	private String funderId;
+	private String platId;
 
 	/**
 	 * 资方名称
 	 */
 	@ApiModelProperty(value="资方名称")
-	private String funderName;
+	private String platName;
 
 	/**
 	 * 企业类型
