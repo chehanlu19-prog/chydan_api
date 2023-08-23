@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
 import com.kuye.chydan.service.core.dto.card.CardLibraryBatchReqDto;
@@ -207,5 +208,10 @@ public interface ChydanNewCoreFeign {
 	 */
 	@PostMapping(value = "/newcore/partner/useAuthCode")
 	Rresult useAuthCode(@RequestParam("partnerId")String partnerId, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	@PostMapping(value = "/core/organ/key/conf/getOne")
+	R<String> findOneKeyConf(@RequestParam("organType") String organType, @RequestParam("organId") String organId,
+							 @RequestParam("signType") String signType, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
