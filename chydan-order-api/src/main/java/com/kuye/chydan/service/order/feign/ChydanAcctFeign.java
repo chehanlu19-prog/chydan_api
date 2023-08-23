@@ -220,6 +220,6 @@ public interface ChydanAcctFeign {
      * @return
      */
     @PostMapping("/api/account/listAcctBook")
-    SingleResponse<List<AcctBookInfoResp>> listAcctBook(@RequestBody AcctBooksDto req, @RequestHeader(SecurityConstants.FROM) String from);
+    SingleResponse<Page<AcctBookInfoResp>> listAcctBook(@RequestBody AcctBooksDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
