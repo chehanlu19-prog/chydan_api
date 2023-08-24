@@ -8,6 +8,7 @@ import com.kuye.chydan.service.order.dto.account.QueryAcctInfoReq;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoRespInfo;
 import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.req.account.*;
+import com.kuye.chydan.service.order.dto.resp.account.AcctBookInfoResp;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
@@ -211,5 +212,14 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/findOneAcct")
     SingleResponse<AcctInfoMainDto> findOneAcct(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
+    /**
+     * 查询账户账簿list
+     * @param req
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/listAcctBook")
+    SingleResponse<Page<AcctBookInfoResp>> listAcctBook(@RequestBody AcctBooksDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
