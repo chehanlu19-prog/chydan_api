@@ -29,4 +29,6 @@ public class CardBindConfirmDto {
     private String sMSCode;
     @ApiModelProperty(value = "打款金额 单位：元")
     private String amount;
+    @ApiModelProperty(value = "业务类型：10=绑卡,20=开户")
+    private String businessType;
 }
