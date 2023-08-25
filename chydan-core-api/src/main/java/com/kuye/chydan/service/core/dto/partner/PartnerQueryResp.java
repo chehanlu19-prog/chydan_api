@@ -67,11 +67,11 @@ public class PartnerQueryResp {
 	 * 创建时间
 	 */
 	@ApiModelProperty(value="创建时间")
-	private LocalDateTime createdTime;
+	private String createdTime;
 
 	/**
 	 * 更新时间
 	 */
 	@ApiModelProperty(value="更新时间")
-	private LocalDateTime updatedTime;
+	private String updatedTime;
 }
