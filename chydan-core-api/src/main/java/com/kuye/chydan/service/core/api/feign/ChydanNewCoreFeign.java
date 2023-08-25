@@ -135,12 +135,11 @@ public interface ChydanNewCoreFeign {
 	Rresult<CustQueryRespDto> getCustInfo(@RequestBody CustInfoQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
-	 * 获取合作方信息
-	 * @param partnerQueryReq
+	 * 获取合作方列表信息
 	 * @return
 	 */
 	@PostMapping(value = "/newcore/partner/getList")
-	Rresult<List<PartnerQueryResp>> queryPartnerList(@RequestBody PartnerQueryReq partnerQueryReq, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<List<PartnerQueryResp>> queryPartnerList(@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 根据合作方编号或者授权码编号获取合作方信息
