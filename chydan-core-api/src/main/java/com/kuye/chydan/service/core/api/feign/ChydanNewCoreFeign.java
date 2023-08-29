@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
@@ -16,24 +17,19 @@ import com.kuye.chydan.service.core.dto.organ.MerchantDetailsRespDto;
 import com.kuye.chydan.service.core.dto.organ.PlatDetailsRespDto;
 import com.kuye.chydan.service.core.dto.partner.PartnerAddReq;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
+import com.kuye.chydan.service.core.dto.req.CoreStoreInfoReqDto;
 import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
 import com.kuye.chydan.service.core.dto.req.SignReqDto;
 import com.kuye.chydan.service.core.dto.req.ValidateSignReqDto;
-import com.kuye.chydan.service.core.dto.resp.CoreCustomerInfoResp;
-import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
-import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
-import com.kuye.chydan.service.core.dto.resp.ProvinceResp;
+import com.kuye.chydan.service.core.dto.resp.*;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
 import com.kuye.chydan.service.core.dto.wechat.WechatRegisterDto;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -235,5 +231,13 @@ public interface ChydanNewCoreFeign {
 	 */
 	@PostMapping(value = "/newcore/partner/save")
 	Rresult partnerAdd(@RequestBody PartnerAddReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	//商城新增四次付门店
+	@PostMapping(value = "/newcore/store/mall/add")
+	Rresult mallAddStore(@RequestBody CoreStoreInfoReqDto coreStoreInfoReqDto);
+
+	//根据商户号获取门店列表
+	@GetMapping(value = "/newcore/store/selectDic")
+	Rresult storeSelectDic(@RequestParam("merchantId") String merchantId,@RequestParam("partnerId") String partnerId);
 
 }
