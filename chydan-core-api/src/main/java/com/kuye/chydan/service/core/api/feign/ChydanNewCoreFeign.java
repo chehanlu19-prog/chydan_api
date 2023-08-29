@@ -199,6 +199,14 @@ public interface ChydanNewCoreFeign {
 	Rresult<AcqRouteRespDto> getAcqRouteByMerchantId(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
+	 * 根据统一社会信用代码查询商户信息
+	 * @param uscc
+	 * @return
+	 */
+	@GetMapping(value = "/queryByUscc")
+	Rresult<MerchantDetailsRespDto> queryByUscc(@RequestParam("uscc") String uscc, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
 	 * 使用授权码
 	 * @param partnerId
 	 * @param from
