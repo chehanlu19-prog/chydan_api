@@ -11,10 +11,7 @@ import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
-import com.kuye.chydan.service.core.dto.organ.AcqRouteRespDto;
-import com.kuye.chydan.service.core.dto.organ.FunderDetailsRespDto;
-import com.kuye.chydan.service.core.dto.organ.MerchantDetailsRespDto;
-import com.kuye.chydan.service.core.dto.organ.PlatDetailsRespDto;
+import com.kuye.chydan.service.core.dto.organ.*;
 import com.kuye.chydan.service.core.dto.partner.PartnerAddReq;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
 import com.kuye.chydan.service.core.dto.req.*;
@@ -203,9 +200,6 @@ public interface ChydanNewCoreFeign {
 	@PostMapping(value = "/newcore/acq/route/get")
 	Rresult<AcqRouteRespDto> getAcqRouteByMerchantId(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
 
-
-
-
 	/**
 	 * 使用授权码
 	 * @param partnerId
@@ -245,5 +239,10 @@ public interface ChydanNewCoreFeign {
 	//根据商户号获取门店列表
 	@GetMapping(value = "/newcore/store/selectDic")
 	Rresult storeSelectDic(@RequestParam("merchantId") String merchantId,@RequestParam("partnerId") String partnerId);
+
+	//根据商户号及门店编号查询门店详情
+	@GetMapping(value = "/newcore/store/query/detail")
+	Rresult<StoreDetailsRespDto> storeQueryDetail(@RequestParam("merchantId") String merchantId, @RequestParam("storeId") String storeId);
+
 
 }
