@@ -14,6 +14,7 @@ import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
 import com.kuye.chydan.service.core.dto.organ.FunderDetailsRespDto;
 import com.kuye.chydan.service.core.dto.organ.MerchantDetailsRespDto;
 import com.kuye.chydan.service.core.dto.organ.PlatDetailsRespDto;
+import com.kuye.chydan.service.core.dto.partner.PartnerAddReq;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
 import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
@@ -150,6 +151,9 @@ public interface ChydanNewCoreFeign {
 	 */
 	@PostMapping(value = "/newcore/partner/get")
 	Rresult<PartnerQueryResp> getPartnerDetail(@RequestParam("partnerId")String partnerId , @RequestParam("authCode")String authCode, @RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping(value = "/newcore/partner/getInfo")
+	Rresult<PartnerQueryResp> queryPartnerInfo(@RequestParam("partnerId")String partnerId , @RequestParam("authCode")String authCode,
+											   @RequestParam("partnerName")String partnerName,@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 获取平台信息
@@ -222,5 +226,14 @@ public interface ChydanNewCoreFeign {
 	//验签接口
 	@PostMapping(value = "/core/organ/key/conf/validate/sign")
 	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 新增合作方
+	 * @param req PartnerAddReq
+	 * @param from
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/partner/save")
+	Rresult partnerAdd(@RequestBody PartnerAddReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
