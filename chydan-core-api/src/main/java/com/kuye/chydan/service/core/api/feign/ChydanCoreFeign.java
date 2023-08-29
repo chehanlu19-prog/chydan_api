@@ -33,8 +33,10 @@ public interface ChydanCoreFeign {
 
 */
 
+/*
 	@PostMapping(value = "/coreInnerInvoke/queryCustNameById")
 	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 /*
 	@PostMapping(value = "/coreInnerInvoke/queryOrgNameById")
@@ -66,19 +68,23 @@ public interface ChydanCoreFeign {
 	 * @param reqDto
 	 * @return
 	 */
+/*
 	@PostMapping(value = "/coreInnerInvoke/queryCustomerInfByCondition")
 	R<CoreCustomerInfReqDto> queryCustomerInfByCondition(@RequestBody CoreCustomerInfReqDto reqDto);
 
 	@PostMapping(value = "/coreInnerInvoke/queryCustomerInfByCondition")
 	R<CoreCustomerInfReqDto> queryCustomerInfByConditionAddFromIn(@RequestBody CoreCustomerInfReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 	/**
 	 * 根据静态码查询门店信息
 	 * @param reqDto
 	 * @return
 	 */
+/*
 	@PostMapping(value = "/coreInnerInvoke/queryStoreByCode")
 	Rresult<CoreStoreResultDto> queryStoreByCode(@RequestBody CodeStoreDto reqDto);
+*/
 
 	@PostMapping(value = "/coreInnerInvoke/pay/meth/inner")
 	R<PayMethResultDto> queryPayMethodsInner(@RequestBody PayMethQueryDto apiReqDto);
@@ -122,8 +128,10 @@ public interface ChydanCoreFeign {
 	/**
 	 * 更新客户信息表
 	 */
+/*
 	@PostMapping(value = "/core/customer/update")
 	R updateCustomerInfo(@RequestBody CoreCustomerInfReqDto customerInf, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 	/**
 	 * 修改手机号-1108
@@ -140,9 +148,9 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/coreorganexpandinfo/getOrganExpandParamByName")
 	R<CoreOrganExpandInfoDto> getOrganExpandParamByName(@RequestBody OrganExpendInfoQueryDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	@PostMapping(value = "/core/customer/login")
+	/*@PostMapping(value = "/core/customer/login")
 	R customerLogin(@RequestBody CustomerLoginDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
+*/
 	/**
 	 * 查询企业签章信息
 	 *
@@ -172,8 +180,10 @@ public interface ChydanCoreFeign {
 	 *
 	 * @return
 	 */
+/*
 	@PostMapping("/core/user/quota/query")
 	SingleResponse<CreditQuotaQueryRespDto> userCreditQuotaQuery(@RequestBody CreditQuotaQueryReqDto req);
+*/
 
 	/**
 	 * 生成个人签章
@@ -231,8 +241,8 @@ public interface ChydanCoreFeign {
 	 * @return
 	 */
 	//credit模块IntoManager引入了该方法，但是并未真正使用，而且该方法没有对应的controller方法，没有真正实现
-	@PostMapping("/sysfileinfo")
-	R filerecordSave(@RequestBody SysFileReqDto sysFile);
+/*	@PostMapping("/sysfileinfo")
+	R filerecordSave(@RequestBody SysFileReqDto sysFile);*/
 
 	/**
 	 * 查询支付方式名称
@@ -288,8 +298,10 @@ public interface ChydanCoreFeign {
 //	@PostMapping(value = "/coreInnerInvoke/custFirstOrder")
 //	SingleResponse<CustFirstOrderResp> custFirstOrder(@RequestBody CustFirstOrderReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
+/*
 	@PostMapping(value = "/coreInnerInvoke/query/queryStoreById")
 	R<CoreStoreInfoRespDto> queryStoreById(@RequestBody CoreStoreInfoReqDto coreStoreInfo,@RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 	//查询企业信息
 	@GetMapping(value = "/mall/getEnt/byUscc")
@@ -349,7 +361,9 @@ public interface ChydanCoreFeign {
 //	Rresult<List<FunderAllDto>> queryFunderList(@RequestHeader(SecurityConstants.FROM) String from );
 
 	//批量查询门店信息
+/*
 	@PostMapping(value = "/coreInnerInvoke/get/storeList/batch")
 	R<List<CoreStoreInfoRespDto>> getStoreList(@RequestBody List<String> ids, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 }

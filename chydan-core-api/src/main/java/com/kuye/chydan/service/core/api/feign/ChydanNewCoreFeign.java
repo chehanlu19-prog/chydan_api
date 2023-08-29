@@ -13,10 +13,7 @@ import com.kuye.chydan.service.core.dto.organ.*;
 import com.kuye.chydan.service.core.dto.partner.PartnerAddReq;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
 import com.kuye.chydan.service.core.dto.req.*;
-import com.kuye.chydan.service.core.dto.resp.CoreCustomerInfoResp;
-import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
-import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
-import com.kuye.chydan.service.core.dto.resp.ProvinceResp;
+import com.kuye.chydan.service.core.dto.resp.*;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
 import com.kuye.chydan.service.core.dto.wechat.WechatRegisterDto;
@@ -249,9 +246,14 @@ public interface ChydanNewCoreFeign {
 	//根据商户号及门店编号查询门店详情
 	@GetMapping(value = "/newcore/store/query/detail")
 	Rresult<StoreDetailsRespDto> storeQueryDetail(@RequestParam("merchantId") String merchantId, @RequestParam("storeId") String storeId);
+
 	//根据商户号查询门店列表
 	@GetMapping(value = "/newcore/store/query/list")
 	Rresult<List<StoreDetailsRespDto>> getStoreListByMerchantId(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
+
+	//根据门店id查询门店信息
+	@GetMapping(value = "/newcore/store/query/id")
+	Rresult<StoreDetailsRespDto> queryStoreById(@RequestParam("id") String id, @RequestHeader(SecurityConstants.FROM) String from);
 
 	//批量获取机构卡片信息
 	@PostMapping(value = "/newcore/card/batch")
