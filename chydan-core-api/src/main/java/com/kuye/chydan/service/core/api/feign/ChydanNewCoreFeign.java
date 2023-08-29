@@ -196,6 +196,15 @@ public interface ChydanNewCoreFeign {
 	@PostMapping(value = "/newcore/funder/list")
 	Rresult<List<FunderDetailsRespDto>> getFunderList(@RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 根据商户id获取路由信息
+	 * @param merchantId
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/acq/route/get")
+	Rresult<FunderDetailsRespDto> getAcqRouteByMerchantId(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
+
+
 
 
 	/**
