@@ -1,7 +1,6 @@
 package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
-import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
@@ -12,17 +11,17 @@ import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
+import com.kuye.chydan.service.core.dto.organ.AcqRouteRespDto;
 import com.kuye.chydan.service.core.dto.organ.FunderDetailsRespDto;
 import com.kuye.chydan.service.core.dto.organ.MerchantDetailsRespDto;
 import com.kuye.chydan.service.core.dto.organ.PlatDetailsRespDto;
 import com.kuye.chydan.service.core.dto.partner.PartnerAddReq;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
-import com.kuye.chydan.service.core.dto.req.CoreStoreInfoReqDto;
-import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
-import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
-import com.kuye.chydan.service.core.dto.req.SignReqDto;
-import com.kuye.chydan.service.core.dto.req.ValidateSignReqDto;
-import com.kuye.chydan.service.core.dto.resp.*;
+import com.kuye.chydan.service.core.dto.req.*;
+import com.kuye.chydan.service.core.dto.resp.CoreCustomerInfoResp;
+import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
+import com.kuye.chydan.service.core.dto.resp.ProvinceResp;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
 import com.kuye.chydan.service.core.dto.wechat.WechatRegisterDto;
@@ -202,7 +201,7 @@ public interface ChydanNewCoreFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/newcore/acq/route/get")
-	Rresult<FunderDetailsRespDto> getAcqRouteByMerchantId(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<AcqRouteRespDto> getAcqRouteByMerchantId(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 
