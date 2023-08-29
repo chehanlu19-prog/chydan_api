@@ -241,6 +241,9 @@ public interface ChydanNewCoreFeign {
 	//根据商户号及门店编号查询门店详情
 	@GetMapping(value = "/newcore/store/query/detail")
 	Rresult<StoreDetailsRespDto> storeQueryDetail(@RequestParam("merchantId") String merchantId, @RequestParam("storeId") String storeId);
+	//根据商户号查询门店列表
+	@GetMapping(value = "/newcore/store/query/list")
+	Rresult<List<StoreDetailsRespDto>> getStoreListByMerchantId(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
 
 	//批量获取机构卡片信息
 	@PostMapping(value = "/newcore/card/batch")

@@ -93,8 +93,10 @@ public interface ChydanCoreFeign {
 	 * @param from
 	 * @return
 	 */
+/*
 	@PostMapping(value = "/coreInnerInvoke/queryAcqRouteInfo")
 	R<CoreAcqRouteResDto> queryAcqRouteInfo(@RequestBody AcqRuleQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 	/**
 	 * 查询通道信息
