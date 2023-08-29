@@ -27,30 +27,38 @@ import java.util.List;
 @FeignClient(name = "woopay-core-biz", contextId = "chydan-core-1")
 public interface ChydanCoreFeign {
 
+/*
 	@PostMapping(value = "/core/plat/info/get")
 	R getPTDetail(@RequestHeader(SecurityConstants.FROM) String from);
 
+*/
 
 	@PostMapping(value = "/coreInnerInvoke/queryCustNameById")
 	R<CustNameResultDto> queryCustNameById(@RequestBody CustNameQueryDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+/*
 	@PostMapping(value = "/coreInnerInvoke/queryOrgNameById")
 	R queryOrgNameById(@RequestBody OrgNameQueryDto reqDto);
 
 	@PostMapping(value = "/coreInnerInvoke/queryOrgInfoByCondition")
 	R<CoreOrganInfoResDto> queryOrgInfoByCondition(@RequestBody OrganInfoQueryDto reqDto);
+*/
 
+/*
 	@PostMapping(value = "/coreInnerInvoke/queryAcqRouteInfByMerchantId")
 	R<CoreAcqRouteReqDto> queryAcqRouteInfByMerchantId(@RequestBody AcqRuleQueryDto reqDto);
 
 	@PostMapping(value = "/coreInnerInvoke/queryPayMethInfoByConditon")
 	R<List<CorePayMethInfoRes>> queryPayMethodsByCondition(@RequestBody InnerPayMethInfoQueryDto reqDto);
+*/
 
+/*
 	@PostMapping(value = "/core/organ/query/list")
 	R<List<CoreOrganInfoResDto>> queryCoreOrganInfos(@RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/queryOrgInfoListByCondition")
 	R<List<CoreOrganInfoResDto>> queryOrgInfoListByCondition(@RequestHeader(SecurityConstants.FROM) String from, @RequestBody OrganInfoQueryDto reqDto);
+*/
 
 	/**
 	 * 查询客户信息
@@ -104,8 +112,10 @@ public interface ChydanCoreFeign {
 	 * @param
 	 * @return
 	 */
+/*
 	@PostMapping(value = "/coreInnerInvoke/query/organInfo")
 	R<CoreOrganResultDto> queryOrganInfo(@RequestBody CoreOrganQueryDto queryDto, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 	/**
 	 * 更新客户信息表
@@ -228,8 +238,10 @@ public interface ChydanCoreFeign {
 	 * @param
 	 * @return
 	 */
+/*
 	@PostMapping(value = "/core/organ/pay/meth/name")
 	R<String> queryPayMethName(@RequestBody PayMethQueryReqDto reqDto);
+*/
 
 	/**
 	 * 更新用户签章信息
@@ -255,12 +267,14 @@ public interface ChydanCoreFeign {
 	@PostMapping("/coreInnerInvoke/apply/mch")
 	R<List<AppliedMchInfoRespDto>> queryAppliedMchInfo(@RequestBody AppliedMchInfoReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
 
+/*
 	@ApiOperation(value = "内部接口-查询商家下的门店列表信息")
 	@PostMapping(value = "/coreInnerInvoke/query/StoreList")
 	R<List<MchStoreInfo>> queryStoreList(@RequestBody OrganInfoQueryDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
 	@PostMapping(value = "/coreInnerInvoke/get/storeList")
 	R<List<QueryStoreByMerchantRespDto>> storeList(@RequestBody QueryStoreListDto dto, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 //	/**
 //	 * 查询客户是否为新客
@@ -310,6 +324,7 @@ public interface ChydanCoreFeign {
 	@PostMapping(value = "/core/organ/key/conf/validate/sign")
 	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 */
+/*
 	//批量获取机构卡片信息
 	@PostMapping(value = "/coreorganinfo/get/card/batch")
 	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
@@ -317,6 +332,7 @@ public interface ChydanCoreFeign {
 	//查询机构卡片信息
 	@PostMapping(value = "/coreorganinfo/get/card/info")
 	Rresult<OrganCardQueryRespDto> getOrganCard(@RequestBody OrganCardQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 	@PostMapping(value = "/corestoreinfo/remove/store/contentLibrary")
 	Rresult removeStoreContentLibrary(@RequestBody StoreIdDto reqDto);
