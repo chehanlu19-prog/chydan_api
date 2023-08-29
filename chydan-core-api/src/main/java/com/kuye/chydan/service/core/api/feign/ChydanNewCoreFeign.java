@@ -4,9 +4,7 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
-import com.kuye.chydan.service.core.dto.card.CardLibraryBatchReqDto;
-import com.kuye.chydan.service.core.dto.card.CardLibraryBatchRespDto;
-import com.kuye.chydan.service.core.dto.card.CardQueryRespDto;
+import com.kuye.chydan.service.core.dto.card.*;
 import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
@@ -244,5 +242,8 @@ public interface ChydanNewCoreFeign {
 	@GetMapping(value = "/newcore/store/query/detail")
 	Rresult<StoreDetailsRespDto> storeQueryDetail(@RequestParam("merchantId") String merchantId, @RequestParam("storeId") String storeId);
 
+	//批量获取机构卡片信息
+	@PostMapping(value = "/newcore/card/batch")
+	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
