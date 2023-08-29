@@ -14,10 +14,11 @@ import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
 import com.kuye.chydan.service.core.dto.organ.FunderDetailsRespDto;
 import com.kuye.chydan.service.core.dto.organ.MerchantDetailsRespDto;
 import com.kuye.chydan.service.core.dto.organ.PlatDetailsRespDto;
-import com.kuye.chydan.service.core.dto.partner.PartnerQueryReq;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
 import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
 import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
+import com.kuye.chydan.service.core.dto.req.SignReqDto;
+import com.kuye.chydan.service.core.dto.req.ValidateSignReqDto;
 import com.kuye.chydan.service.core.dto.resp.CoreCustomerInfoResp;
 import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
 import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
@@ -212,5 +213,14 @@ public interface ChydanNewCoreFeign {
 	@PostMapping(value = "/core/organ/key/conf/getOne")
 	R<String> findOneKeyConf(@RequestParam("organType") String organType, @RequestParam("organId") String organId,
 							 @RequestParam("signType") String signType, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	//加签接口
+	@PostMapping(value = "/core/organ/key/conf/sign")
+	Rresult<String> apiSign(@RequestBody SignReqDto signReqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	//验签接口
+	@PostMapping(value = "/core/organ/key/conf/validate/sign")
+	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }

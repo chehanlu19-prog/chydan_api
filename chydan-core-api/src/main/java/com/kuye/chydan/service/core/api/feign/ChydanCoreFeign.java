@@ -303,13 +303,13 @@ public interface ChydanCoreFeign {
 	SingleResponse repayRemindPopup(@RequestBody RepayRemindPopupDto repayRemindPopupDto);
 
 	//加签接口
-	@PostMapping(value = "/core/organ/key/conf/sign")
+	/*@PostMapping(value = "/core/organ/key/conf/sign")
 	Rresult<String> apiSign(@RequestBody SignReqDto signReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	//验签接口
 	@PostMapping(value = "/core/organ/key/conf/validate/sign")
 	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
+*/
 	//批量获取机构卡片信息
 	@PostMapping(value = "/coreorganinfo/get/card/batch")
 	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
