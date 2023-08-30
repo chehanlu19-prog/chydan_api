@@ -344,8 +344,8 @@ public interface ChydanCoreFeign {
 	Rresult<OrganCardQueryRespDto> getOrganCard(@RequestBody OrganCardQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 */
 
-	@PostMapping(value = "/corestoreinfo/remove/store/contentLibrary")
-	Rresult removeStoreContentLibrary(@RequestBody StoreIdDto reqDto);
+//	@PostMapping(value = "/corestoreinfo/remove/store/contentLibrary")
+//	Rresult removeStoreContentLibrary(@RequestBody StoreIdDto reqDto);
 
 
 //	/**

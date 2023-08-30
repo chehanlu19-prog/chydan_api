@@ -196,6 +196,15 @@ public interface ChydanNewCoreFeign {
 	Rresult<AcqRouteRespDto> getAcqRouteByMerchantId(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
+	 * 根据通道编号获取通道信息
+	 * @param galleryId
+	 * @return
+	 */
+	@PostMapping(value = "/newcore/acq/gallery/get")
+	Rresult<AcqGalleryRespDto> getGalleryById(@RequestParam("galleryId") String galleryId, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+	/**
 	 * 根据统一社会信用代码查询商户信息
 	 * @param uscc
 	 * @return
@@ -258,5 +267,6 @@ public interface ChydanNewCoreFeign {
 	//批量获取机构卡片信息
 	@PostMapping(value = "/newcore/card/batch")
 	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
 
 }
