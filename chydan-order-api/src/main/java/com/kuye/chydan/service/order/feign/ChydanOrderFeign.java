@@ -27,6 +27,7 @@ import com.kuye.chydan.service.order.dto.req.QueryMchDisReqDto;
 import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
 import com.kuye.chydan.service.order.dto.req.account.BookQueryReqDto;
 import com.kuye.chydan.service.order.dto.req.calc.CalcuFeeReq;
+import com.kuye.chydan.service.order.dto.req.calc.CalcuQueryReq;
 import com.kuye.chydan.service.order.dto.req.contract.DownloadContractReqDto;
 import com.kuye.chydan.service.order.dto.req.contract.QueryContractReqDto;
 import com.kuye.chydan.service.order.dto.req.deposit.CancelNotifyReqDto;
@@ -61,7 +62,7 @@ import com.kuye.chydan.service.order.dto.resp.QueryMchDisRespDto;
 import com.kuye.chydan.service.order.dto.resp.RepayMsgSendRespDto;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
-import com.kuye.chydan.service.order.dto.resp.calc.CalcCostRuleResp;
+import com.kuye.chydan.service.order.dto.resp.calc.CalcCostRuleDto;
 import com.kuye.chydan.service.order.dto.resp.calc.CalcuFeeRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.DownloadContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.QueryContractRespDto;
@@ -487,7 +488,7 @@ public interface ChydanOrderFeign {
 	 * 查询所有计费信息
 	 * @return
 	 */
-	@PostMapping("/calculate/query/all")
-	 Rresult<CalcCostRuleResp> queryAll(@RequestHeader(SecurityConstants.FROM) String from);
+	@PostMapping("/calculate/query/")
+	 Rresult<CalcCostRuleDto> queryCalc(@RequestBody CalcuQueryReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
