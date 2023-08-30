@@ -1,4 +1,4 @@
-package com.kuye.chydan.service.order.dto.req;
+package com.kuye.chydan.service.order.dto.req.calc;
 
 import com.kuye.chydan.common.core.annotation.NotNull;
 import com.kuye.chydan.common.core.constant.enums.CalcFeeType;

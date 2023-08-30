@@ -13,7 +13,6 @@ import com.kuye.chydan.service.order.dto.QueryPendFundDto;
 import com.kuye.chydan.service.order.dto.WaitPayAmountDto;
 import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.common.ResultRespDto;
-import com.kuye.chydan.service.order.dto.req.CalcuFeeReq;
 import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
 import com.kuye.chydan.service.order.dto.req.CustCancelDashboardInfoReq;
 import com.kuye.chydan.service.order.dto.req.CustCleanDashboardInfoReq;
@@ -27,6 +26,7 @@ import com.kuye.chydan.service.order.dto.req.QueryCustWaitRepayMchInfoReq;
 import com.kuye.chydan.service.order.dto.req.QueryMchDisReqDto;
 import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
 import com.kuye.chydan.service.order.dto.req.account.BookQueryReqDto;
+import com.kuye.chydan.service.order.dto.req.calc.CalcuFeeReq;
 import com.kuye.chydan.service.order.dto.req.contract.DownloadContractReqDto;
 import com.kuye.chydan.service.order.dto.req.contract.QueryContractReqDto;
 import com.kuye.chydan.service.order.dto.req.deposit.CancelNotifyReqDto;
@@ -50,7 +50,6 @@ import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.QueryRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
-import com.kuye.chydan.service.order.dto.resp.CalcuFeeRespDto;
 import com.kuye.chydan.service.order.dto.resp.CustCancelDashboardInfoResp;
 import com.kuye.chydan.service.order.dto.resp.CusumDashboardInfoResp;
 import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
@@ -62,6 +61,8 @@ import com.kuye.chydan.service.order.dto.resp.QueryMchDisRespDto;
 import com.kuye.chydan.service.order.dto.resp.RepayMsgSendRespDto;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
+import com.kuye.chydan.service.order.dto.resp.calc.CalcCostRuleResp;
+import com.kuye.chydan.service.order.dto.resp.calc.CalcuFeeRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.DownloadContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.QueryContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.discount.PayDiscountRes;
@@ -481,5 +482,12 @@ public interface ChydanOrderFeign {
 
 	@PostMapping(value = "/calculate/feeBatch")
 	Rresult<List<CalcuFeeRespDto>> calculateFeeBatch(@RequestBody List<CalcuFeeReq> calcuFeeReqs, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 查询所有计费信息
+	 * @return
+	 */
+	@PostMapping("/calculate/query/all")
+	 Rresult<CalcCostRuleResp> queryAll(@RequestHeader(SecurityConstants.FROM) String from);
 
 }
