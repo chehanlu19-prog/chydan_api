@@ -6,16 +6,31 @@ import com.kuye.chydan.common.core.dto.v2.ApiRespContentDto;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.common.core.util.Rresult;
-import com.kuye.chydan.service.core.dto.card.OrganCardBatchQueryReqDto;
-import com.kuye.chydan.service.core.dto.card.OrganCardQueryReqDto;
-import com.kuye.chydan.service.core.dto.card.OrganCardQueryRespDto;
 import com.kuye.chydan.service.core.dto.card.StoreIdDto;
-//import com.kuye.chydan.service.core.dto.funder.FunderAllDto;
-import com.kuye.chydan.service.core.dto.req.*;
-import com.kuye.chydan.service.core.dto.resp.*;
-import io.swagger.annotations.ApiOperation;
+import com.kuye.chydan.service.core.dto.req.AcctEsealEntInfoDto;
+import com.kuye.chydan.service.core.dto.req.AppliedMchInfoReqDto;
+import com.kuye.chydan.service.core.dto.req.CoreStoreInfoReqDto;
+import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
+import com.kuye.chydan.service.core.dto.req.CustomerPhoneUpdDto;
+import com.kuye.chydan.service.core.dto.req.EntEsealQueryReqDto;
+import com.kuye.chydan.service.core.dto.req.OrganExpendInfoQueryDto;
+import com.kuye.chydan.service.core.dto.req.PayMethQueryDto;
+import com.kuye.chydan.service.core.dto.req.RepayRemindPopupDto;
+import com.kuye.chydan.service.core.dto.resp.AppliedMchInfoRespDto;
+import com.kuye.chydan.service.core.dto.resp.CoreAcqGalleryInfoResDto;
+import com.kuye.chydan.service.core.dto.resp.CoreOrganExpandInfoDto;
+import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.EntEsealQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.EnterpriseInfoResp;
+import com.kuye.chydan.service.core.dto.resp.PayMethResultDto;
+import com.kuye.chydan.service.core.dto.resp.ProvinceResp;
+import com.kuye.chydan.service.core.dto.resp.RelateInfoResp;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -78,7 +93,7 @@ public interface ChydanCoreFeign {
 
 	/**
 	 * 根据静态码查询门店信息
-	 * @param reqDto
+	 * @param
 	 * @return
 	 */
 /*
@@ -202,25 +217,6 @@ public interface ChydanCoreFeign {
 	R custEsealDownload(@RequestBody CustEsealQueryReqDto req);
 
 
-	/**
-	 * 计费计算接口
-	 *
-	 * @param calcuFeeReqDto
-	 * @return
-	 */
-	//GalleryOrderManager
-	@PostMapping(value = "/corecalculate/calcfee")
-	R calclateFee(@RequestBody CalcuFeeReqDto calcuFeeReqDto, @RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
-	 * 计费计算接口(批量)
-	 *
-	 * @param reqDtos
-	 * @return
-	 */
-	//GalleryOrderManager
-	@PostMapping(value = "/corecalculate/calcfeeBatch")
-	Rresult<List<CalcuFeeRespDto>> calclateFeeBatch(@RequestBody List<CalcuFeeReqDto> reqDtos, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	/**

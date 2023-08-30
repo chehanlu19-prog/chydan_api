@@ -13,6 +13,7 @@ import com.kuye.chydan.service.order.dto.QueryPendFundDto;
 import com.kuye.chydan.service.order.dto.WaitPayAmountDto;
 import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.common.ResultRespDto;
+import com.kuye.chydan.service.order.dto.req.CalcuFeeReq;
 import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
 import com.kuye.chydan.service.order.dto.req.CustCancelDashboardInfoReq;
 import com.kuye.chydan.service.order.dto.req.CustCleanDashboardInfoReq;
@@ -49,6 +50,7 @@ import com.kuye.chydan.service.order.dto.req.refund.InvokeRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.refund.QueryRefundReqDto;
 import com.kuye.chydan.service.order.dto.req.repay.CreateRepayReq;
 import com.kuye.chydan.service.order.dto.req.repay.QueryRepayResultReq;
+import com.kuye.chydan.service.order.dto.resp.CalcuFeeRespDto;
 import com.kuye.chydan.service.order.dto.resp.CustCancelDashboardInfoResp;
 import com.kuye.chydan.service.order.dto.resp.CusumDashboardInfoResp;
 import com.kuye.chydan.service.order.dto.resp.FirstPayResultQueryRes;
@@ -459,5 +461,25 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping({"/api/order/callOff"})
 	SingleResponse orderCallOff(@RequestBody OrderPayCancelReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 计费计算接口
+	 *
+	 * @param
+	 * @return
+	 */
+
+	@PostMapping(value = "/calculate/fee")
+	 Rresult<String> calculateFee(@RequestBody CalcuFeeReq calcuFeeReq, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 计费计算接口(批量)
+	 *
+	 * @param
+	 * @return
+	 */
+
+	@PostMapping(value = "/calculate/feeBatch")
+	Rresult<List<CalcuFeeRespDto>> calculateFeeBatch(@RequestBody List<CalcuFeeReq> calcuFeeReqs, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
