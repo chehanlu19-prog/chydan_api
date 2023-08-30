@@ -269,4 +269,7 @@ public interface ChydanNewCoreFeign {
 	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
+	//获取所有门店列表信息
+	@GetMapping(value = "/newcore/store/all/list")
+	Rresult<List<StoreDetailsRespDto>> getStoreList(@RequestHeader(SecurityConstants.FROM) String from);
 }
