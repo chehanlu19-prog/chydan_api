@@ -272,8 +272,10 @@ public interface ChydanCoreFeign {
 	 * 查询已签约商户信息
 	 * @return
 	 */
+/*
 	@PostMapping("/coreInnerInvoke/apply/mch")
 	R<List<AppliedMchInfoRespDto>> queryAppliedMchInfo(@RequestBody AppliedMchInfoReqDto reqDto,@RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 /*
 	@ApiOperation(value = "内部接口-查询商家下的门店列表信息")
@@ -299,28 +301,28 @@ public interface ChydanCoreFeign {
 	R<CoreStoreInfoRespDto> queryStoreById(@RequestBody CoreStoreInfoReqDto coreStoreInfo,@RequestHeader(SecurityConstants.FROM) String from);
 */
 
-	//查询企业信息
+/*	//查询企业信息
 	@GetMapping(value = "/mall/getEnt/byUscc")
 	SingleResponse<EnterpriseInfoResp> queryEntInfo(@RequestParam("uscc") String uscc);
 
 	//查询关联商户
 	@GetMapping(value = "/mall/relate/merchant/byUscc")
-	SingleResponse<RelateInfoResp> getRelateMerchant(@RequestParam("uscc") String uscc);
+	SingleResponse<RelateInfoResp> getRelateMerchant(@RequestParam("uscc") String uscc);*/
 
-	//查询关联门店信息
+	/*//查询关联门店信息
 	@GetMapping(value = "/mall/relate/store/byAcct")
 	SingleResponse<List<RelateInfoResp>> getChydanStore(@RequestParam("account") String account);
 
 	//新增四次付门店
 	@PostMapping(value = "/mall/relate/store/add")
-	SingleResponse<RelateInfoResp> addRelateStore(@RequestBody CoreStoreInfoReqDto coreStoreInfoReqDto);
+	SingleResponse<RelateInfoResp> addRelateStore(@RequestBody CoreStoreInfoReqDto coreStoreInfoReqDto);*/
 
 	//根据客户号查询客户身份证号归属地
 	@PostMapping(value = "/core/area/query")
 	SingleResponse<ProvinceResp> getArea(@RequestParam("customerId") String customerId);
-	//查询关联门店信息
+	/*//查询关联门店信息
 	@GetMapping(value = "/mall/relate/store/byAcct")
-	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("account") String account);
+	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("account") String account);*/
 
 	//还款提醒弹窗
 	@PostMapping(value = "/coreusereventlog/repay/remind/popup")
