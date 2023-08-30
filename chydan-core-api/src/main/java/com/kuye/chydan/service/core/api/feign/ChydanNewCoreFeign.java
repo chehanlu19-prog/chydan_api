@@ -200,7 +200,7 @@ public interface ChydanNewCoreFeign {
 	 * @param galleryId
 	 * @return
 	 */
-	@PostMapping(value = "/newcore/acq/gallery/get")
+	@GetMapping(value = "/newcore/acq/gallery/get")
 	Rresult<AcqGalleryRespDto> getGalleryById(@RequestParam("galleryId") String galleryId, @RequestHeader(SecurityConstants.FROM) String from);
 
 
