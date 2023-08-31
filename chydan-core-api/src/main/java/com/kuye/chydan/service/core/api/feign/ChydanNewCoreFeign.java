@@ -1,6 +1,7 @@
 package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
+import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
@@ -272,4 +273,9 @@ public interface ChydanNewCoreFeign {
 	//获取所有门店列表信息
 	@GetMapping(value = "/newcore/store/all/list")
 	Rresult<List<StoreDetailsRespDto>> getStoreList(@RequestHeader(SecurityConstants.FROM) String from);
+
+	@GetMapping(value = "/mall/getEnt/byUscc")
+	SingleResponse<EnterpriseInfoResp> queryEntInfo(@RequestParam("uscc") String uscc);
+
+
 }
