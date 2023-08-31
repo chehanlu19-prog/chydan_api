@@ -101,11 +101,13 @@ public interface ChydanCoreFeign {
 	Rresult<CoreStoreResultDto> queryStoreByCode(@RequestBody CodeStoreDto reqDto);
 */
 
+/*
 	@PostMapping(value = "/coreInnerInvoke/pay/meth/inner")
 	R<PayMethResultDto> queryPayMethodsInner(@RequestBody PayMethQueryDto apiReqDto);
 
 	@PostMapping(value = "/coreInnerInvoke/query/store")
 	R<CoreStoreInfoReqDto> queryStaticStore(@RequestBody CoreStoreInfoReqDto coreStoreInfo, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 	/**
 	 * 查询通道信息
@@ -125,8 +127,10 @@ public interface ChydanCoreFeign {
 	 * @param from
 	 * @return
 	 */
+/*
 	@PostMapping(value = "/core/query/gallery/infos")
 	R<List<CoreAcqGalleryInfoResDto>> queryGalleryInfos(@RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 
 	/**
@@ -151,8 +155,10 @@ public interface ChydanCoreFeign {
 	/**
 	 * 修改手机号-1108
 	 */
+/*
 	@PostMapping(value = "/core/customer/phone/update")
 	R<ApiRespContentDto> customerPhoneUpdate(@RequestBody CustomerPhoneUpdDto customerPhoneUpdDto);
+*/
 
 	/**
 	 * 根据机构id，类型 获取扩展表信息
@@ -160,8 +166,10 @@ public interface ChydanCoreFeign {
 	 * @param dto
 	 * @return
 	 */
+/*
 	@PostMapping(value = "/coreorganexpandinfo/getOrganExpandParamByName")
 	R<CoreOrganExpandInfoDto> getOrganExpandParamByName(@RequestBody OrganExpendInfoQueryDto dto, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 	/*@PostMapping(value = "/core/customer/login")
 	R customerLogin(@RequestBody CustomerLoginDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
@@ -211,16 +219,20 @@ public interface ChydanCoreFeign {
 	 *
 	 * @return
 	 */
+/*
 	@PostMapping("/core/eseal/query")
 	R<CustEsealQueryRespDto> custEsealQuery(@RequestBody CustEsealQueryReqDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
+	*/
+/**
 	 * 下载个人签章
 	 *
 	 * @return
-	 */
+	 *//*
+
 	@PostMapping("/core/eseal/download")
 	R custEsealDownload(@RequestBody CustEsealQueryReqDto req);
+*/
 
 
 
@@ -262,8 +274,10 @@ public interface ChydanCoreFeign {
 	 *
 	 * @return
 	 */
+/*
 	@PostMapping("/core/seal/customerSeal/update")
 	R updateCustomerEseal(@RequestBody CustEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 //	/**
 //	 * 更新用户签章信息
@@ -324,15 +338,17 @@ public interface ChydanCoreFeign {
 	SingleResponse<RelateInfoResp> addRelateStore(@RequestBody CoreStoreInfoReqDto coreStoreInfoReqDto);*/
 
 	//根据客户号查询客户身份证号归属地
-	@PostMapping(value = "/core/area/query")
-	SingleResponse<ProvinceResp> getArea(@RequestParam("customerId") String customerId);
+	/*@PostMapping(value = "/core/area/query")
+	SingleResponse<ProvinceResp> getArea(@RequestParam("customerId") String customerId);*/
 	/*//查询关联门店信息
 	@GetMapping(value = "/mall/relate/store/byAcct")
 	SingleResponse<List<RelateInfoResp>> getRelateStore(@RequestParam("account") String account);*/
 
 	//还款提醒弹窗
+/*
 	@PostMapping(value = "/coreusereventlog/repay/remind/popup")
 	SingleResponse repayRemindPopup(@RequestBody RepayRemindPopupDto repayRemindPopupDto);
+*/
 
 	//加签接口
 	/*@PostMapping(value = "/core/organ/key/conf/sign")
