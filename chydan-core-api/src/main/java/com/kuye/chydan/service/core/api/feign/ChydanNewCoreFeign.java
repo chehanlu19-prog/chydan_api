@@ -278,4 +278,28 @@ public interface ChydanNewCoreFeign {
 	SingleResponse<EnterpriseInfoResp> queryEntInfo(@RequestParam("uscc") String uscc);
 
 
+	/**
+	 * 查询企业签章信息
+	 *
+	 * @return
+	 */
+	@PostMapping("/newcore/esealent/query")
+	Rresult<EntEsealQueryRespDto> entEsealQuery(@RequestBody EntEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 批量更新企业签章信息
+	 *
+	 * @return
+	 */
+	@PostMapping("/newcore/esealent/update/batch")
+	Rresult updateBatch(@RequestBody List<AcctEsealEntInfoDto> list, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 更新企业签章信息
+	 *
+	 * @return
+	 */
+	@PostMapping("/newcore/esealent/update")
+	Rresult updateEntEseal(@RequestBody AcctEsealEntInfoDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
 }

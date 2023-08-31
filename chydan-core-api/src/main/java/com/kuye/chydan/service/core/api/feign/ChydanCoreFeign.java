@@ -171,24 +171,30 @@ public interface ChydanCoreFeign {
 	 *
 	 * @return
 	 */
+/*
 	@PostMapping("/acctesealentinfo/query")
 	R<EntEsealQueryRespDto> entEsealQuery(@RequestBody EntEsealQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
+	*/
+/**
 	 * 批量更新企业签章信息
 	 *
 	 * @return
-	 */
+	 *//*
+
 	@PostMapping("/acctesealentinfo/update/batch")
 	R updateBatch(@RequestBody List<AcctEsealEntInfoDto> list, @RequestHeader(SecurityConstants.FROM) String from);
 
-	/**
+	*/
+/**
 	 * 更新企业签章信息
 	 *
 	 * @return
-	 */
+	 *//*
+
 	@PostMapping("/acctesealentinfo/update")
 	R updateEntEseal(@RequestBody AcctEsealEntInfoDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+*/
 
 	/**
 	 * 用户授信信息查询
