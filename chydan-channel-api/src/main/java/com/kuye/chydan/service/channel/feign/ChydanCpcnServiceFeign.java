@@ -119,7 +119,7 @@ public interface ChydanCpcnServiceFeign {
 	 * @Description: 支付查询
 	 */
 	@PostMapping("/payQuery")
-	R<PayQueryResDto> payQuery(@RequestBody PayQueryDto payQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<PayQueryResDto> payQuery(@RequestBody PayQueryDto payQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: refund
@@ -133,7 +133,7 @@ public interface ChydanCpcnServiceFeign {
 	 * @Description: 退款查询
 	 */
 	@PostMapping("/refundQuery")
-	R<RefundQueryResDto> refundQuery(@RequestBody RefundQueryDto refundQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<RefundQueryResDto> refundQuery(@RequestBody RefundQueryDto refundQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: delayAccount
