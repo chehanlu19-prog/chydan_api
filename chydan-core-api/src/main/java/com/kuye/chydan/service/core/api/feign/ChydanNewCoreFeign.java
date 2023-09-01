@@ -204,6 +204,13 @@ public interface ChydanNewCoreFeign {
 	@GetMapping(value = "/newcore/acq/gallery/get")
 	Rresult<AcqGalleryRespDto> getGalleryById(@RequestParam("galleryId") String galleryId, @RequestHeader(SecurityConstants.FROM) String from);
 
+	/**
+	 * 获取通道信息列表
+	 * @param
+	 * @return
+	 */
+	@GetMapping(value = "/newcore/acq/gallery/query")
+	Rresult<List<AcqGalleryRespDto>> galleryQuery(@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 根据统一社会信用代码查询商户信息
