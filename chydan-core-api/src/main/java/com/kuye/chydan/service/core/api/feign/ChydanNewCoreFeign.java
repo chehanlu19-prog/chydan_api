@@ -2,26 +2,50 @@ package com.kuye.chydan.service.core.api.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
-import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
-import com.kuye.chydan.service.core.dto.card.*;
+import com.kuye.chydan.service.core.dto.card.CardLibraryBatchReqDto;
+import com.kuye.chydan.service.core.dto.card.CardLibraryBatchRespDto;
+import com.kuye.chydan.service.core.dto.card.CardQueryRespDto;
+import com.kuye.chydan.service.core.dto.card.OrganCardBatchQueryReqDto;
+import com.kuye.chydan.service.core.dto.card.OrganCardQueryRespDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.resp.CustQueryRespDto;
-import com.kuye.chydan.service.core.dto.organ.*;
+import com.kuye.chydan.service.core.dto.organ.AcqGalleryRespDto;
+import com.kuye.chydan.service.core.dto.organ.AcqRouteRespDto;
+import com.kuye.chydan.service.core.dto.organ.FunderDetailsRespDto;
+import com.kuye.chydan.service.core.dto.organ.MerchantDetailsRespDto;
+import com.kuye.chydan.service.core.dto.organ.PlatDetailsRespDto;
+import com.kuye.chydan.service.core.dto.organ.StoreDetailsRespDto;
 import com.kuye.chydan.service.core.dto.partner.PartnerAddReq;
 import com.kuye.chydan.service.core.dto.partner.PartnerQueryResp;
-import com.kuye.chydan.service.core.dto.req.*;
-import com.kuye.chydan.service.core.dto.resp.*;
+import com.kuye.chydan.service.core.dto.req.AcctEsealEntInfoDto;
+import com.kuye.chydan.service.core.dto.req.CoreStoreInfoReqDto;
+import com.kuye.chydan.service.core.dto.req.CustEsealQueryReqDto;
+import com.kuye.chydan.service.core.dto.req.CustFirstOrderReq;
+import com.kuye.chydan.service.core.dto.req.EntEsealQueryReqDto;
+import com.kuye.chydan.service.core.dto.req.SignReqDto;
+import com.kuye.chydan.service.core.dto.req.ValidateSignReqDto;
+import com.kuye.chydan.service.core.dto.resp.CoreCustomerInfoResp;
+import com.kuye.chydan.service.core.dto.resp.CoreStoreResultDto;
+import com.kuye.chydan.service.core.dto.resp.CustEsealQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.CustFirstOrderResp;
+import com.kuye.chydan.service.core.dto.resp.EntEsealQueryRespDto;
+import com.kuye.chydan.service.core.dto.resp.EnterpriseInfoResp;
+import com.kuye.chydan.service.core.dto.resp.ProvinceResp;
 import com.kuye.chydan.service.core.dto.wechat.ChydanUserResp;
 import com.kuye.chydan.service.core.dto.wechat.WechatLoginDto;
 import com.kuye.chydan.service.core.dto.wechat.WechatRegisterDto;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -229,10 +253,19 @@ public interface ChydanNewCoreFeign {
 	@PostMapping(value = "/newcore/partner/useAuthCode")
 	Rresult useAuthCode(@RequestParam("partnerId")String partnerId, @RequestHeader(SecurityConstants.FROM) String from);
 
-
+	/**
+	 *获取机构密钥配置信息
+	 * @param organType
+	 * @param organId
+	 * @param signType
+	 * @param from
+	 * @return
+	 */
 	@PostMapping(value = "/core/organ/key/conf/getOne")
-	R<String> findOneKeyConf(@RequestParam("organType") String organType, @RequestParam("organId") String organId,
-							 @RequestParam("signType") String signType, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<String> findOneKeyConf(@RequestParam("organType") String organType,
+								   @RequestParam("organId") String organId,
+								   @RequestParam("signType") String signType,
+							 @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	//加签接口
