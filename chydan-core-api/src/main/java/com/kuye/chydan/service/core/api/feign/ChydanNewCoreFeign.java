@@ -269,14 +269,17 @@ public interface ChydanNewCoreFeign {
 	@PostMapping(value = "/newcore/card/batch")
 	Rresult<OrganCardQueryRespDto> getOrganCardBatch(@RequestBody OrganCardBatchQueryReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-
 	//获取所有门店列表信息
 	@GetMapping(value = "/newcore/store/all/list")
 	Rresult<List<StoreDetailsRespDto>> getStoreList(@RequestHeader(SecurityConstants.FROM) String from);
 
+	//门店收款码信息查询
+	@PostMapping(value = "/staticCode/query")
+	Rresult<CoreStoreResultDto> storeStaticCodeQuery(@RequestParam("codeId") String codeId);
+
+	//根据统一社会信用代码查询企业信息
 	@GetMapping(value = "/mall/getEnt/byUscc")
 	SingleResponse<EnterpriseInfoResp> queryEntInfo(@RequestParam("uscc") String uscc);
-
 
 	/**
 	 * 查询企业签章信息
