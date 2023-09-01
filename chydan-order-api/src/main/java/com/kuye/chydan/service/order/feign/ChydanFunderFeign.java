@@ -29,7 +29,7 @@ public interface ChydanFunderFeign {
      * @param from
      * @return
      */
-    @PostMapping(value = "/acct/funder/withdraw")
+    @PostMapping(value = "/api/acct/funder/withdraw")
     SingleResponse<FunderWithdrawRespDto> funderWithdraw(@RequestBody FunderWithdrawReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
     /**
@@ -38,7 +38,7 @@ public interface ChydanFunderFeign {
      * @param from
      * @return
      */
-    @PostMapping(value = "/acct/funder/recharge")
+    @PostMapping(value = "/api/acct/funder/recharge")
     SingleResponse<FunderRechargeRespContent> recharge(@RequestBody AcctFundRechargeDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
     /**
@@ -47,7 +47,7 @@ public interface ChydanFunderFeign {
      * @param from
      * @return
      */
-    @PostMapping(value = "/acct/funder/query")
+    @PostMapping(value = "/api/acct/funder/query")
     AcctInfoRespDto queryFunderAccount(QueryFunderReqDto dto, @RequestHeader(SecurityConstants.FROM) String from);
 
     /**
@@ -56,18 +56,10 @@ public interface ChydanFunderFeign {
      * @param from
      * @return
      */
-    @PostMapping(value = "/acct/funder/bankacct/query")
+    @PostMapping(value = "/api/acct/funder/bankacct/query")
     SingleResponse<BankAcctListRespDto> queryBankAcct(@RequestBody BankAcctReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
-	@PostMapping("/acct/funder/withdrawandrecharge/query")
+	@PostMapping("/api/acct/funder/withdrawandrecharge/query")
     SingleResponse<OrderLogFundRes> queryFunderWithdrawAndRecharge(@RequestParam("outOrderId") String outOrderId, @RequestHeader(SecurityConstants.FROM) String from);
-
-    /**
-     * 查询资方list
-     * @param from
-     * @return
-     */
-    @GetMapping(value = "/acct/funder/query/list")
-    Rresult<List<FunderAllDto>> queryFunderList(@RequestHeader(SecurityConstants.FROM) String from );
 
 }
