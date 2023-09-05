@@ -3,6 +3,7 @@ package com.kuye.chydan.service.channel.feign;
 
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.R;
+import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.channel.dto.request.*;
 import com.kuye.chydan.service.channel.dto.response.*;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -97,7 +98,7 @@ public interface ChydanCpcnServiceFeign {
 	 * @Description: 交易API
 	 */
 	@PostMapping("/payApi")
-	R<PayApiResDto> payApi(@RequestBody PayApiDto payApiDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<PayApiResDto> payApi(@RequestBody PayApiDto payApiDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: orderColse
@@ -118,21 +119,21 @@ public interface ChydanCpcnServiceFeign {
 	 * @Description: 支付查询
 	 */
 	@PostMapping("/payQuery")
-	R<PayQueryResDto> payQuery(@RequestBody PayQueryDto payQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<PayQueryResDto> payQuery(@RequestBody PayQueryDto payQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: refund
 	 * @Description: 退款
 	 */
 	@PostMapping("/refund")
-	R<RefundResDto> refund(@RequestBody RefundDto refundDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<RefundResDto> refund(@RequestBody RefundDto refundDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: refundQuery
 	 * @Description: 退款查询
 	 */
 	@PostMapping("/refundQuery")
-	R<RefundQueryResDto> refundQuery(@RequestBody RefundQueryDto refundQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<RefundQueryResDto> refundQuery(@RequestBody RefundQueryDto refundQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: delayAccount
