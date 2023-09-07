@@ -153,7 +153,7 @@ public interface ChydanNewCoreFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/newcore/partner/list")
-	Rresult<List<PartnerQueryResp>> getPartnerList(@RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<List<PartnerQueryResp>> getPartnerList(@RequestParam("partnerName")String partnerName,@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 根据合作方编号或者授权码编号获取合作方信息
