@@ -3,6 +3,7 @@ package com.kuye.chydan.service.core.api.feign;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
+import com.kuye.chydan.service.core.dto.MchIntentionCollectReq;
 import com.kuye.chydan.service.core.dto.card.*;
 import com.kuye.chydan.service.core.dto.customer.req.CustInfoQueryReqDto;
 import com.kuye.chydan.service.core.dto.customer.req.CustOperationLogDto;
@@ -126,6 +127,12 @@ public interface ChydanNewCoreFeign {
 	@PostMapping(value = "/newcore/customer/getCust/custInfo")
 	Rresult<CustQueryRespDto> getCustInfo(@RequestBody CustInfoQueryReqDto custQueryReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
+
+	/**
+	 * 商户入驻意向采集
+	 */
+	@PostMapping(value = "/newcore/mch/settle/intention/collect")
+	Rresult mchIntentionCollect(@RequestBody MchIntentionCollectReq req);
 
 
 }
