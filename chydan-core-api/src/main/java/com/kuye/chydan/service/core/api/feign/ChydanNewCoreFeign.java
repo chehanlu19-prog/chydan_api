@@ -261,7 +261,7 @@ public interface ChydanNewCoreFeign {
 	 * @param from
 	 * @return
 	 */
-	@PostMapping(value = "/core/organ/key/conf/getOne")
+	@PostMapping(value = "/newcore/organ/key/conf/getOne")
 	Rresult<String> findOneKeyConf(@RequestParam("organType") String organType,
 								   @RequestParam("organId") String organId,
 								   @RequestParam("signType") String signType,
