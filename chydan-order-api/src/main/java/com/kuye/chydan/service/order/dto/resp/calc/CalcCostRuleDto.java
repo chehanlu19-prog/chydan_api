@@ -89,13 +89,13 @@ public class CalcCostRuleDto {
      * 创建人
      */
     @ApiModelProperty(value="创建人")
-    private String createdUserId;
+    private String createdBy;
 
     /**
      * 变更人
      */
     @ApiModelProperty(value="变更人")
-    private String updatedUserId;
+    private String updatedBy;
 
     /**
      * 创建时间
