@@ -162,7 +162,7 @@ public interface ChydanNewCoreFeign {
 	 * @return
 	 */
 	@PostMapping(value = "/newcore/partner/get")
-	Rresult<PartnerQueryResp> queryPartnerInfo(@RequestParam("partnerId")String partnerId , @RequestParam("authCode")String authCode,
+	Rresult<PartnerQueryResp> queryPartnerInfo(@RequestParam("partnerId")String partnerId ,
 											   @RequestParam("partnerName")String partnerName,@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
@@ -243,15 +243,6 @@ public interface ChydanNewCoreFeign {
 	 */
 	@GetMapping(value = "/queryByUscc")
 	Rresult<MerchantDetailsRespDto> queryByUscc(@RequestParam("uscc") String uscc, @RequestHeader(SecurityConstants.FROM) String from);
-
-	/**
-	 * 使用授权码
-	 * @param partnerId
-	 * @param from
-	 * @return
-	 */
-	@PostMapping(value = "/newcore/partner/useAuthCode")
-	Rresult useAuthCode(@RequestParam("partnerId")String partnerId, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 *获取机构密钥配置信息
