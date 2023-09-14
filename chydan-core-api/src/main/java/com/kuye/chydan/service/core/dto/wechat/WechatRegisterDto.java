@@ -16,4 +16,6 @@ public class WechatRegisterDto {
      */
     @ApiModelProperty(value="第三方openId")
     private String socialOpenId;
+
+    private String sourceType;
 }
