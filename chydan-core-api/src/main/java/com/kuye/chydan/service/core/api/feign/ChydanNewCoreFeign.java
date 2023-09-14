@@ -260,11 +260,11 @@ public interface ChydanNewCoreFeign {
 
 
 	//加签接口
-	@PostMapping(value = "/core/organ/key/conf/sign")
+	@PostMapping(value = "/newcore/organ/key/conf/sign")
 	Rresult<String> apiSign(@RequestBody SignReqDto signReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	//验签接口
-	@PostMapping(value = "/core/organ/key/conf/validate/sign")
+	@PostMapping(value = "/newcore/organ/key/conf/validate/sign")
 	Rresult<String> apiValidateSign(@RequestBody ValidateSignReqDto validateSignReqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
