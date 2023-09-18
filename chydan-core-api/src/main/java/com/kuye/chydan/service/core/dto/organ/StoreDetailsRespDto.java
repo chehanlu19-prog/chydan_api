@@ -119,11 +119,11 @@ public class StoreDetailsRespDto {
 	 * 创建时间
 	 */
 	@ApiModelProperty(value="创建时间")
-	private LocalDateTime createdTime;
+	private String createdTime;
 
 	/**
 	 * 修改时间
 	 */
 	@ApiModelProperty(value="修改时间")
-	private LocalDateTime updatedTime;
+	private String updatedTime;
 }
