@@ -4,6 +4,8 @@ import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.common.core.util.Rresult;
 import com.kuye.chydan.service.core.dto.CustLoginLogDto;
+import com.kuye.chydan.service.core.dto.MchIntentionCollectReq;
+import com.kuye.chydan.service.core.dto.card.*;
 import com.kuye.chydan.service.core.dto.card.CardLibraryBatchReqDto;
 import com.kuye.chydan.service.core.dto.card.CardLibraryBatchRespDto;
 import com.kuye.chydan.service.core.dto.card.CardQueryRespDto;
@@ -303,6 +305,12 @@ public interface ChydanNewCoreFeign {
 	//获取所有门店列表信息
 	@GetMapping(value = "/newcore/store/all/list")
 	Rresult<List<StoreDetailsRespDto>> getStoreList(@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 商户入驻意向采集
+	 */
+	@PostMapping(value = "/newcore/mch/settle/intention/collect")
+	Rresult mchIntentionCollect(@RequestBody MchIntentionCollectReq req);
 
 	//门店收款码信息查询
 	@PostMapping(value = "/staticCode/query")
