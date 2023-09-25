@@ -63,4 +63,9 @@ public class QueryAcctInfoReq {
      * 机构编号
      */
     private List<String> organIds;
+
+    /**
+     * 合作方id
+     */
+    private String partnerId;
 }
