@@ -222,4 +222,13 @@ public interface ChydanAcctFeign {
     @PostMapping("/api/account/listAcctBook")
     SingleResponse<Page<AcctBookInfoResp>> listAcctBook(@RequestBody AcctBooksDto req, @RequestHeader(SecurityConstants.FROM) String from);
 
+
+    /**
+     * 新增绑定账户信息
+     * @param acctInfoMainDto
+     * @return
+     */
+    @PostMapping("/api/account/bankAcctBindInfo")
+    SingleResponse saveBankAcctBind(@RequestBody BankAcctBindInfoDto acctInfoMainDto,@RequestHeader(SecurityConstants.FROM) String from);
+
 }
