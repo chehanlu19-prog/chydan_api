@@ -226,6 +226,7 @@ public interface ChydanAcctFeign {
     /**
      * 新增绑定账户信息
      * @param acctInfoMainDto
+     * @param from
      * @return
      */
     @PostMapping("/api/account/bankAcctBindInfo")
