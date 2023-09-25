@@ -3,6 +3,7 @@ package com.kuye.chydan.service.order.feign;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.Page;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.account.CollectionPo;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoReq;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoRespInfo;
@@ -230,6 +231,6 @@ public interface ChydanAcctFeign {
      * @return
      */
     @PostMapping("/api/account/bankAcctBindInfo")
-    SingleResponse saveBankAcctBind(@RequestBody BankAcctBindInfoDto acctInfoMainDto,@RequestHeader(SecurityConstants.FROM) String from);
+    SingleResponse saveBankAcctBind(@RequestBody BankAcctBindInfoDto acctInfoMainDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
