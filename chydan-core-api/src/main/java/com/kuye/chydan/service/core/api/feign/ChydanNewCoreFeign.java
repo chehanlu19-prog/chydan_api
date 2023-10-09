@@ -243,7 +243,7 @@ public interface ChydanNewCoreFeign {
 	 * @param uscc
 	 * @return
 	 */
-	@GetMapping(value = "/queryByUscc")
+	@GetMapping(value = "/newcore/merchant/queryByUscc")
 	Rresult<MerchantDetailsRespDto> queryByUscc(@RequestParam("uscc") String uscc, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
@@ -313,7 +313,7 @@ public interface ChydanNewCoreFeign {
 	Rresult mchIntentionCollect(@RequestBody MchIntentionCollectReq req);
 
 	//门店收款码信息查询
-	@PostMapping(value = "/staticCode/query")
+	@PostMapping(value = "/newcore/store/staticCode/query")
 	Rresult<CoreStoreResultDto> storeStaticCodeQuery(@RequestParam("codeId") String codeId);
 
 	//根据统一社会信用代码查询企业信息
