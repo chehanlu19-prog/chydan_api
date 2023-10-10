@@ -104,8 +104,8 @@ public class AcctRechargeReqContent {
      * 账户类型：11=个人账户 12=企业账户
      */
     @NotNull
-    @RangeValues({"11", "12"})
-    @ApiModelProperty(value = "账户类型：11=个人账户 12=企业账户")
+    @RangeValues({"11", "12","13"})
+    @ApiModelProperty(value = "账户类型：11=个人账户 12=企业账户 ENTERPRISE 13=个体工商户 INDIVIDUAL")
     private String bankAccountType;
 
     @ApiModelProperty(value = "备注")
