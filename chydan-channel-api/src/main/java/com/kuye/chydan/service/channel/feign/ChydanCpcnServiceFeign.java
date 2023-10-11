@@ -28,35 +28,35 @@ public interface ChydanCpcnServiceFeign {
 	 * @Description: 影印件采集接口
 	 */
 	@PostMapping("/photoCopyCollect")
-	R<PhotoCopyCollectResDto> photoCopyCollect(@RequestBody PhotoCopyCollectDto copyCollectDto);
+	Rresult<PhotoCopyCollectResDto> photoCopyCollect(@RequestBody PhotoCopyCollectDto copyCollectDto);
 
 	/**
 	 * @Method: cardBind
 	 * @Description: 绑卡接口
 	 */
 	@PostMapping("/cardBind")
-	R<CardBindResDto> cardBind(@RequestBody CardBindDto cardBindDto);
+	Rresult<CardBindResDto> cardBind(@RequestBody CardBindDto cardBindDto);
 
 	/**
 	 * @Method: cardBindConfirm
 	 * @Description: 绑卡确认接口
 	 */
 	@PostMapping("/cardBindConfirm")
-	R<CardBindConfirmResDto> cardBindConfirm(@RequestBody CardBindConfirmDto cardBindConfirmDto);
+	Rresult<CardBindConfirmResDto> cardBindConfirm(@RequestBody CardBindConfirmDto cardBindConfirmDto);
 
 	/**
 	 * @Method: openAccount
 	 * @Description: 开户接口
 	 */
 	@PostMapping("/openAccount")
-	R<OpenAccountResDto> openAccount(@RequestBody OpenAccountDto openAccountDto);
+	Rresult<OpenAccountResDto> openAccount(@RequestBody OpenAccountDto openAccountDto);
 
 	/**
 	 * @Method: accountOrCardQuery
 	 * @Description: 开户/绑卡查询
 	 */
 	@PostMapping("/accountOrCardQuery")
-	R<AccountOrCardQueryResDto> accountOrCardQuery(@RequestBody AccountOrCardQueryDto accountOrCardQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<AccountOrCardQueryResDto> accountOrCardQuery(@RequestBody AccountOrCardQueryDto accountOrCardQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: accountOrCardQuery
@@ -168,28 +168,28 @@ public interface ChydanCpcnServiceFeign {
 	 * @Description: 用户签约申请
 	 */
 	@PostMapping("/signApply")
-	R<SignApplyResDto> signApply(@RequestBody SignApplyDto signApplyDto);
+	Rresult<SignApplyResDto> signApply(@RequestBody SignApplyDto signApplyDto);
 
 	/**
 	 * @Method: signStatusQuery
 	 * @Description: 用户签约状态查询
 	 */
 	@PostMapping("/signStatusQuery")
-	R<SignStatusQueryResSto> signStatusQuery(@RequestBody SignStatusQuerySto signStatusQuerySto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<SignStatusQueryResSto> signStatusQuery(@RequestBody SignStatusQuerySto signStatusQuerySto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: merchantIntoPiece
 	 * @Description: 商户进件
 	 */
 	@PostMapping("/merchantIntoPiece")
-	R<MerchantIntoPieceResDto> merchantIntoPiece(@RequestBody MerchantIntoPieceDto merchantIntoPieceDto);
+	Rresult<MerchantIntoPieceResDto> merchantIntoPiece(@RequestBody MerchantIntoPieceDto merchantIntoPieceDto);
 
 	/**
 	 * @Method: merchantIntoPieceQuery
 	 * @Description: 商户进件状态查询
 	 */
 	@PostMapping("/merchantIntoPieceQuery")
-	R<MerchantIntoPieceQueryResDto> merchantIntoPieceQuery(@RequestBody MerchantIntoPieceQueryDto merchantIntoPieceQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
+	Rresult<MerchantIntoPieceQueryResDto> merchantIntoPieceQuery(@RequestBody MerchantIntoPieceQueryDto merchantIntoPieceQueryDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * @Method: cardBinQuery
