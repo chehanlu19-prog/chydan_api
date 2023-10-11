@@ -154,7 +154,7 @@ public interface ChydanCpcnServiceFeign {
 	 * @Description: 用户交易权限查询
 	 */
 	@PostMapping("/userTradePermQuery")
-	R<UserTradePermQueryResDto> userTradePermQuery(@RequestBody UserTradePermQueryDto userTradePermQueryDto);
+	Rresult<UserTradePermQueryResDto> userTradePermQuery(@RequestBody UserTradePermQueryDto userTradePermQueryDto);
 
 	/**
 	 * @Method: statementDownload
