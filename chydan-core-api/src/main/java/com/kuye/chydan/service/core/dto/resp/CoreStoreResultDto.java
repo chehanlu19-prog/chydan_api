@@ -66,7 +66,7 @@ public class CoreStoreResultDto  {
 	 * 卡片信息
 	 */
 	@ApiModelProperty(value="卡片信息")
-	private CardDto CardDto;
+	private CardDto cardDto;
 
 
 
