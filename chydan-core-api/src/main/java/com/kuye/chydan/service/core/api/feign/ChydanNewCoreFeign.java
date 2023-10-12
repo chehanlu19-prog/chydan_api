@@ -219,7 +219,7 @@ public interface ChydanNewCoreFeign {
 	 * @param merchantId
 	 * @return
 	 */
-	@PostMapping(value = "/newcore/acq/route/get")
+	@GetMapping(value = "/newcore/acq/route/get")
 	Rresult<AcqRouteRespDto> getAcqRouteByMerchantId(@RequestParam("merchantId") String merchantId, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
