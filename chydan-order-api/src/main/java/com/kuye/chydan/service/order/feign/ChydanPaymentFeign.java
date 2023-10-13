@@ -17,31 +17,31 @@ import org.springframework.web.bind.annotation.RequestBody;
 public interface ChydanPaymentFeign {
 
 	/**
-	 * 首款微信支付
+	 * 首款支付
 	 *
 	 * @param reqDto
 	 * @return
 	 */
-	@PostMapping("/api/payment/firstpay/wx")
-	SingleResponse<JSONObject> firstPayWX(@RequestBody PaymentInfo reqDto);
+	@PostMapping("/api/payment/firstpay")
+	SingleResponse<String> firstPay(@RequestBody PaymentInfo reqDto);
 
 	/**
-	 * 全款微信支付
+	 * 全款支付
 	 *
 	 * @param reqDto
 	 * @return
 	 */
-	@PostMapping("/api/payment/fullpay/wx")
-	SingleResponse<JSONObject> fullPayWX(@RequestBody PaymentInfo reqDto);
+	@PostMapping("/api/payment/fullpay")
+	SingleResponse<String> fullPay(@RequestBody PaymentInfo reqDto);
 
 
 	/**
-	 * 还款微信支付
+	 * 还款支付
 	 *
 	 * @param reqDto
 	 * @return
 	 */
-	@PostMapping("/api/payment/repayment/wx")
-	SingleResponse<JSONObject> repaymentWX(@RequestBody PaymentInfo reqDto);
+	@PostMapping("/api/payment/repayment")
+	SingleResponse<String> repayment(@RequestBody PaymentInfo reqDto);
 
 }
