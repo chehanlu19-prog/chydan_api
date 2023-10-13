@@ -407,7 +407,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping("/api/order/mall/pay")
-	SingleResponse<JSONObject> createOrderByMall(@RequestBody CreateOrderByMallReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<String> createOrderByMall(@RequestBody CreateOrderByMallReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	/**
