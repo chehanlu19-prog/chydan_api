@@ -39,7 +39,6 @@ public class BankAcctBindReqDto implements Validate {
     /**
      * 所属源类型：M-商户 P-平台 F-资方 I-个人
      */
-    @NotNull
     @ApiModelProperty(value = "所属源类型：M-商户 P-平台 F-资方 C-个人")
     private String userType;
 
