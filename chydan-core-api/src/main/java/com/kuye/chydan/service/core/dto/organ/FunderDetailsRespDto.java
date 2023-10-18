@@ -56,12 +56,6 @@ public class FunderDetailsRespDto {
 	private String status;
 
 	/**
-	 * 开户状态
-	 */
-	@ApiModelProperty(value="开户状态")
-	private String acctStatus;
-
-	/**
 	 * 保证金比例
 	 */
 	@ApiModelProperty(value="保证金比例")

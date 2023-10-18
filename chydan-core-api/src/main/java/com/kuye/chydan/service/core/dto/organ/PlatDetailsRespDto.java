@@ -56,12 +56,6 @@ public class PlatDetailsRespDto {
 	private String status;
 
 	/**
-	 * 开户状态
-	 */
-	@ApiModelProperty(value="开户状态")
-	private String acctStatus;
-
-	/**
 	 * 创建人
 	 */
 	@ApiModelProperty(value="创建人")

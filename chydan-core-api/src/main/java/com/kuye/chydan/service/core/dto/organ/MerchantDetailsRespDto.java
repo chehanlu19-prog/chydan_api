@@ -61,12 +61,6 @@ public class MerchantDetailsRespDto {
 	private String status;
 
 	/**
-	 * 开户状态
-	 */
-	@ApiModelProperty(value="开户状态")
-	private String acctStatus;
-
-	/**
 	 * 卡片编号
 	 */
 	@ApiModelProperty(value="卡片编号")
