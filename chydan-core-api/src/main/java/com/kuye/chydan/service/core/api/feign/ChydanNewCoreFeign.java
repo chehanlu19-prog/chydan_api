@@ -318,7 +318,7 @@ public interface ChydanNewCoreFeign {
 
 	//根据统一社会信用代码查询企业信息
 	@GetMapping(value = "/mall/getEnt/byUscc")
-	SingleResponse<EnterpriseInfoResp> queryEntInfo(@RequestParam("uscc") String uscc);
+	SingleResponse<EnterpriseInfoResp> queryEntInfo(@RequestParam("uscc") String uscc, @RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 * 查询企业签章信息
