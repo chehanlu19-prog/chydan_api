@@ -488,7 +488,7 @@ public interface ChydanOrderFeign {
 	 * 查询所有计费信息
 	 * @return
 	 */
-	@PostMapping("/calculate/query/")
+	@PostMapping("/calculate/query")
 	 Rresult<CalcCostRuleDto> queryCalc(@RequestBody CalcuQueryReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
