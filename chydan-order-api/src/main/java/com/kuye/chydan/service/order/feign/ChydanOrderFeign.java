@@ -7,10 +7,7 @@ import com.kuye.chydan.common.core.dto.Page;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.common.core.util.Rresult;
-import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
-import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
-import com.kuye.chydan.service.order.dto.QueryPendFundDto;
-import com.kuye.chydan.service.order.dto.WaitPayAmountDto;
+import com.kuye.chydan.service.order.dto.*;
 import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.common.ResultRespDto;
 import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
@@ -490,5 +487,14 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping("/calculate/query")
 	 Rresult<CalcCostRuleDto> queryCalc(@RequestBody CalcuQueryReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 用户同步
+	 * @param synCustomerDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/order/customer/syn")
+	Rresult synCustomer(@RequestBody SynCustomerDto synCustomerDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }
