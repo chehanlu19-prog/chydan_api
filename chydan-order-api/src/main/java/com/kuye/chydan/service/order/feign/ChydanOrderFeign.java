@@ -417,10 +417,16 @@ public interface ChydanOrderFeign {
 	SingleResponse<QueryByAppRespDto> payQueryByMch(@RequestBody QueryByAppReq var1, @RequestHeader("from") String var2);
 
 	/**
-	 * 获取Urllink
+	 * 获取微信Urllink
 	 */
 	@PostMapping({"/wechat/linkUrl"})
 	SingleResponse<String> getUrlLink(@RequestParam("path") String path, @RequestParam("query") String query,@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 获取支付宝Urllink
+	 */
+	@PostMapping({"/alipay/linkUrl"})
+	SingleResponse<String> getAlipayUrlLink(@RequestParam("path") String path, @RequestParam("query") String query,@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 *
