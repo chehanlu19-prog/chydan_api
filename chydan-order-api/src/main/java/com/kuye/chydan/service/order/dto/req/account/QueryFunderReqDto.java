@@ -1,6 +1,5 @@
-package com.kuye.chydan.service.core.dto.req;
+package com.kuye.chydan.service.order.dto.req.account;
 
-import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
 import lombok.Data;
 
 /**
@@ -10,7 +9,7 @@ import lombok.Data;
  * @date 2022/7/27 17:47
  */
 @Data
-public class QueryFunderReqDto  {
+public class QueryFunderReqDto {
 
 	private String outOrderId;
 

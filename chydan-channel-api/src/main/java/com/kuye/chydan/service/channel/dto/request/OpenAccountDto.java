@@ -161,4 +161,11 @@ public class OpenAccountDto {
     @ApiModelProperty(value = "经营范围")
     private String retailerBusinessScope;
 
+
+    //账户域
+    private String bindingTxSN;
+    private String bankID;
+    private String bankAccountNumber;
+    private String bankPhoneNumber;
+
 }

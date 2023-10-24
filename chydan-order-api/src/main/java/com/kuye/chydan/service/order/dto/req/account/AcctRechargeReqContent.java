@@ -1,9 +1,7 @@
-package com.kuye.chydan.service.core.dto.req;
-
+package com.kuye.chydan.service.order.dto.req.account;
 
 import com.kuye.chydan.common.core.annotation.*;
-import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
-import com.kuye.chydan.common.core.util.ParamValidateUtils;
+import com.kuye.chydan.common.core.constant.regEx.Regulars;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -15,7 +13,7 @@ import lombok.Data;
  */
 @Data
 @ApiModel(value = "充值请求业务参数")
-public class AcctFundRechargeDto implements ApiReqContentDto {
+public class AcctRechargeReqContent {
 
     /**
      * 外部订单编号
@@ -24,31 +22,52 @@ public class AcctFundRechargeDto implements ApiReqContentDto {
     @ApiModelProperty(value = "外部订单编号")
     private String outOrderId;
 
+    /**
+     * 所属源类型
+     */
+    @NotNull
+    @RangeValues({"P", "M", "F"})
+    @ApiModelProperty(value = "所属源类型")
+    private String organType;
+
+    /**
+     * 所属源编号
+     */
+    @NotNull
+    @MaxLength(64)
+    @NotContainChinese
+    @NotContainSpecialChar
+    @ApiModelProperty(value = "所属源编号")
+    private String organId;
 
     /**
      * 账户编号
      */
     @NotNull
     @MaxLength(64)
-    @ApiModelProperty(value = "账户id(账户号)")
-    private String acctId;
+    @ApiModelProperty(value = "账户编号")
+    private String acctNo;
 
     /**
      * 账簿类型
      */
     @NotNull
-    @MaxLength(32)
-    @ApiModelProperty(value = "账簿类型")
+    @ApiModelProperty(value = "电子账簿类型")
     private String bookType;
 
     /**
-     * 充值金额
+     * 操作金额
      */
     @NotNull
     @Amount
-    @ApiModelProperty(value = "充值金额")
+    @ApiModelProperty(value = "操作金额")
     private String amount;
 
+    /**
+     * 操作来源
+     */
+    @ApiModelProperty(value = "操作来源:0-接口 1-管理端")
+    private String operatorSource;
 
     /**
      * 操作者编号
@@ -68,7 +87,7 @@ public class AcctFundRechargeDto implements ApiReqContentDto {
     /**
      * 回调 URL 地址
      */
-//    @MatchPatternList(regexp = {Regulars.regEx3, Regulars.regEx12, Regulars.regEx13, Regulars.regEx14}, matchAll = false)
+    @MatchPatternList(regexp = {Regulars.regEx3, Regulars.regEx12, Regulars.regEx13, Regulars.regEx14}, matchAll = false)
     @RangeLength(min = 8, max = 255)
     @ApiModelProperty(value = "回调 URL 地址")
     private String pageURL;
@@ -85,17 +104,11 @@ public class AcctFundRechargeDto implements ApiReqContentDto {
      * 账户类型：11=个人账户 12=企业账户
      */
     @NotNull
-    @RangeValues({"11", "12"})
-    @ApiModelProperty(value = "账户类型：11=个人账户 12=企业账户")
+    @RangeValues({"11", "12","13"})
+    @ApiModelProperty(value = "账户类型：11=个人账户 12=企业账户 ENTERPRISE 13=个体工商户 INDIVIDUAL")
     private String bankAccountType;
 
-    private String organId;
+    @ApiModelProperty(value = "备注")
+    private String remark;
 
-    private String organType;
-
-    @Override
-    public void validateParam() {
-        //必输性校验
-        ParamValidateUtils.validate(this);
-    }
 }

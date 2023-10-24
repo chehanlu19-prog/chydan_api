@@ -4,6 +4,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.Map;
 
 /**
  * @version 1.0
@@ -101,5 +102,7 @@ public class CustQueryRespDto implements Serializable {
      */
     @ApiModelProperty(value="曾用手机号")
     private String usedMobile;
-    
+
+    @ApiModelProperty(value="第三方信息map，根据socialType获取")
+    private Map<String,CustSocialInfo> socialInfoMap;
 }

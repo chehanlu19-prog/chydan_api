@@ -3,6 +3,7 @@ package com.kuye.chydan.service.order.feign;
 import com.kuye.chydan.common.core.constant.SecurityConstants;
 import com.kuye.chydan.common.core.dto.Page;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
+import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
 import com.kuye.chydan.service.order.dto.account.CollectionPo;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoReq;
 import com.kuye.chydan.service.order.dto.account.QueryAcctInfoRespInfo;
@@ -192,8 +193,8 @@ public interface ChydanAcctFeign {
      * @param from
      * @return
      */
-    @PostMapping("/api/account/pageAccts")
-    SingleResponse<Page<AcctInfoMainDto>> pageAccts(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
+//    @PostMapping("/api/account/pageAccts")
+//    SingleResponse<Page<AcctInfoMainDto>> pageAccts(@RequestBody QueryAcctInfoReq req, @RequestHeader(SecurityConstants.FROM) String from);
 
     /**
      * 电子账簿创建
@@ -221,5 +222,15 @@ public interface ChydanAcctFeign {
      */
     @PostMapping("/api/account/listAcctBook")
     SingleResponse<Page<AcctBookInfoResp>> listAcctBook(@RequestBody AcctBooksDto req, @RequestHeader(SecurityConstants.FROM) String from);
+
+
+    /**
+     * 新增绑定账户信息
+     * @param acctInfoMainDto
+     * @param from
+     * @return
+     */
+    @PostMapping("/api/account/bankAcctBindInfo")
+    SingleResponse saveBankAcctBind(@RequestBody BankAcctBindInfoDto acctInfoMainDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }

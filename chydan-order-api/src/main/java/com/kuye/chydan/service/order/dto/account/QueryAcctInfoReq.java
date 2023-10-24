@@ -3,6 +3,8 @@ package com.kuye.chydan.service.order.dto.account;
 import com.kuye.chydan.common.core.dto.Page;
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * @author ：hwx
  * @date ：Created in 2022/8/29 09:24
@@ -56,4 +58,14 @@ public class QueryAcctInfoReq {
     private Page page;
 
     private String autoWithdraw;
+
+    /**
+     * 机构编号
+     */
+    private List<String> organIds;
+
+    /**
+     * 合作方id
+     */
+    private String partnerId;
 }

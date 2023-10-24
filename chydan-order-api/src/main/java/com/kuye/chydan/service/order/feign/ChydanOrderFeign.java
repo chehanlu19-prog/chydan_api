@@ -7,10 +7,7 @@ import com.kuye.chydan.common.core.dto.Page;
 import com.kuye.chydan.common.core.dto.v2.SingleResponse;
 import com.kuye.chydan.common.core.util.R;
 import com.kuye.chydan.common.core.util.Rresult;
-import com.kuye.chydan.service.order.dto.BankAcctBindInfoDto;
-import com.kuye.chydan.service.order.dto.CrSubscribeRegInfoDto;
-import com.kuye.chydan.service.order.dto.QueryPendFundDto;
-import com.kuye.chydan.service.order.dto.WaitPayAmountDto;
+import com.kuye.chydan.service.order.dto.*;
 import com.kuye.chydan.service.order.dto.account.SettleBalanceReqDto;
 import com.kuye.chydan.service.order.dto.common.ResultRespDto;
 import com.kuye.chydan.service.order.dto.req.CollectionPoDto;
@@ -26,6 +23,8 @@ import com.kuye.chydan.service.order.dto.req.QueryCustWaitRepayMchInfoReq;
 import com.kuye.chydan.service.order.dto.req.QueryMchDisReqDto;
 import com.kuye.chydan.service.order.dto.req.SubscribeNotiyReqDto;
 import com.kuye.chydan.service.order.dto.req.account.BookQueryReqDto;
+import com.kuye.chydan.service.order.dto.req.calc.CalcuFeeReq;
+import com.kuye.chydan.service.order.dto.req.calc.CalcuQueryReq;
 import com.kuye.chydan.service.order.dto.req.contract.DownloadContractReqDto;
 import com.kuye.chydan.service.order.dto.req.contract.QueryContractReqDto;
 import com.kuye.chydan.service.order.dto.req.deposit.CancelNotifyReqDto;
@@ -60,6 +59,8 @@ import com.kuye.chydan.service.order.dto.resp.QueryMchDisRespDto;
 import com.kuye.chydan.service.order.dto.resp.RepayMsgSendRespDto;
 import com.kuye.chydan.service.order.dto.resp.SettleBalanceRespDto;
 import com.kuye.chydan.service.order.dto.resp.account.BookQueryRespDto;
+import com.kuye.chydan.service.order.dto.resp.calc.CalcCostRuleDto;
+import com.kuye.chydan.service.order.dto.resp.calc.CalcuFeeRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.DownloadContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.contract.QueryContractRespDto;
 import com.kuye.chydan.service.order.dto.resp.discount.PayDiscountRes;
@@ -403,7 +404,7 @@ public interface ChydanOrderFeign {
 	 * @return
 	 */
 	@PostMapping("/api/order/mall/pay")
-	SingleResponse<JSONObject> createOrderByMall(@RequestBody CreateOrderByMallReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+	SingleResponse<String> createOrderByMall(@RequestBody CreateOrderByMallReq reqDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 
 	/**
@@ -416,10 +417,16 @@ public interface ChydanOrderFeign {
 	SingleResponse<QueryByAppRespDto> payQueryByMch(@RequestBody QueryByAppReq var1, @RequestHeader("from") String var2);
 
 	/**
-	 * 获取Urllink
+	 * 获取微信Urllink
 	 */
 	@PostMapping({"/wechat/linkUrl"})
 	SingleResponse<String> getUrlLink(@RequestParam("path") String path, @RequestParam("query") String query,@RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 获取支付宝Urllink
+	 */
+	@PostMapping({"/alipay/linkUrl"})
+	SingleResponse<String> getAlipayUrlLink(@RequestParam("path") String path, @RequestParam("query") String query,@RequestHeader(SecurityConstants.FROM) String from);
 
 	/**
 	 *
@@ -459,5 +466,41 @@ public interface ChydanOrderFeign {
 	 */
 	@PostMapping({"/api/order/callOff"})
 	SingleResponse orderCallOff(@RequestBody OrderPayCancelReqDto reqDto, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 计费计算接口
+	 *
+	 * @param
+	 * @return
+	 */
+
+	@PostMapping(value = "/calculate/fee")
+	 Rresult<String> calculateFee(@RequestBody CalcuFeeReq calcuFeeReq, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 计费计算接口(批量)
+	 *
+	 * @param
+	 * @return
+	 */
+
+	@PostMapping(value = "/calculate/feeBatch")
+	Rresult<List<CalcuFeeRespDto>> calculateFeeBatch(@RequestBody List<CalcuFeeReq> calcuFeeReqs, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 查询所有计费信息
+	 * @return
+	 */
+	@PostMapping("/calculate/query")
+	 Rresult<CalcCostRuleDto> queryCalc(@RequestBody CalcuQueryReq req, @RequestHeader(SecurityConstants.FROM) String from);
+
+	/**
+	 * 用户同步
+	 * @param synCustomerDto
+	 * @param from
+	 * @return
+	 */
+	@PostMapping("/api/order/customer/syn")
+	Rresult synCustomer(@RequestBody SynCustomerDto synCustomerDto, @RequestHeader(SecurityConstants.FROM) String from);
 
 }

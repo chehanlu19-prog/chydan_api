@@ -32,10 +32,16 @@ public class RepayMsgSendRespDto {
 		private Integer shouldMsgSendNum;
 
 		/**
-		 * 应发条数
+		 * 微信订阅应发条数
 		 */
 		@ApiModelProperty(value="订阅应发条数")
 		private Integer shouldWechatSendNum;
+
+		/**
+		 * 支付宝订阅应发条数
+		 */
+		@ApiModelProperty(value="支付宝订阅应发条数")
+		private Integer shouldAlipaySendNum;
 
 		/**
 		 * 发送短信成功条数
@@ -50,6 +56,12 @@ public class RepayMsgSendRespDto {
 		private Integer sendWechatSuccNum;
 
 		/**
+		 * 发送支付宝成功条数
+		 */
+		@ApiModelProperty(value="发送支付宝成功条数")
+		private Integer sendAlipaySuccNum;
+
+		/**
 		 * 发送短信失败条数
 		 */
 		@ApiModelProperty(value="发送短信失败条数")
@@ -60,6 +72,12 @@ public class RepayMsgSendRespDto {
 		 */
 		@ApiModelProperty(value="发送微信失败条数")
 		private Integer sendWechatFailNum;
+
+		/**
+		 * 发送支付宝失败条数
+		 */
+		@ApiModelProperty(value="发送支付宝失败条数")
+		private Integer sendAlipayFailNum;
 
 		/**
 		 * 发送短信失败手机号

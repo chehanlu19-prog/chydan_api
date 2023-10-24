@@ -6,4 +6,6 @@ import lombok.Data;
 public class WechatLoginDto {
 
     private String code;
+
+    private String sourceType;
 }

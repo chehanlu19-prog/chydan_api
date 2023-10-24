@@ -44,4 +44,14 @@ public class PaymentInfo {
 	 */
 	private String openId;
 
+	/**
+	 * 支付来源
+	 */
+	private String terminal;
+
+	/**
+	 * 支付方式  后期由前端送
+	 */
+	private String payType;
+
 }

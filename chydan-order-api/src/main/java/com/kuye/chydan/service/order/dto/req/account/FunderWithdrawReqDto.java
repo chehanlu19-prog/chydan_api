@@ -1,4 +1,4 @@
-package com.kuye.chydan.service.core.dto.req;
+package com.kuye.chydan.service.order.dto.req.account;
 
 import com.kuye.chydan.common.core.annotation.*;
 import com.kuye.chydan.common.core.dto.v2.ApiReqContentDto;
